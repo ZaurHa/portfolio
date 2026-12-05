@@ -193,8 +193,8 @@ function getProjects(de: boolean, lang: string): Project[] {
       year: "2026",
       place: "Hamburg",
       desc: de
-        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Der Livegang wird gerade vorbereitet."
-        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Launch is being prepared.",
+        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Film und Fotos sind mit einer Bild-KI erstellt, weil es keine eigenen Aufnahmen gab. Die Website steht als Vorschau für den Kunden bereit."
+        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Film and photos were made with an image AI, as there was no footage of their own. The website is ready as a preview for the client.",
       done: de ? ["Sechs Entwürfe, der Kunde wählt", "Film im Kopfbereich, eigene Zeichen", "Jobseiten mit Bewerbungsformular"] : ["Six drafts, the client chooses", "Film in the header, custom icons", "Job pages with application form"],
       stack: ["Astro", "SEO"],
       image: "/images/olymp-preview.webp",
@@ -209,9 +209,9 @@ function getProjects(de: boolean, lang: string): Project[] {
       year: "2026",
       place: "Geretsried",
       desc: de
-        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in jeder Massage-Karte, ruhige Musik und eine eigene Seite für jede Massage. Ein Termin geht mit einem Fingertipp über WhatsApp. Der Livegang wird gerade vorbereitet."
-        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, films in every massage card, calm music and a dedicated page for every massage. Booking takes one tap via WhatsApp. Launch is being prepared.",
-      done: de ? ["Eigene Bildwelt mit Filmen", "Eine Seite für jede Massage", "Termin per WhatsApp mit einem Fingertipp"] : ["Own imagery with films", "A page for every massage", "Booking via WhatsApp with one tap"],
+        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in Schleife, ruhige Musik und sieben Unterseiten, jede für einen eigenen Suchbegriff. Ein Termin geht mit einem Fingertipp über WhatsApp. Bilder, Filme und Musik der Vorschau sind mit KI erstellt. Die Website steht als Vorschau bereit."
+        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, looping films, calm music and seven subpages, each for its own search term. Booking takes one tap via WhatsApp. The preview's images, films and music are made with AI. The website is ready as a preview.",
+      done: de ? ["Eigene Bildwelt mit Filmen", "Sieben Unterseiten, je ein Suchbegriff", "Termin per WhatsApp mit einem Fingertipp"] : ["Own imagery with films", "Seven subpages, one search term each", "Booking via WhatsApp with one tap"],
       stack: ["Astro", "Cloudflare", "SEO"],
       image: "/images/jiras-preview.webp",
       video: "/videos/jiras-hero.mp4",
@@ -225,9 +225,9 @@ function getProjects(de: boolean, lang: string): Project[] {
       year: "2026",
       place: "Bornheim",
       desc: de
-        ? "Neue Website für einen Renovierungsbetrieb aus Bornheim bei Bonn: Trockenbau, Türen, Böden, Fliesen sowie Balkon und Terrasse klar gegliedert, eine eigene Seite für Firmenkunden und Verwaltungen und die Bewertungen von MyHammer schon im ersten Bild. Der Livegang wird gerade vorbereitet."
-        : "New website for a renovation business from Bornheim near Bonn: drywall, doors, floors, tiles and balcony and terrace work clearly structured, a dedicated page for business clients and property managers, and the MyHammer reviews right in the first view. Launch is being prepared.",
-      done: de ? ["Leistungen von Trockenbau bis Terrasse", "Eigene Seite für Firmenkunden", "Bewertungen auf den ersten Blick"] : ["Services from drywall to terrace", "Dedicated page for business clients", "Reviews at first glance"],
+        ? "Neue Website für einen Betrieb für Renovierung und Innenausbau aus Bornheim zwischen Köln und Bonn, der bisher keine eigene Website hatte: eine eigene Seite für jede Leistung, etwa Trockenbau oder Türen und Böden, und eine Seite nur für Firmen und Hausverwaltungen. Der Kunde hat sich aus zwei Entwürfen für diesen entschieden. Die Fotos sind noch Beispielbilder, der Livegang wird vorbereitet."
+        : "New website for a renovation and interior finishing business from Bornheim between Cologne and Bonn that had no website of its own: a dedicated page for every service, such as drywall or doors and floors, and a page just for companies and property managers. The client chose this one out of two drafts. The photos are still sample images; launch is being prepared.",
+      done: de ? ["Eigene Seite für Firmen und Hausverwaltungen", "Spachtelstufen Q2 bis Q4 als Tabelle", "Einsatzgebiet mit Fahrzeiten"] : ["Dedicated page for companies and property managers", "Plaster finish levels Q2 to Q4 as a table", "Service area with travel times"],
       stack: ["Astro", "Cloudflare", "SEO"],
       image: "/images/tankardar-preview.webp",
       video: "/videos/tankardar-hero.mp4",
