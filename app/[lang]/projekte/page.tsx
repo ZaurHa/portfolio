@@ -187,6 +187,54 @@ function getProjects(de: boolean, lang: string): Project[] {
       live: true,
     },
     {
+      slug: "olymp",
+      title: "Olymp Dienstleistung",
+      kind: de ? "Logistik · Website in Arbeit" : "Logistics · Website in progress",
+      year: "2026",
+      place: "Hamburg",
+      desc: de
+        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Der Livegang wird gerade vorbereitet."
+        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Launch is being prepared.",
+      done: de ? ["Sechs Entwürfe, der Kunde wählt", "Film im Kopfbereich, eigene Zeichen", "Jobseiten mit Bewerbungsformular"] : ["Six drafts, the client chooses", "Film in the header, custom icons", "Job pages with application form"],
+      stack: ["Astro", "SEO"],
+      image: "/images/olymp-preview.webp",
+      video: "/videos/olymp-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von Olymp Dienstleistung" : "Preview of the new Olymp Dienstleistung website",
+      bar: de ? "Olymp · Vorschau" : "Olymp · preview",
+    },
+    {
+      slug: "jiras",
+      title: "Jira's Thaimassage",
+      kind: de ? "Massage · Website in Arbeit" : "Massage · Website in progress",
+      year: "2026",
+      place: "Geretsried",
+      desc: de
+        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in jeder Massage-Karte, ruhige Musik und eine eigene Seite für jede Massage. Ein Termin geht mit einem Fingertipp über WhatsApp. Der Livegang wird gerade vorbereitet."
+        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, films in every massage card, calm music and a dedicated page for every massage. Booking takes one tap via WhatsApp. Launch is being prepared.",
+      done: de ? ["Eigene Bildwelt mit Filmen", "Eine Seite für jede Massage", "Termin per WhatsApp mit einem Fingertipp"] : ["Own imagery with films", "A page for every massage", "Booking via WhatsApp with one tap"],
+      stack: ["Astro", "Cloudflare", "SEO"],
+      image: "/images/jiras-preview.webp",
+      video: "/videos/jiras-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von Jira's Thaimassage in Geretsried" : "Preview of the new Jira's Thaimassage website in Geretsried",
+      bar: de ? "Jira's Thaimassage · Vorschau" : "Jira's Thaimassage · preview",
+    },
+    {
+      slug: "tankardar",
+      title: "TKD Renovieren",
+      kind: de ? "Innenausbau · Website in Arbeit" : "Interior finishing · Website in progress",
+      year: "2026",
+      place: "Bornheim",
+      desc: de
+        ? "Neue Website für einen Renovierungsbetrieb aus Bornheim bei Bonn: Trockenbau, Türen, Böden, Fliesen sowie Balkon und Terrasse klar gegliedert, eine eigene Seite für Firmenkunden und Verwaltungen und die Bewertungen von MyHammer schon im ersten Bild. Der Livegang wird gerade vorbereitet."
+        : "New website for a renovation business from Bornheim near Bonn: drywall, doors, floors, tiles and balcony and terrace work clearly structured, a dedicated page for business clients and property managers, and the MyHammer reviews right in the first view. Launch is being prepared.",
+      done: de ? ["Leistungen von Trockenbau bis Terrasse", "Eigene Seite für Firmenkunden", "Bewertungen auf den ersten Blick"] : ["Services from drywall to terrace", "Dedicated page for business clients", "Reviews at first glance"],
+      stack: ["Astro", "Cloudflare", "SEO"],
+      image: "/images/tankardar-preview.webp",
+      video: "/videos/tankardar-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von TKD Renovieren aus Bornheim" : "Preview of the new TKD Renovieren website from Bornheim",
+      bar: de ? "TKD Renovieren · Vorschau" : "TKD Renovieren · preview",
+    },
+    {
       slug: "vorfrist",
       title: "Vorfrist",
       kind: de ? "Automatisierung · Rechnungs-Erinnerungen" : "Automation · Invoice reminders",
@@ -357,7 +405,7 @@ export default async function Projekte({ params }: { params: Promise<{ lang: str
         actions={<Link href={`/${lang}/kontakt`} className="v3-btn v3-btn-accent">{de ? "Eigenes Projekt starten" : "Start your project"} <span className="arr" aria-hidden="true">→</span></Link>}
         facts={[
           { label: de ? "Projekte" : "Projects", value: <span data-count>{count}</span> },
-          { label: de ? "Branchen" : "Industries", value: de ? "Logistik · Umzug · Werkstatt · Kosmetik · Apps · KI" : "Logistics · Moving · Workshop · Beauty · Apps · AI" },
+          { label: de ? "Branchen" : "Industries", value: de ? "Logistik · Umzug · Werkstatt · Kosmetik · Massage · Innenausbau · Apps · KI" : "Logistics · Moving · Workshop · Beauty · Massage · Interior finishing · Apps · AI" },
           { label: de ? "Dabei seit" : "Since", value: "2024" },
           { label: de ? "Ansprechpartner" : "Contact", value: de ? "Einer von Anfang bis Ende" : "One from start to finish" },
         ]}
