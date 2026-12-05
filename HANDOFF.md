@@ -1,6 +1,6 @@
 # HANDOFF — BrandWerkX-Website (brandwerkx.de)
 
-Repo `ZaurHa/portfolio` (**öffentlich**) · Next.js 14.1 als statischer Export · Cloudflare Pages · Stand **21.10.2026**
+Repo `ZaurHa/portfolio` (**öffentlich**) · Next.js 14.1 als statischer Export · Cloudflare Pages · Stand **05.12.2026**
 
 Befehle, Architektur und Deploy stehen in `CLAUDE.md`. Hier stehen Stand, Stolperfallen und nächste Schritte. Weil das Repo öffentlich ist, gehören Kundennamen, Zahlungsstand, Bewertungsplan und andere private Notizen ins Brain (Pfade ganz unten), nicht in diese Datei.
 
@@ -13,12 +13,14 @@ Befehle, Architektur und Deploy stehen in `CLAUDE.md`. Hier stehen Stand, Stolpe
 > - **Google-Unternehmensprofil „BrandWerkX“ angelegt** (Dienstleistung im Einzugsgebiet, Kategorie Webdesigner, Geretsried bis München). Offen: Video-Bestätigung durch Zaur bis 10.10.
 > - **iCloud-Schaden im `.git` behoben:** iCloud-Konfliktkopien (`refs/heads/claude/nifty-chebyshev-dddfae 2`, `refs/remotes/origin/main 2`, `worktrees/…/index 2`, dazu `node_modules 2` im Worktree) ließen `git fetch` abbrechen. Verschoben, nicht gelöscht, nach `/tmp/git-icloud-duplikate-20261007-204431/` (nach einem Neustart weg).
 
+> **Stand 05.12.2026 — drei neue Kundenprojekte (Claude-Sitzung, Merge von Zaur freigegeben):** Olymp Dienstleistung (Hamburg), Jira's Thaimassage (Geretsried) und TKD Renovieren (Bornheim) stehen auf `/projekte`, mit Link auf die Vorschau. In Bild und Video sind der Name der Inhaberin und ein Preis (Jira) sowie die noch unbestätigte Telefonnummer (Olymp) unkenntlich gemacht. Texte nur mit belegten Angaben aus der Werkstatt; bei TKD bewusst ohne Fliesen (Handwerksordnung offen) und ohne MyHammer-Werte (nicht freigegeben). Der erste Cloudflare-Build des Merges brach ab, obwohl derselbe Stand auf dem Branch sauber baute.
+
 ## Was auf der Website steht
 
 | Bereich | Inhalt | Datei |
 | --- | --- | --- |
 | Startseite | Hero, Showreel (alle 10 Projekte), 5 Projekt-Kacheln mit Video-Schleife (nur Kundenprojekte: Zaira, MRG, IP Logistik, dpfkat, SM Umzug), Leistungen und Preise, Ablauf, Über mich, Stimmen, Branchen und Regionen, FAQ, Kontakt | `app/[lang]/page.tsx`, Inhalte in `lib/home.ts` (`featuredSlugs` = Kacheln, `projects` = Showreel) |
-| Projekte | 15 Einträge: Zaira, MRG (mit Search-Console-Kennzahlen), IP Logistik, MH Logistik, SM Team DPF & Kat (dpfkat.de), SM Team Umzug (smdienstleistung.de), Flott Umzug & Transport (umzug-flott.de, live seit 09.10.), Mobilwerk, Serlo, Mogashal (Ärzte-Netzwerk, mogashal.com), Berkat (Beta, App-Video aus dem Simulator), Muster-Website Klempner (Diashow der 6 Varianten), seit 25.10. außerdem Vorfrist (Rechnungs-Erinnerungen, **ohne Kundennamen**, Bild mit Beispieldaten), KI-Chancen (Video der Seite) und Mein KI-Assistent (Bild mit Beispieldaten; Vorlagen in `scripts/beispielbilder/`) | `app/[lang]/projekte/page.tsx` |
+| Projekte | 18 Einträge (seit 05.12.2026 dazu Olymp Dienstleistung, Jira's Thaimassage und TKD Renovieren als „Website in Arbeit“, verlinkt auf ihre workers.dev-Vorschau; beim Livegang Link, `bar` und Video auf die echte Domain umstellen, die Vorschau-Adressen werden dann gelöscht): Zaira, MRG (mit Search-Console-Kennzahlen), IP Logistik, MH Logistik, SM Team DPF & Kat (dpfkat.de), SM Team Umzug (smdienstleistung.de), Flott Umzug & Transport (umzug-flott.de, live seit 09.10.), Mobilwerk, Serlo, Mogashal (Ärzte-Netzwerk, mogashal.com), Berkat (Beta, App-Video aus dem Simulator), Muster-Website Klempner (Diashow der 6 Varianten), seit 25.10. außerdem Vorfrist (Rechnungs-Erinnerungen, **ohne Kundennamen**, Bild mit Beispieldaten), KI-Chancen (Video der Seite) und Mein KI-Assistent (Bild mit Beispieldaten; Vorlagen in `scripts/beispielbilder/`) | `app/[lang]/projekte/page.tsx` |
 | Landingpages | Übersicht `/de/webdesign` und 10 Seiten: Website erstellen lassen, Website-Kosten, SEO, Landingpage, Handwerker, Kosmetikstudio, Logistik & Transport, Geretsried, Oberland, München (nur Deutsch) | `lib/landing.ts` |
 | Über mich | u. a. „Eigene Projekte“ (2×2): Mobilwerk, Serlo, Mogashal, Berkat | `app/[lang]/ueber-mich/page.tsx` |
 | Serlo | `/[lang]/vibes` im V3-Design, noindex. `/[lang]/vibes/datenschutz` und `/[lang]/vibes/agb` sind in App Store Connect hinterlegt: **nie umbenennen oder löschen** (beide noch im alten lila Design) | `app/[lang]/vibes/` |
