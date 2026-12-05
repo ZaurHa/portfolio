@@ -187,6 +187,63 @@ function getProjects(de: boolean, lang: string): Project[] {
       live: true,
     },
     {
+      slug: "olymp",
+      title: "Olymp Dienstleistung",
+      kind: de ? "Logistik · Website in Arbeit" : "Logistics · Website in progress",
+      year: "2026",
+      place: "Hamburg",
+      desc: de
+        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Film und Fotos sind mit einer Bild-KI erstellt, weil es keine eigenen Aufnahmen gab. Die Website ist als Vorschau online."
+        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Film and photos were made with an image AI, as there was no footage of their own. The website is online as a preview.",
+      done: de ? ["Sechs Entwürfe, der Kunde wählt", "Film im Kopfbereich, eigene Zeichen", "Jobseiten mit Bewerbungsformular"] : ["Six drafts, the client chooses", "Film in the header, custom icons", "Job pages with application form"],
+      stack: ["Astro", "SEO"],
+      image: "/images/olymp-preview.webp",
+      video: "/videos/olymp-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von Olymp Dienstleistung" : "Preview of the new Olymp Dienstleistung website",
+      bar: de ? "Olymp · Vorschau" : "Olymp · preview",
+      href: "https://olymp-vorschau.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
+    },
+    {
+      slug: "jiras",
+      title: "Jira's Thaimassage",
+      kind: de ? "Massage · Website in Arbeit" : "Massage · Website in progress",
+      year: "2026",
+      place: "Geretsried",
+      desc: de
+        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in Schleife, ruhige Musik und sieben Unterseiten, jede für einen eigenen Suchbegriff. Ein Termin geht mit einem Fingertipp über WhatsApp. Bilder, Filme und Musik der Vorschau sind mit KI erstellt. Die Website ist als Vorschau online."
+        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, looping films, calm music and seven subpages, each for its own search term. Booking takes one tap via WhatsApp. The preview's images, films and music are made with AI. The website is online as a preview.",
+      done: de ? ["Eigene Bildwelt mit Filmen", "Sieben Unterseiten, je ein Suchbegriff", "Termin per WhatsApp mit einem Fingertipp"] : ["Own imagery with films", "Seven subpages, one search term each", "Booking via WhatsApp with one tap"],
+      stack: ["Astro", "Cloudflare", "SEO"],
+      image: "/images/jiras-preview.webp",
+      video: "/videos/jiras-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von Jira's Thaimassage in Geretsried" : "Preview of the new Jira's Thaimassage website in Geretsried",
+      bar: de ? "Jira's Thaimassage · Vorschau" : "Jira's Thaimassage · preview",
+      href: "https://jiras-vorschau-k7m3x.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
+    },
+    {
+      slug: "tankardar",
+      title: "TKD Renovieren",
+      kind: de ? "Innenausbau · Website in Arbeit" : "Interior finishing · Website in progress",
+      year: "2026",
+      place: "Bornheim",
+      desc: de
+        ? "Neue Website für einen Betrieb für Renovierung und Innenausbau aus Bornheim zwischen Köln und Bonn, der bisher keine eigene Website hatte: eine eigene Seite für jede Leistung, etwa Trockenbau oder Türen und Böden, und eine Seite nur für Firmen und Hausverwaltungen. Der Kunde hat sich aus zwei Entwürfen für diesen entschieden. Die Fotos sind noch Beispielbilder, der Livegang wird vorbereitet."
+        : "New website for a renovation and interior finishing business from Bornheim between Cologne and Bonn that had no website of its own: a dedicated page for every service, such as drywall or doors and floors, and a page just for companies and property managers. The client chose this one out of two drafts. The photos are still sample images; launch is being prepared.",
+      done: de ? ["Eigene Seite für Firmen und Hausverwaltungen", "Spachtelstufen Q2 bis Q4 als Tabelle", "Einsatzgebiet mit Fahrzeiten"] : ["Dedicated page for companies and property managers", "Plaster finish levels Q2 to Q4 as a table", "Service area with travel times"],
+      stack: ["Astro", "Cloudflare", "SEO"],
+      image: "/images/tankardar-preview.webp",
+      video: "/videos/tankardar-hero.mp4",
+      alt: de ? "Vorschau der neuen Website von TKD Renovieren aus Bornheim" : "Preview of the new TKD Renovieren website from Bornheim",
+      bar: de ? "TKD Renovieren · Vorschau" : "TKD Renovieren · preview",
+      href: "https://tkd-entwurf-1.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
+    },
+    {
       slug: "vorfrist",
       title: "Vorfrist",
       kind: de ? "Automatisierung · Rechnungs-Erinnerungen" : "Automation · Invoice reminders",
@@ -357,7 +414,7 @@ export default async function Projekte({ params }: { params: Promise<{ lang: str
         actions={<Link href={`/${lang}/kontakt`} className="v3-btn v3-btn-accent">{de ? "Eigenes Projekt starten" : "Start your project"} <span className="arr" aria-hidden="true">→</span></Link>}
         facts={[
           { label: de ? "Projekte" : "Projects", value: <span data-count>{count}</span> },
-          { label: de ? "Branchen" : "Industries", value: de ? "Logistik · Umzug · Werkstatt · Kosmetik · Apps · KI" : "Logistics · Moving · Workshop · Beauty · Apps · AI" },
+          { label: de ? "Branchen" : "Industries", value: de ? "Logistik · Umzug · Werkstatt · Kosmetik · Massage · Innenausbau · Apps · KI" : "Logistics · Moving · Workshop · Beauty · Massage · Interior finishing · Apps · AI" },
           { label: de ? "Dabei seit" : "Since", value: "2024" },
           { label: de ? "Ansprechpartner" : "Contact", value: de ? "Einer von Anfang bis Ende" : "One from start to finish" },
         ]}
