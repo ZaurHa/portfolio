@@ -193,14 +193,17 @@ function getProjects(de: boolean, lang: string): Project[] {
       year: "2026",
       place: "Hamburg",
       desc: de
-        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Film und Fotos sind mit einer Bild-KI erstellt, weil es keine eigenen Aufnahmen gab. Die Website steht als Vorschau für den Kunden bereit."
-        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Film and photos were made with an image AI, as there was no footage of their own. The website is ready as a preview for the client.",
+        ? "Neue Website für einen Logistikdienstleister aus Hamburg, der Arbeit im Lager ausschließlich im Werkvertrag übernimmt. Geplant sind 58 Seiten mit einer eigenen Seite je Leistung, Branche und Ratgeberthema. Der Kunde hat seinen Stil aus sechs Entwürfen selbst gewählt. Film und Fotos sind mit einer Bild-KI erstellt, weil es keine eigenen Aufnahmen gab. Die Website ist als Vorschau online."
+        : "New website for a Hamburg logistics provider that takes on warehouse work exclusively under service contracts. 58 pages are planned, with a dedicated page for every service, industry and guide topic. The client picked the style himself from six drafts. Film and photos were made with an image AI, as there was no footage of their own. The website is online as a preview.",
       done: de ? ["Sechs Entwürfe, der Kunde wählt", "Film im Kopfbereich, eigene Zeichen", "Jobseiten mit Bewerbungsformular"] : ["Six drafts, the client chooses", "Film in the header, custom icons", "Job pages with application form"],
       stack: ["Astro", "SEO"],
       image: "/images/olymp-preview.webp",
       video: "/videos/olymp-hero.mp4",
       alt: de ? "Vorschau der neuen Website von Olymp Dienstleistung" : "Preview of the new Olymp Dienstleistung website",
       bar: de ? "Olymp · Vorschau" : "Olymp · preview",
+      href: "https://olymp-vorschau.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
     },
     {
       slug: "jiras",
@@ -209,14 +212,17 @@ function getProjects(de: boolean, lang: string): Project[] {
       year: "2026",
       place: "Geretsried",
       desc: de
-        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in Schleife, ruhige Musik und sieben Unterseiten, jede für einen eigenen Suchbegriff. Ein Termin geht mit einem Fingertipp über WhatsApp. Bilder, Filme und Musik der Vorschau sind mit KI erstellt. Die Website steht als Vorschau bereit."
-        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, looping films, calm music and seven subpages, each for its own search term. Booking takes one tap via WhatsApp. The preview's images, films and music are made with AI. The website is ready as a preview.",
+        ? "Neue Website für ein Thaimassage-Studio am Johannisplatz in Geretsried: eine eigene Bildwelt im Abendlicht, Filme in Schleife, ruhige Musik und sieben Unterseiten, jede für einen eigenen Suchbegriff. Ein Termin geht mit einem Fingertipp über WhatsApp. Bilder, Filme und Musik der Vorschau sind mit KI erstellt. Die Website ist als Vorschau online."
+        : "New website for a Thai massage studio on Johannisplatz in Geretsried: its own evening-light imagery, looping films, calm music and seven subpages, each for its own search term. Booking takes one tap via WhatsApp. The preview's images, films and music are made with AI. The website is online as a preview.",
       done: de ? ["Eigene Bildwelt mit Filmen", "Sieben Unterseiten, je ein Suchbegriff", "Termin per WhatsApp mit einem Fingertipp"] : ["Own imagery with films", "Seven subpages, one search term each", "Booking via WhatsApp with one tap"],
       stack: ["Astro", "Cloudflare", "SEO"],
       image: "/images/jiras-preview.webp",
       video: "/videos/jiras-hero.mp4",
       alt: de ? "Vorschau der neuen Website von Jira's Thaimassage in Geretsried" : "Preview of the new Jira's Thaimassage website in Geretsried",
       bar: de ? "Jira's Thaimassage · Vorschau" : "Jira's Thaimassage · preview",
+      href: "https://jiras-vorschau-k7m3x.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
     },
     {
       slug: "tankardar",
@@ -233,6 +239,9 @@ function getProjects(de: boolean, lang: string): Project[] {
       video: "/videos/tankardar-hero.mp4",
       alt: de ? "Vorschau der neuen Website von TKD Renovieren aus Bornheim" : "Preview of the new TKD Renovieren website from Bornheim",
       bar: de ? "TKD Renovieren · Vorschau" : "TKD Renovieren · preview",
+      href: "https://tkd-entwurf-1.zaurhatu.workers.dev",
+      cta: de ? "Vorschau ansehen" : "View preview",
+      external: true,
     },
     {
       slug: "vorfrist",
