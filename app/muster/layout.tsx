@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: "Website-Designs für Handwerker & Studios",
   description:
-    "Fertige Website-Designs zum Festpreis: Klempner, Elektriker, Kosmetikstudios. Mehrere Versionen vergleichen, Favorit wählen. In 3 bis 5 Werktagen online, ab 490 €.",
+    "Website-Designbeispiele von BrandWerkX für Handwerk und Studios: Klempner, Elektriker und Kosmetik in mehreren Stilrichtungen zum Vergleichen.",
   alternates: {
     canonical: "https://brandwerkx.de/muster",
   },

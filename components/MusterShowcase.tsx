@@ -34,13 +34,13 @@ export function musterKontaktHref(design?: string) {
 
 const MUSTER_CSS = `
 :root{
-  --mx-bg:#0a0b0a;
+  --mx-bg:#0F1215;
   --mx-surface:#101211;
   --mx-text:#eeefee;
   --mx-muted:#a3a8a5;
   --mx-line:rgba(255,255,255,.09);
   --mx-line-strong:rgba(255,255,255,.16);
-  --mx-accent:#00ffe7;
+  --mx-accent:#6A61FF;
   --mx-on-accent:#021412;
   --mx-cta-h:64px;
   --mx-safe:env(safe-area-inset-bottom,0px);
@@ -215,9 +215,9 @@ export function MusterCtaBar({ design }: { design?: string }) {
     <aside className="mx-cta" aria-label="Design anfragen">
       <div className="mx-cta-inner">
         <p className="mx-cta-text" style={{ margin: 0 }}>
-          Dieses Design ab <strong>490 €</strong>
-          <span className="mx-cta-dash">, </span>
-          <span className="mx-cta-l2">in 3 bis 5 Werktagen online</span>
+          Individuell umgesetzt ab <strong>1.500 €</strong>
+          <span className="mx-cta-dash"> · </span>
+          <span className="mx-cta-l2">Endpreis (§ 19 UStG)</span>
         </p>
         <div className="mx-cta-actions">
           <a href={MUSTER_PHONE_HREF} className="mx-btn mx-btn-ghost mx-tel" aria-label={`Anrufen: ${MUSTER_PHONE_LABEL}`}>

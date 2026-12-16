@@ -409,13 +409,13 @@ export const loesungenEn: Loesung[] = [
     familie: "Growth",
     metaTitle: "Multilingual websites in German, English and Russian",
     metaDescription:
-      "Multilingual websites in German, English and Russian, checked in every language by one person who speaks all three. From €990, AI chatbot from €500.",
+      "Multilingual websites in German, English and Russian, checked in every language by one person who speaks all three. From €1,500, AI chatbot from €500.",
     eyebrow: "Websites · Growth",
     h1: "Multilingual websites in German, English and Russian",
     intro:
-      "I build multilingual websites in German, English and Russian, and I speak all three, so every language version is checked by a person rather than left to a translation tool. It suits businesses in the EU and Israel with Russian-speaking customers, and international companies that need a German website. A custom website starts at €990, and each additional language is part of a written fixed price. An optional AI chatbot in all three languages costs from €500.",
+      "I build multilingual websites in German, English and Russian, and I speak all three, so every language version is checked by a person rather than left to a translation tool. It suits businesses in the EU and Israel with Russian-speaking customers, and international companies that need a German website. A custom website starts at €1,500, and each additional language is part of a written fixed price. An optional AI chatbot in all three languages costs from €500.",
     preise: [
-      { betrag: "from €990", wofuer: "custom website; each additional language is included in the written fixed price" },
+      { betrag: "from €1,500", wofuer: "custom website; each additional language is included in the written fixed price" },
       { betrag: "from €500", wofuer: "optional AI chatbot in all languages" },
     ],
     fuer: [
@@ -457,7 +457,7 @@ export const loesungenEn: Loesung[] = [
     faqs: [
       {
         q: "How much does a multilingual website cost?",
-        a: "A custom website starts at €990, and each additional language (German, English or Russian) is part of a written fixed price you get before work starts. An AI chatbot that answers in all three languages costs from €500 on top. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "A custom website starts at €1,500, and each additional language (German, English or Russian) is part of a written fixed price you get before work starts. An AI chatbot that answers in all three languages costs from €500 on top. I charge no German VAT under the small business rule (§ 19 UStG).",
       },
       {
         q: "Do you use machine translation?",
@@ -670,13 +670,13 @@ export const katalogEn: KatalogFamilie[] = [
       {
         name: "Multilingual website",
         was: "A custom website in up to three languages (German, English, Russian), each version checked by me.",
-        preis: "from €990, AI chatbot from €500",
+        preis: "from €1,500, AI chatbot from €500",
         seite: "mehrsprachige-websites",
       },
       {
         name: "Website care plan",
         was: "Technical maintenance, updates and small changes to copy and images, so your site stays current.",
-        preis: "from €49/month",
+        preis: "from €69/month",
       },
       {
         name: "Template website",

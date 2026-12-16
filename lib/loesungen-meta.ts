@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import type { Loesung } from "./loesungen-typen";
 import { pageMetadata } from "./seo";
-import { LOESUNGEN_BASIS, LOESUNG_SLUGS, RU_PFAD, loesungPfad } from "./loesungen-pfade";
+import { LOESUNGEN_BASIS, LOESUNG_SLUGS, loesungPfad } from "./loesungen-pfade";
 import { HUB_TEXT } from "../components/v3/LoesungenHub";
 
-/** hreflang der Übersichten: DE, EN und die russische Seite gehören zusammen. */
+/** hreflang der Übersichten: DE und EN sind 1:1 reziprok (RU hat /ru als eigene Startseite). */
 export const HUB_SPRACHEN = {
   de: LOESUNGEN_BASIS.de,
   en: LOESUNGEN_BASIS.en,
-  ru: RU_PFAD,
   "x-default": LOESUNGEN_BASIS.de,
 };
 

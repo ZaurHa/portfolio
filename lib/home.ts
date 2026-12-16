@@ -118,17 +118,6 @@ export function getHomeContent(lang: Locale) {
       external: true,
     },
     {
-      slug: 'mobilwerk',
-      title: 'Mobilwerk',
-      desc: de ? 'Transport & Umzug: eigener Betrieb' : 'Moving & transport: my own business',
-      tag: de ? 'Eigener Betrieb' : 'Own business',
-      image: '/images/mobilwerk-preview.webp',
-      alt: de ? 'Startseite Mobilwerk Transport & Umzug' : 'Mobilwerk moving & transport homepage',
-      bar: 'mobilwerk',
-      href: 'https://mobilwerk.vercel.app',
-      external: true,
-    },
-    {
       slug: 'serlo',
       title: 'Serlo',
       desc: de ? 'Eigene Social-App: Live, Shop, Community' : 'Own social app: live, shop, community',
@@ -165,11 +154,11 @@ export function getHomeContent(lang: Locale) {
     },
     {
       slug: 'klempner',
-      title: de ? 'Muster-Website Klempner' : 'Template website: plumber',
-      desc: de ? 'Design wählen, Inhalte rein, fertig. Ab 490 €' : 'Pick a design, add your content, done. From €490',
-      tag: de ? '6 Designvarianten' : '6 design variants',
+      title: de ? 'Design-Studie Klempner' : 'Design study: plumber',
+      desc: de ? 'Sechs Stilrichtungen für Handwerksbetriebe im Vergleich' : 'Six design directions for trade businesses compared',
+      tag: de ? '6 Stilrichtungen' : '6 design styles',
       image: '/images/klempner-preview.webp',
-      alt: de ? 'Muster-Website für einen Klempnerbetrieb' : 'Template website for a plumbing business',
+      alt: de ? 'Design-Studie für einen Klempnerbetrieb' : 'Design study for a plumbing business',
       bar: 'muster/klempner',
       href: '/muster/klempner',
     },
@@ -180,41 +169,41 @@ export function getHomeContent(lang: Locale) {
 
   const plans: HomePlan[] = [
     {
-      code: de ? 'A: Schnellstart' : 'A: Quick start',
-      name: de ? 'Muster-Website' : 'Template website',
-      desc: de ? 'Fertiges Design, angepasst an deinen Betrieb, deine Farben, dein Logo.' : 'A ready-made design, adapted to your business, colours and logo.',
-      amount: '490',
-      unit: de ? 'einmalig · 3 bis 5 Werktage' : 'one-off · 3 to 5 working days',
+      code: de ? 'A: Standard' : 'A: Standard',
+      name: de ? 'Unternehmens-Website' : 'Company website',
+      desc: de ? 'Individuelles Studio-Design ohne Baukasten (5 bis 10 Seiten), gebaut für Google, Maps und ChatGPT.' : 'Bespoke studio design without builders (5 to 10 pages), built for Google, Maps and ChatGPT.',
+      amount: '1.500',
+      unit: de ? 'pauschal · Endpreis § 19 UStG' : 'fixed · final price § 19 UStG',
       items: de
-        ? ['Design aus der Vorlagen-Auswahl', 'Kontaktformular & SEO-Grundlagen', 'Domain & Hosting im 1. Jahr', '30 Tage Support nach Übergabe']
-        : ['Design from the template range', 'Contact form & SEO basics', 'Domain & hosting in year one', '30 days of support after handover'],
-      cta: de ? 'Design wählen' : 'Choose a design',
-      href: '/muster',
-    },
-    {
-      code: de ? 'B: Individuell' : 'B: Custom',
-      name: de ? 'Custom-Website' : 'Custom website',
-      desc: de ? 'Individuell für dich gestaltet: Aufbau, Look und Inhalte nach Maß.' : 'Designed just for you: structure, look and content made to measure.',
-      amount: '990',
-      unit: de ? 'einmalig · 7 bis 14 Werktage' : 'one-off · 7 to 14 working days',
-      items: de
-        ? ['Eigenes Design statt Vorlage', 'SEO-optimiert, mobile-first', 'Domain & Hosting im 1. Jahr', '30 Tage Support nach Übergabe']
-        : ['Your own design, not a template', 'SEO-optimised, mobile-first', 'Domain & hosting in year one', '30 days of support after handover'],
+        ? ['5 bis 10 Seiten (Start, Leistungen, Regionen, Projekte, Kontakt)', 'Multi-Page-SEO & KI-Architektur (Schema + llms.txt)', '1 Monat Änderungen + 30-Tage-Search-Console-Update', 'Domain & Hosting direkt in deinem Konto']
+        : ['5 to 10 pages (home, services, regional, projects, contact)', 'Multi-page SEO & AI structure (Schema + llms.txt)', '30 days adjustments + Search Console update', 'Domain & hosting in your own account'],
       cta: de ? 'Projekt starten' : 'Start a project',
-      href: `${p}/kontakt?package=custom`,
+      href: `${p}/kontakt?package=standard`,
       hot: true,
     },
     {
-      code: de ? 'C: Laufend' : 'C: Ongoing',
-      name: de ? 'SEO & Wartung' : 'SEO & care',
-      desc: de ? 'Damit deine Seite gefunden wird, aktuell bleibt und sicher läuft.' : 'So your site gets found, stays current and runs securely.',
-      amount: '99',
-      unit: de ? 'pro Monat' : 'per month',
+      code: de ? 'B: Mehrsprachig & B2B' : 'B: Multilingual & B2B',
+      name: de ? 'Wachstums-Plattform' : 'Growth platform',
+      desc: de ? 'Für mehrsprachige Betriebe (DE/RU/EN) oder große B2B-Strukturen mit 20 bis 60+ Seiten.' : 'For multilingual companies (DE/RU/EN) or large B2B sites with 20 to 60+ pages.',
+      amount: '2.500',
+      unit: de ? 'typischerweise 2.500 bis 5.000 € · Festpreis' : 'typically €2,500 to €5,000 · fixed quote',
       items: de
-        ? ['Suchmaschinen-Optimierung', 'Updates & Pflege', 'Ein fester Ansprechpartner']
-        : ['Search engine optimisation', 'Updates & maintenance', 'One fixed point of contact'],
+        ? ['Deutsch, Russisch, Englisch & weitere Sprachen', 'Gezielte Leistungs-, Branchen- und Ortsseiten', 'Eigene Videos, Rechner oder Bewerber-Flows', 'Vollständige Google- & Bing-Einrichtung']
+        : ['German, Russian, English & more', 'Dedicated service, niche & regional pages', 'Custom videos, calculators or recruiting flows', 'Complete Google & Bing setup'],
+      cta: de ? 'Erstgespräch anfragen' : 'Request intro call',
+      href: `${p}/kontakt?package=multi`,
+    },
+    {
+      code: de ? 'C: Optional' : 'C: Optional',
+      name: de ? 'Betreuung & Statistik' : 'Care & SEO growth',
+      desc: de ? 'Damit deine Seite dauerhaft gepflegt bleibt, wächst und echte Zahlen ausgewertet werden.' : 'Ongoing updates, technical security and continuous search analytics.',
+      amount: '69',
+      unit: de ? 'pro Monat · jederzeit kündbar' : 'per month · flexible',
+      items: de
+        ? ['Laufende Text- und Bildanpassungen', 'Search-Console- & Ranking-Kontrolle', 'Ein fester Ansprechpartner (DE & RU)']
+        : ['Ongoing copy & image updates', 'Search Console & ranking monitoring', 'Direct point of contact (DE & RU)'],
       cta: de ? 'Anfragen' : 'Enquire',
-      href: `${p}/kontakt?package=seo`,
+      href: `${p}/kontakt?package=betreuung`,
     },
   ];
 
@@ -225,12 +214,12 @@ export function getHomeContent(lang: Locale) {
       l1: de ? 'Websites, die' : 'Websites that',
       accent: de ? 'Anfragen' : 'win',
       outline: de ? 'bringen' : 'clients',
-      subPrice: de ? 'Festpreis ab 490 €' : 'Fixed price from €490',
-      subPlace: de ? 'aus Geretsried für München & Oberland' : 'from Geretsried for Munich & the Oberland',
+      subPrice: de ? 'Festpreis ab 1.500 €' : 'Fixed price from €1,500',
+      subPlace: de ? 'aus Geretsried für München, Oberland & bundesweit' : 'from Geretsried for Munich, Oberland & remote',
       lead: de
-        ? 'Für Handwerker, Selbstständige und kleine Betriebe, die keine Zeit für Webdesign haben.'
-        : 'For tradespeople, freelancers and small businesses with no time for web design.',
-      leadStrong: de ? 'In 3 bis 5 Werktagen online' : 'Online in 3 to 5 working days',
+        ? 'Für Handwerker, Bau-, Logistik- und lokale Betriebe, die online endlich passende Anfragen gewinnen wollen.'
+        : 'For tradespeople, construction, logistics and local businesses that want steady online enquiries.',
+      leadStrong: de ? 'In 1 bis 2 Wochen online' : 'Online in 1 to 2 weeks',
       leadTail: de ? ', mit einem Ansprechpartner von Anfang bis Ende.' : ', with one point of contact from start to finish.',
       ctaPrimary: de ? 'Kostenloses Erstgespräch' : 'Free initial call',
       stageAlt: de ? 'Laptop und Handy mit Websites, die BrandWerkX für Kunden gebaut hat' : 'Laptop and phone showing websites BrandWerkX built for clients',
@@ -241,16 +230,16 @@ export function getHomeContent(lang: Locale) {
     ticket: {
       title: de ? 'Arbeitsauftrag' : 'Work order',
       rows: [
-        [de ? 'Leistung' : 'Service', de ? 'Muster-Website, an dich angepasst' : 'Template website, adapted to you'],
-        [de ? 'Lieferzeit' : 'Delivery', de ? '3 bis 5 Werktage' : '3 to 5 working days'],
-        [de ? 'Ort' : 'Area', de ? 'Geretsried · München & Oberland · vor Ort oder digital' : 'Geretsried · Munich & Oberland · on-site or remote'],
-        [de ? 'Inklusive' : 'Included', de ? 'Domain & Hosting im 1. Jahr' : 'Domain & hosting in year one'],
+        [de ? 'Leistung' : 'Service', de ? 'Individuelle Unternehmens-Website ohne Baukasten' : 'Bespoke company website without builders'],
+        [de ? 'Lieferzeit' : 'Delivery', de ? '1 bis 2 Wochen ab Freigabe' : '1 to 2 weeks from approval'],
+        [de ? 'Ort' : 'Area', de ? 'Geretsried · München & bundesweit digital' : 'Geretsried · Munich & remote nationwide'],
+        [de ? 'Inklusive' : 'Included', de ? '1 Monat Änderungen + 30-Tage-SEO-Check' : '30 days adjustments + SEO check'],
         [de ? 'Antwort' : 'Reply', de ? 'meist innerhalb 24 h' : 'usually within 24 h'],
       ] as [string, string][],
       contactLabel: de ? 'Kontakt' : 'Contact',
       stampTop: de ? 'Festpreis' : 'Fixed price',
       stampFrom: de ? 'ab' : 'from',
-      stampFoot: de ? 'Muster · Endpreis' : 'Template · final price',
+      stampFoot: de ? 'Endpreis · § 19 UStG' : 'Final price · § 19 UStG',
     },
     reel: {
       label: de ? `Showreel · ${projectCount} Projekte` : `Showreel · ${projectCount} projects`,
@@ -274,8 +263,8 @@ export function getHomeContent(lang: Locale) {
       hc: de ? 'Keine' : 'No',
       h2: de ? 'Überraschungen' : 'surprises',
       text: de
-        ? 'Endpreise nach § 19 UStG, keine Umsatzsteuer obendrauf. Domain & Hosting im 1. Jahr inklusive.'
-        : 'Final prices under § 19 UStG (German small business rule), no VAT on top. Domain & hosting included in year one.',
+        ? 'Endpreise nach § 19 UStG (Kleinunternehmerregelung). Domain und Hosting laufen direkt in deinem eigenen Konto, ohne monatliches Baukasten-Abo.'
+        : 'Final prices under § 19 UStG (German small business rule, no VAT). Domain and hosting stay in your own account, with zero builder lock-in.',
       boardTitle: de ? 'Preistafel' : 'Price board',
       boardMeta: de ? 'Stand 2026 · Endpreise' : 'Valid 2026 · final prices',
       from: de ? 'ab' : 'from',
@@ -283,11 +272,11 @@ export function getHomeContent(lang: Locale) {
       plans,
       extrasLabel: de ? 'Extras' : 'Extras',
       extras: (de
-        ? [['Nur Wartung', 'ab 49 € / Monat'], ['Zusätzliche Seite', 'ab 99 €'], ['Speed-Optimierung', '199 € einmalig'], ['Google-Unternehmensprofil einrichten', '149 € einmalig']]
-        : [['Maintenance only', 'from €49 / month'], ['Additional page', 'from €99'], ['Speed optimisation', '€199 one-off'], ['Google Business Profile setup', '€149 one-off']]) as [string, string][],
+        ? [['Betreuung & SEO-Check', 'ab 69 € / Monat'], ['Zusätzliche Seite', 'ab 99 €'], ['Speed-Optimierung', '199 € einmalig'], ['Google-Unternehmensprofil einrichten', '149 € einmalig']]
+        : [['Care & SEO check', 'from €69 / month'], ['Additional page', 'from €99'], ['Speed optimisation', '€199 one-off'], ['Google Business Profile setup', '€149 one-off']]) as [string, string][],
       foot: de
-        ? ['Festpreis vorab', 'Keine USt (§ 19 UStG)', 'Domain & Hosting 1. Jahr', '30 Tage Support']
-        : ['Fixed price upfront', 'No VAT (§ 19 UStG)', 'Domain & hosting year one', '30 days support'],
+        ? ['Festpreis vorab', 'Endpreis (§ 19 UStG)', 'Domain & Hosting im Kundenkonto', '1 Monat Änderungen + 30-Tage-SEO']
+        : ['Fixed price upfront', 'Final price (§ 19 UStG)', 'Domain & hosting client-owned', '30 days updates + SEO check'],
       details: de ? 'Alle Leistungen & Details' : 'All services & details',
     },
     ki: {
@@ -322,8 +311,8 @@ export function getHomeContent(lang: Locale) {
           text: de
             ? 'Jede Woche geprüfte Ideen, mit denen Betriebe Geld verdienen oder sparen, auf Wunsch mit fertigem Paket zum Umsetzen.'
             : 'Vetted ideas every week for businesses to earn or save money, with a ready-to-build package on request.',
-          href: '/de/ki-chancen',
-          cta: de ? 'Aktuelle Ausgabe' : 'Current issue (German)',
+          href: '/de/loesungen',
+          cta: de ? 'Alle Lösungen ansehen' : 'View all solutions',
         },
       ],
       cta: de ? 'KI-Erstgespräch anfragen' : 'Request an AI intro call',
@@ -335,20 +324,20 @@ export function getHomeContent(lang: Locale) {
       h2: de ? 'bis' : 'to',
       h2o: de ? 'online' : 'online',
       text: de
-        ? 'Du lieferst die Infos, ich den Rest. Wir sprechen per Telefon, WhatsApp oder persönlich bei dir vor Ort, ganz wie es dir passt.'
-        : 'You send the info, I do the rest. We talk by phone, WhatsApp or in person at your business, whatever suits you.',
+        ? 'Du lieferst die Kerninfos zu deinem Betrieb, ich übernehme Struktur, Design, Texte und Technik. Wir sprechen per Telefon, Video oder WhatsApp.'
+        : 'You share the core facts about your business; I handle structure, design, copy and code. We coordinate via phone, video or WhatsApp.',
       steps: (de
         ? [
-            ['Design wählen', 'Vorlage aussuchen oder individuell starten. Wir klären es im Erstgespräch.'],
-            ['Infos senden', 'Logo, Texte, Farben: per Mail oder WhatsApp, ganz unkompliziert.'],
-            ['Website live', 'Ich baue, du gibst frei. Muster-Website in 3 bis 5 Werktagen.'],
-            ['Übergabe & Support', 'Du bekommst alles übergeben, plus 30 Tage Support danach.'],
+            ['Erstgespräch & Struktur', 'Wir klären Ziel, Leistungen und Suchbegriffe. Daraus entsteht dein Seitenkonzept mit klarem Festpreis.'],
+            ['Kerninfos & Entwurf', 'Du schickst Logo, Stichpunkte und vorhandene Fotos per WhatsApp oder Mail. Daraus schreibe ich die Seitentexte.'],
+            ['Bau & Vorschau', 'Ich gestalte und programmiere die Website individuell. Nach deiner Freigabe geht sie meist in 1 bis 2 Wochen live.'],
+            ['Übergabe & 30-Tage-Check', 'Domain, Hosting und Code liegen in deinem Konto, plus 1 Monat Änderungen und ein Search-Console-Update nach 30 Tagen.'],
           ]
         : [
-            ['Choose a design', 'Pick a template or start custom. We sort it out in the first call.'],
-            ['Send your info', 'Logo, copy, colours: by email or WhatsApp, no fuss.'],
-            ['Website live', 'I build, you approve. Template websites in 3 to 5 working days.'],
-            ['Handover & support', 'You get everything handed over, plus 30 days of support.'],
+            ['Intro call & structure', 'We clarify goals, services and search intent, then agree on a clear sitemap and fixed price.'],
+            ['Core info & draft', 'You send your logo, key facts and existing photos via WhatsApp or email. I draft the full page copy.'],
+            ['Build & preview', 'I design and code your site from scratch. Usually live within 1 to 2 weeks once approved.'],
+            ['Handover & 30-day review', 'Domain, hosting and code stay in your account, plus 30 days of adjustments and a Search Console update.'],
           ]) as [string, string][],
     },
     about: {
@@ -358,8 +347,8 @@ export function getHomeContent(lang: Locale) {
       bigEm: de ? 'Ein Ansprechpartner' : 'One point of contact',
       big2: de ? ', vom ersten Anruf bis zur fertigen Seite' : ', from the first call to the finished site',
       text: de
-        ? 'Ich bin Zaur Hatuev, Webdesigner und Entwickler aus Geretsried. Ich baue Websites für Betriebe, die keine Zeit für Webdesign haben, und betreibe mit Mobilwerk selbst einen. Ich weiß also, worauf es ankommt: schnell online, gut gefunden werden, Anfragen bekommen.'
-        : "I'm Zaur Hatuev, a web designer and developer from Geretsried. I build websites for businesses that have no time for web design, and run one myself, Mobilwerk. So I know what matters: online fast, easy to find, getting enquiries.",
+        ? 'Ich bin Zaur Hatuev, Webdesigner und Entwickler aus Geretsried. Ich baue individuelle Websites für Bau-, Logistik-, Umzugs- und lokale Betriebe, die online verlässlich Anfragen gewinnen wollen.'
+        : "I'm Zaur Hatuev, a web designer and developer from Geretsried. I build custom websites for construction, logistics, moving and local businesses focused on winning reliable inquiries.",
       kv: (de
         ? [['Servicegebiet', 'München & Oberland'], ['Zusammenarbeit', 'Vor Ort & digital']]
         : [['Service area', 'Munich & Oberland'], ['Working', 'On-site & remote']]) as [string, string][],
@@ -395,16 +384,16 @@ export function getHomeContent(lang: Locale) {
       label: de ? 'Häufige Fragen' : 'Common questions',
       items: (de
         ? [
-            ['Was kostet meine Website?', 'Eine Muster-Website gibt es ab 490 €, eine individuelle Custom-Website ab 990 €. Das sind Endpreise. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer. Ab dem zweiten Jahr fallen für Domain und Hosting etwa 10 bis 15 € im Monat an.'],
-            ['Wie schnell ist meine Seite online?', 'Eine Muster-Website ist in 3 bis 5 Werktagen fertig, eine Custom-Website in 7 bis 14 Werktagen, gerechnet ab dem Tag, an dem Logo, Texte und Farben da sind.'],
-            ['Brauche ich eine eigene Domain und Hosting?', 'Nein. Domain und Hosting sind im ersten Jahr inklusive. Darum kümmere ich mich.'],
-            ['Was passiert nach der Übergabe?', 'Du bekommst 30 Tage Support. Danach kannst du Wartung ab 49 € oder SEO & Wartung ab 99 € im Monat dazubuchen, musst du aber nicht.'],
+            ['Was kostet meine Website?', 'Eine individuelle Unternehmens-Website startet bei 1.500 € pauschal. Größere B2B- oder mehrsprachige Websites kalkuliere ich vor dem Start zum Festpreis. Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus.'],
+            ['Wie schnell ist meine Seite online?', 'Je nach Umfang dauert eine individuelle Website in der Regel 1 bis 2 Wochen, gerechnet ab der Entwurfsfreigabe und deinen Kerninfos.'],
+            ['Gehören Domain und Hosting mir?', 'Ja, zu 100 %. Domain und Hosting laufen direkt auf deinem eigenen Konto ohne monatliche Baukasten-Abos. Für eine .de-Domain fallen direkt beim Anbieter meist rund 10 bis 15 € pro Jahr an.'],
+            ['Was passiert nach der Übergabe?', 'Im Preis enthalten sind 1 Monat Änderungen an Texten und Bildern sowie ein Keyword-Update nach 30 Tagen anhand der Google Search Console. Danach kannst du optional Betreuung ab 69 € pro Monat buchen.'],
           ]
         : [
-            ['What does my website cost?', 'A template website starts at €490, a custom website at €990. These are final prices. As a small business under § 19 UStG I charge no VAT.'],
-            ['How fast will my site be online?', 'A template website is ready in 3 to 5 working days, a custom website in 7 to 14 working days, counted from the day logo, copy and colours are in.'],
-            ['Do I need my own domain and hosting?', "No. Domain and hosting are included in the first year. I'll take care of it."],
-            ['What happens after handover?', 'You get 30 days of support. After that you can add maintenance from €49 or SEO & care from €99 per month, but you don’t have to.'],
+            ['What does my website cost?', 'A bespoke company website starts at €1,500 fixed. Larger B2B or multilingual sites get a written fixed quote before we start. Under German § 19 UStG no VAT is charged.'],
+            ['How fast will my site be online?', 'Depending on scope, a custom website usually goes live in 1 to 2 weeks once your key info and design draft are approved.'],
+            ['Do I own my domain and hosting?', 'Yes, 100%. Domain and hosting are set up directly in your own account with no builder subscriptions.'],
+            ['What happens after handover?', 'One month of text/image adjustments plus a 30-day Google Search Console keyword review are included. Optional ongoing care starts at €69 per month.'],
           ]) as [string, string][],
     },
     final: {

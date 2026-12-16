@@ -1,32 +1,37 @@
 import "../globals.css";
 import "../design-v3.css";
+import "../refokus.css";
 import type { Metadata } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
-import { baseMetadata, jsonLd } from "../../lib/root";
+import { baseMetadata, fontClassName, jsonLdRu } from "../../lib/root";
+import RefokusShell from "../../components/refokus/RefokusShell";
+import RefokusMotionEngine from "../../components/refokus/RefokusMotionEngine";
 import RevealOnScroll from "../../components/v3/RevealOnScroll";
 import PointerFx from "../../components/v3/PointerFx";
 
 export { viewport } from "../../lib/root";
 
-export const metadata: Metadata = { ...baseMetadata };
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: {
+    default: "Разработка сайтов в Германии на русском и немецком | BrandWerkX",
+    template: "%s | BrandWerkX",
+  },
+  description:
+    "Разработка сайтов в Германии на русском, немецком и английском для стройки, логистики, переездов и локального бизнеса. Impressum, DSGVO, профиль в Google и видимость в ChatGPT.",
+};
 
-// Dieselben Schriften wie auf /de und /en, hier zusätzlich mit kyrillischen Zeichen.
-// Nur diese Seite lädt sie, die deutschen und englischen Seiten bleiben unverändert.
-const inter = Inter({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
-const interTight = Inter_Tight({ subsets: ["latin", "cyrillic"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
-const fontClassName = `${inter.variable} ${interTight.variable} ${jetbrainsMono.variable}`;
-
-/** Eigenes Root-Layout für die russische Seite (/ru): <html lang="ru">, gleiche Gestaltung wie /de und /en. */
+/** Eigenes Root-Layout für den gesamten russischsprachigen Hub (/ru/*): <html lang="ru">. */
 export default function RuLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={fontClassName}>
+    <html lang="ru" suppressHydrationWarning className={fontClassName}>
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdRu) }} />
       </head>
-      <body className="bg-black text-white font-sans min-h-screen" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
-        {children}
+      <body className="rf-body min-h-screen">
+        <RefokusShell lang="ru">{children}</RefokusShell>
+        <RefokusMotionEngine />
         <RevealOnScroll />
         <PointerFx />
       </body>

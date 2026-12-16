@@ -42,9 +42,9 @@
    ============================================ */
 :root {
   /* Accent (Cyan) — primäre Markenfarbe */
-  --bw-accent: #00ffe7;
+  --bw-accent: #6A61FF;
   --bw-accent-hover: #00e8d1;
-  --bw-accent-rgb: 0, 255, 231;
+  --bw-accent-rgb: 82, 71, 255;
 
   /* Surfaces (Hintergründe) */
   --bw-bg: #050505;
@@ -120,7 +120,7 @@ h3 { font-size: 1.3em; }
 
 /* === FOCUS VISIBLE – Keyboard Navigation === */
 *:focus-visible {
-  outline: 2px solid rgba(0, 255, 231, 0.7);
+  outline: 2px solid rgba(82, 71, 255, 0.7);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -166,9 +166,9 @@ a {
 
 /* Modal Neumorphism */
 
-/* Responsive padding for main */
+/* Full-bleed sections handle their own container padding */
 @media (max-width: 600px) {
-  main { padding-left: 0.5rem; padding-right: 0.5rem; }
+  main { padding-left: 0; padding-right: 0; }
 }
 
 /* Smooth transitions for interactive elements */
@@ -674,7 +674,7 @@ hr {
 .logo-b, .logo-ch, .logo-x { display: inline-block; }
 .logo-b  { animation: logo-b-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .logo-ch { animation: logo-ch-in 0.32s ease-out both; }
-.logo-x  { color: #00ffe7; animation: logo-x-in 0.6s ease-out 0.95s both; }
+.logo-x  { color: #6A61FF; animation: logo-x-in 0.6s ease-out 0.95s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-b, .logo-ch, .logo-x { animation: none !important; }

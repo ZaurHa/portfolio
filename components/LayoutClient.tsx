@@ -223,8 +223,8 @@ export default function LayoutClient({ children, lang, dict }: Props) {
               <span className="v3-foot-logo">BrandWerk<span>X</span></span>
               <p>
                 {lang === 'de'
-                  ? 'Websites für Handwerker, Selbstständige und kleine Betriebe. Festpreis ab 490 €.'
-                  : 'Websites for tradespeople, freelancers and small businesses. Fixed price from €490.'}
+                  ? 'Websites für Handwerker, Bau, Logistik und lokale Betriebe. Festpreis ab 1.500 €.'
+                  : 'Websites for construction, logistics and local businesses. Fixed price from €1,500.'}
               </p>
             </div>
             <div>

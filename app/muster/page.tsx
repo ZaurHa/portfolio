@@ -16,7 +16,7 @@ const icons = { wrench: IconWrench, bolt: IconBolt, sparkle: IconSparkle };
 
 const PAGE_CSS = `
 .mx-card{ display:block; position:relative; height:100%; box-sizing:border-box; padding:28px; border-radius:20px; background:var(--mx-surface); border:1px solid var(--mx-line); text-decoration:none; color:var(--mx-text); transition:border-color .2s, transform .2s; }
-.mx-card:hover{ border-color:rgba(0,255,231,.5); transform:translateY(-2px); }
+.mx-card:hover{ border-color:rgba(106,97,255,.55); transform:translateY(-2px); }
 .mx-card:hover .mx-card-cta{ color:var(--mx-accent); }
 .mx-card-cta{ margin-top:24px; font-size:14px; font-weight:600; color:var(--mx-text); transition:color .2s; }
 .mx-dots{ display:flex; align-items:center; gap:6px; }
@@ -40,17 +40,16 @@ export default function MusterIndex() {
         {/* Intro */}
         <div style={{ maxWidth: 640, marginBottom: 48 }}>
           <p className="mx-label" style={{ margin: "0 0 16px", color: "var(--mx-accent)" }}>
-            Website-Muster · ab 490 €
+            Design-Beispiele · BrandWerkX
           </p>
           <h1
             className="mx-display"
             style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.02, margin: 0 }}
           >
-            Fertige Designs für Handwerk &amp; Studios
+            Design-Stile für Handwerk &amp; Studios
           </h1>
           <p style={{ color: "var(--mx-muted)", fontSize: 17, lineHeight: 1.6, margin: "20px 0 0" }}>
-            Wähl deine Branche, vergleich die Versionen und such dir deinen Favoriten aus. Ich passe ihn an
-            dein Unternehmen an. In 3 bis 5 Werktagen ist deine Website online.
+            Vergleiche verschiedene Stilrichtungen und Layouts direkt im Browser. Jede Website wird individuell an deinen Betrieb und deine Region angepasst.
           </p>
         </div>
 

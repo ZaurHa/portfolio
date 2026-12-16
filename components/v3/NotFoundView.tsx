@@ -10,7 +10,7 @@ export default function NotFoundView() {
             <span className="v3-mono"><span className="v3-dot" />Fehler 404 · Error 404</span>
           </div>
           <h1 className="v3-h1 v3-h1-page">
-            <span className="l">Seite</span>
+            <span className="l">Seite</span>{" "}
             <span className="l"><span className="c">nicht</span> gefunden</span>
           </h1>
           <div className="v3-page-hero-grid">
@@ -25,8 +25,8 @@ export default function NotFoundView() {
             </div>
           </div>
           <nav className="v3-facts" aria-label="Wichtige Seiten">
-            <div><span className="v3-mono">Leistungen</span><Link className="v" href="/de/leistungen">Preise ab 490 € →</Link></div>
-            <div><span className="v3-mono">Designs</span><Link className="v" href="/muster">Vorlagen ansehen →</Link></div>
+            <div><span className="v3-mono">Leistungen</span><Link className="v" href="/de/leistungen">Preise ab 1.500 € →</Link></div>
+            <div><span className="v3-mono">Branchen</span><Link className="v" href="/de/webdesign">Webdesign-Übersicht →</Link></div>
             <div><span className="v3-mono">Projekte</span><Link className="v" href="/de/projekte">Referenzen →</Link></div>
             <div><span className="v3-mono">Kontakt</span><Link className="v" href="/de/kontakt">Anfrage senden →</Link></div>
           </nav>

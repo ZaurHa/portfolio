@@ -9,9 +9,15 @@ import TileVideoToggle from "../../../components/v3/TileVideoToggle";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
+  const languages = {
+    de: "/de/projekte",
+    en: "/en/projekte",
+    ru: "/ru/proekty",
+    "x-default": "/de/projekte",
+  };
   return lang === "en"
-    ? pageMetadata({ lang, path: "/projekte", title: "Web Design Projects & References", description: "BrandWerkX references: websites for logistics (MRG, IP Logistik, MH Logistik), moving companies, a DPF workshop and a beauty studio, plus own apps and AI systems." })
-    : pageMetadata({ lang, path: "/projekte", title: "Webdesign Referenzen & Projekte", description: "Referenzen von BrandWerkX: Websites für Logistik (MRG, IP Logistik, MH Logistik), Umzugsbetriebe, eine DPF-Werkstatt und ein Kosmetikstudio, plus eigene Apps und KI-Systeme." });
+    ? pageMetadata({ lang, path: "/projekte", title: "Web Design Projects & References", description: "BrandWerkX client websites for construction (TanKarDar), logistics (MRG, IP, MH), moving (Flott, SM Team), workshop and studios.", languages })
+    : pageMetadata({ lang, path: "/projekte", title: "Webdesign Referenzen & Projekte", description: "Referenzen von BrandWerkX: Websites für Bau (TanKarDar), Logistik (MRG, IP, MH), Umzug (Flott, SM Team), Werkstatt und Studios.", languages });
 }
 
 type Project = {
@@ -56,7 +62,7 @@ function getProjects(de: boolean, lang: string): Project[] {
       alt: de ? "Website Zaira Beauty Face" : "Zaira Beauty Face website",
       bar: "zairabeauty.de",
       href: `/${lang}/projekte/zaira-beauty`,
-      cta: de ? "Case Study lesen" : "Read case study",
+      cta: de ? "Fallstudie lesen" : "Read case study",
       live: true,
     },
     {
@@ -76,13 +82,6 @@ function getProjects(de: boolean, lang: string): Project[] {
       bar: "mrg-logistik.de",
       href: "https://mrg-logistik.de",
       cta: de ? "Website ansehen" : "View website",
-      results: [
-        { value: "224", label: de ? "Klicks aus Google" : "clicks from Google", delta: "+918 %" },
-        { value: de ? "8.223" : "8,223", label: de ? "Impressionen in Google" : "impressions in Google", delta: "+1.374 %" },
-      ],
-      resultsSource: de
-        ? "Quelle: Google Search Console, 29.06. bis 27.09.2026 im Vergleich zu den 3 Monaten davor"
-        : "Source: Google Search Console, 29 Jun to 27 Sep 2026 compared with the previous 3 months",
       external: true,
       live: true,
     },
@@ -226,22 +225,23 @@ function getProjects(de: boolean, lang: string): Project[] {
     },
     {
       slug: "tankardar",
-      title: "TKD Renovieren",
-      kind: de ? "Innenausbau · Website in Arbeit" : "Interior finishing · Website in progress",
+      title: "TanKarDar UG",
+      kind: de ? "Innenausbau · 4 Sprachen · Live" : "Interior finishing · 4 languages · Live",
       year: "2026",
       place: "Bornheim",
       desc: de
-        ? "Neue Website für einen Betrieb für Renovierung und Innenausbau aus Bornheim zwischen Köln und Bonn, der bisher keine eigene Website hatte: eine eigene Seite für jede Leistung, etwa Trockenbau oder Türen und Böden, und eine Seite nur für Firmen und Hausverwaltungen. Der Kunde hat sich aus zwei Entwürfen für diesen entschieden. Die Fotos sind noch Beispielbilder, der Livegang wird vorbereitet."
-        : "New website for a renovation and interior finishing business from Bornheim between Cologne and Bonn that had no website of its own: a dedicated page for every service, such as drywall or doors and floors, and a page just for companies and property managers. The client chose this one out of two drafts. The photos are still sample images; launch is being prepared.",
-      done: de ? ["Eigene Seite für Firmen und Hausverwaltungen", "Spachtelstufen Q2 bis Q4 als Tabelle", "Einsatzgebiet mit Fahrzeiten"] : ["Dedicated page for companies and property managers", "Plaster finish levels Q2 to Q4 as a table", "Service area with travel times"],
+        ? "Viersprachige Website (60 Seiten auf Deutsch, Russisch, Ukrainisch und Ungarisch) für einen Betrieb für Trockenbau, Türen und Innenausbau im Raum Bonn und Köln: eigene Leistungs- und Ortsseiten, Spachtelstufen-Tabelle Q2 bis Q4, Bereich für Hausverwaltungen, direkter WhatsApp-Kontakt und eingerichtetes Google-Profil."
+        : "Four-language website (60 pages in German, Russian, Ukrainian and Hungarian) for a drywall, doors and interior finishing company around Bonn and Cologne: dedicated service and city pages, Q2 to Q4 plaster levels table, B2B property manager section, direct WhatsApp and Google Business Profile.",
+      done: de ? ["60 Seiten in 4 Sprachen (DE/RU/UK/HU)", "Spachtelstufen Q2 bis Q4 & Ortsseiten", "Google-Profil & Search Console live"] : ["60 pages in 4 languages (DE/RU/UK/HU)", "Plaster levels Q2 to Q4 & city pages", "Google Profile & Search Console live"],
       stack: ["Astro", "Cloudflare", "SEO"],
       image: "/images/tankardar-preview.webp",
       video: "/videos/tankardar-hero.mp4",
-      alt: de ? "Vorschau der neuen Website von TKD Renovieren aus Bornheim" : "Preview of the new TKD Renovieren website from Bornheim",
-      bar: de ? "TKD Renovieren · Vorschau" : "TKD Renovieren · preview",
-      href: "https://tkd-entwurf-1.zaurhatu.workers.dev",
-      cta: de ? "Vorschau ansehen" : "View preview",
+      alt: de ? "Website von TanKarDar UG aus Bornheim" : "Website of TanKarDar UG from Bornheim",
+      bar: "tkd-renovieren.de",
+      href: "https://tkd-renovieren.de",
+      cta: de ? "Website ansehen" : "View website",
       external: true,
+      live: true,
     },
     {
       slug: "vorfrist",
@@ -260,26 +260,6 @@ function getProjects(de: boolean, lang: string): Project[] {
       live: true,
     },
     {
-      slug: "mobilwerk",
-      title: "Mobilwerk",
-      kind: de ? "Transport & Umzug · Eigener Betrieb" : "Moving & transport · Own business",
-      year: "2026",
-      place: de ? "München" : "Munich",
-      desc: de
-        ? "Firmen-Website für meinen eigenen Transport- und Umzugsbetrieb: Branding, Leistungen, Ablauf und Kontakt. Hier teste ich selbst, was für Handwerks- und Dienstleistungsbetriebe funktioniert."
-        : "Company website for my own moving and transport business: branding, services, process and contact. This is where I test what works for trade and service businesses.",
-      done: de ? ["Eigenes Branding & Logo", "Mobil optimiert", "Anfrage per Telefon & WhatsApp"] : ["Own branding & logo", "Mobile-optimised", "Enquiries by phone & WhatsApp"],
-      stack: ["Next.js", "TypeScript", "TailwindCSS"],
-      image: "/images/mobilwerk-preview.webp",
-      video: "/videos/mobilwerk-hero.mp4",
-      alt: de ? "Website Mobilwerk Transport & Umzug" : "Mobilwerk moving & transport website",
-      bar: "mobilwerk",
-      href: "https://mobilwerk.vercel.app",
-      cta: de ? "Website ansehen" : "View website",
-      external: true,
-      live: true,
-    },
-    {
       slug: "serlo",
       title: "Serlo",
       kind: de ? "Eigene Social-App · iOS + Web" : "Own social app · iOS + web",
@@ -288,7 +268,7 @@ function getProjects(de: boolean, lang: string): Project[] {
       desc: de
         ? "Eigene Social-Media-Plattform mit Video-Feed, Live-Streaming, Geschenken und integriertem Shop, als iOS-App im App Store und als Web-App. Design, Entwicklung und Betrieb komplett aus einer Hand."
         : "Own social platform with video feed, live streaming, gifts and an integrated shop, as an iOS app on the App Store and as a web app. Design, development and operation in one hand.",
-      done: de ? ["Live im App Store", "Live-Streaming, Gifts & Shop", "Web-App auf serlo.ch"] : ["Live on the App Store", "Live streaming, gifts & shop", "Web app on serlo.ch"],
+      done: de ? ["Live im App Store", "Live-Streaming, Geschenke & Shop", "Web-App auf serlo.ch"] : ["Live on the App Store", "Live streaming, gifts & shop", "Web app on serlo.ch"],
       stack: ["React Native", "Next.js", "Supabase", "LiveKit"],
       image: "/images/serlo-preview-2026.webp",
       video: "/videos/serlo-hero-2026.mp4",
@@ -352,9 +332,9 @@ function getProjects(de: boolean, lang: string): Project[] {
       image: "/images/ki-chancen-preview.webp",
       video: "/videos/ki-chancen-hero.mp4",
       alt: de ? "Die Seite KI-Chancen der Woche auf brandwerkx.de" : "The weekly AI opportunities page on brandwerkx.de",
-      bar: "brandwerkx.de/de/ki-chancen",
-      href: "/de/ki-chancen",
-      cta: de ? "Aktuelle Ausgabe lesen" : "Read the current issue (German)",
+      bar: "brandwerkx.de/de/loesungen",
+      href: "/de/loesungen",
+      cta: de ? "KI-Lösungen ansehen" : "View AI solutions",
       live: true,
     },
     {
@@ -375,21 +355,21 @@ function getProjects(de: boolean, lang: string): Project[] {
     },
     {
       slug: "klempner",
-      title: de ? "Muster-Website Klempner" : "Template website: plumber",
-      kind: de ? "Handwerk · Muster-Designs" : "Trades · template designs",
+      title: de ? "Design-Studie Klempner" : "Design study: plumber",
+      kind: de ? "Handwerk · 6 Stilrichtungen" : "Trades · 6 design styles",
       year: "2025",
-      place: de ? "Vorlage" : "Template",
+      place: de ? "Stilprobe" : "Style study",
       desc: de
-        ? "Fertige Website-Designs für Klempner und Sanitärbetriebe in sechs Varianten. Du wählst ein Design, ich passe Logo, Farben und Texte an, ab 490 €, in 3 bis 5 Werktagen online."
-        : "Ready-made website designs for plumbing businesses in six variants. You pick one, I adapt logo, colours and copy, from €490, online in 3 to 5 working days.",
-      done: de ? ["6 Designvarianten", "Mobil zuerst gebaut", "Ab 490 € Festpreis"] : ["6 design variants", "Built mobile-first", "From €490 fixed price"],
+        ? "Sechs eigenständige Design-Richtungen für Sanitär- und Handwerksbetriebe im direkten Vergleich, als visuelle Orientierung vor dem individuellen Bau."
+        : "Six distinct design directions for plumbing and trade businesses side by side as a visual reference before custom development.",
+      done: de ? ["6 Stilrichtungen im Vergleich", "Mobil zuerst gedacht", "Individuell umgesetzt ab 1.500 €"] : ["6 design styles compared", "Built mobile-first", "Custom build from €1,500"],
       stack: ["HTML", "CSS", "SEO"],
       image: "/images/klempner-preview.webp",
       video: "/videos/klempner-varianten.mp4",
-      alt: de ? "Muster-Website für einen Klempnerbetrieb" : "Template website for a plumbing business",
+      alt: de ? "Design-Studie für einen Klempnerbetrieb" : "Design study for a plumbing business",
       bar: "muster/klempner",
       href: "/muster/klempner",
-      cta: de ? "Designs ansehen" : "View designs",
+      cta: de ? "Stilrichtungen ansehen" : "View styles",
     },
   ];
 }
@@ -398,94 +378,123 @@ export default async function Projekte({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   const de = lang !== "en";
   const projects = getProjects(de, lang);
-  const count = String(projects.length).padStart(2, "0");
+  const clientSlugs = new Set(["zaira", "mrg", "ip-logistik", "mh-logistik", "dpfkat", "sm-umzug", "flott-umzug", "tankardar", "olymp", "jiras"]);
+  const clientProjects = projects.filter((p) => clientSlugs.has(p.slug));
+  const labProjects = projects.filter((p) => !clientSlugs.has(p.slug));
+  const liveClientCount = clientProjects.filter((p) => p.live).length;
+
+  const renderProjectCard = (p: Project, i: number, priority = false) => {
+    const frame = (
+      <div className="v3-frame v3-frame-static" data-tilt>
+        <div className="bar"><i /><i /><i /><span>{p.bar}</span></div>
+        <div className="img">
+          <Image src={p.image} alt={p.alt} fill sizes="(max-width: 960px) 100vw, 56vw" priority={priority} />
+          {p.video && <TileVideo src={p.video} />}
+        </div>
+      </div>
+    );
+    return (
+      <article key={p.slug} className={`v3-case${i % 2 === 1 ? " is-flip" : ""}`} id={p.slug}>
+        {p.href ? (
+          <Link
+            href={p.href}
+            className="v3-case-media"
+            {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            aria-label={`${p.title}, ${p.cta}`}
+          >
+            {frame}
+          </Link>
+        ) : (
+          <div className="v3-case-media">{frame}</div>
+        )}
+        <div className="v3-case-body">
+          <div className="v3-case-top">
+            <span className="v3-case-n">{String(i + 1).padStart(2, "0")}</span>
+            <span className="v3-mono">{p.year} · {p.place}</span>
+          </div>
+          <span className={`v3-chip${p.live ? " live" : ""}`}>{p.kind}</span>
+          <h3 className="v3-case-title">{p.title}</h3>
+          <p className="v3-case-desc">{p.desc}</p>
+          {p.results && (
+            <div className="v3-results">
+              <div className="v3-results-row">
+                {p.results.map((r) => (
+                  <div key={r.label}>
+                    <span className="v">{r.value}</span>
+                    <span className="l">{r.label}</span>
+                    {r.delta && <span className="d">{r.delta}</span>}
+                  </div>
+                ))}
+              </div>
+              {p.resultsSource && <p className="v3-results-src">{p.resultsSource}</p>}
+            </div>
+          )}
+          <ul className="v3-plus">{p.done.map((d) => <li key={d}>{d}</li>)}</ul>
+          <div className="v3-case-stack v3-mono">{p.stack.join(" · ")}</div>
+          {p.href && (
+            <Link
+              href={p.href}
+              className="v3-link"
+              {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {p.cta} <span className="arr" aria-hidden="true">{p.external ? "↗" : "→"}</span>
+            </Link>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className="v3">
       <PageHero
         meta={de ? "Projekte · Referenzen" : "Projects · References"}
-        metaRight={<b>{de ? `${count} Projekte · seit 2024` : `${count} projects · since 2024`}</b>}
+        metaRight={<b>{de ? `${liveClientCount} Kunden-Websites live · 2 Vorschauen` : `${liveClientCount} client websites live · 2 previews`}</b>}
         title={de
-          ? <><span className="l">Gebaut.</span><span className="l"><span className="c">Live.</span> <span className="o">Im Einsatz</span></span></>
-          : <><span className="l">Built.</span><span className="l"><span className="c">Live.</span> <span className="o">In use</span></span></>}
+          ? <><span className="l">Echte Kunden.</span>{" "}<span className="l"><span className="c">Klare</span>{" "}<span className="o">Referenzen</span></span></>
+          : <><span className="l">Real clients.</span>{" "}<span className="l"><span className="c">Proven</span>{" "}<span className="o">references</span></span></>}
         lead={de
-          ? "Vom Kosmetikstudio und der DPF-Werkstatt in Geretsried bis zur Logistik in Hamburg und Ostwestfalen: Jede Website ist auf den Betrieb und seine Kunden zugeschnitten und läuft im echten Alltag."
-          : "From a beauty studio and a DPF workshop in Geretsried to logistics in Hamburg and East Westphalia: every website is built around the business and its customers and runs in real day-to-day use."}
+          ? "Zuerst die echten Kunden-Websites (Bau, Logistik, Umzug, Werkstatt und Studios), darunter getrennt meine eigenen Software- und KI-Systeme aus dem täglichen Praxis-Labor."
+          : "First, real client websites (construction, logistics, moving, workshop and studios), followed separately by my own in-house software and AI tools."}
         actions={<Link href={`/${lang}/kontakt`} className="v3-btn v3-btn-accent">{de ? "Eigenes Projekt starten" : "Start your project"} <span className="arr" aria-hidden="true">→</span></Link>}
         facts={[
-          { label: de ? "Projekte" : "Projects", value: <span data-count>{count}</span> },
-          { label: de ? "Branchen" : "Industries", value: de ? "Logistik · Umzug · Werkstatt · Kosmetik · Massage · Innenausbau · Apps · KI" : "Logistics · Moving · Workshop · Beauty · Massage · Interior finishing · Apps · AI" },
+          { label: de ? "Kundenprojekte" : "Client projects", value: de ? `${liveClientCount} live · 2 in Vorschau` : `${liveClientCount} live · 2 previews` },
+          { label: de ? "Branchen" : "Industries", value: de ? "Bau · Logistik · Umzug · Werkstatt · Kosmetik · Massage" : "Construction · Logistics · Moving · Workshop · Beauty · Massage" },
           { label: de ? "Dabei seit" : "Since", value: "2024" },
-          { label: de ? "Ansprechpartner" : "Contact", value: de ? "Einer von Anfang bis Ende" : "One from start to finish" },
+          { label: de ? "Ansprechpartner" : "Contact", value: de ? "Direkt Zaur Hatuev" : "Direct with Zaur Hatuev" },
         ]}
       />
 
-      <section className="v3-sec v3-sec-tight" id="projektliste" aria-label={de ? "Projektliste" : "Project list"} data-tile-videos>
+      <section className="v3-sec v3-sec-tight" id="projektliste" aria-labelledby="h-kundenprojekte" data-tile-videos>
         <div className="v3-wrap">
+          <div className="v3-sec-head v3-sec-head-sm">
+            <span className="num">01 / {de ? "Kunden-Websites" : "Client websites"}</span>
+            <h2 id="h-kundenprojekte">{de ? "Gebaut für Betriebe in ganz Deutschland" : "Built for businesses across Germany"}</h2>
+            <p>
+              {de
+                ? "Acht live geschaltete Kunden-Websites sowie zwei aktuelle Online-Vorschauen vor dem Livegang."
+                : "Eight live client websites plus two current pre-launch previews."}
+            </p>
+          </div>
           <div className="v3-list-tools">
             <TileVideoToggle target="projektliste" pauseLabel={de ? "Videos pausieren" : "Pause videos"} playLabel={de ? "Videos abspielen" : "Play videos"} />
           </div>
-          {projects.map((p, i) => {
-            const frame = (
-              <div className="v3-frame v3-frame-static" data-tilt>
-                <div className="bar"><i /><i /><i /><span>{p.bar}</span></div>
-                <div className="img">
-                  <Image src={p.image} alt={p.alt} fill sizes="(max-width: 960px) 100vw, 56vw" priority={i === 0} />
-                  {p.video && <TileVideo src={p.video} />}
-                </div>
-              </div>
-            );
-            return (
-            <article key={p.slug} className={`v3-case${i % 2 === 1 ? " is-flip" : ""}`} id={p.slug}>
-              {p.href ? (
-                <Link
-                  href={p.href}
-                  className="v3-case-media"
-                  {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  aria-label={`${p.title}, ${p.cta}`}
-                >
-                  {frame}
-                </Link>
-              ) : (
-                <div className="v3-case-media">{frame}</div>
-              )}
-              <div className="v3-case-body">
-                <div className="v3-case-top">
-                  <span className="v3-case-n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="v3-mono">{p.year} · {p.place}</span>
-                </div>
-                <span className={`v3-chip${p.live ? " live" : ""}`}>{p.kind}</span>
-                <h2 className="v3-case-title">{p.title}</h2>
-                <p className="v3-case-desc">{p.desc}</p>
-                {p.results && (
-                  <div className="v3-results">
-                    <div className="v3-results-row">
-                      {p.results.map((r) => (
-                        <div key={r.label}>
-                          <span className="v">{r.value}</span>
-                          <span className="l">{r.label}</span>
-                          {r.delta && <span className="d">{r.delta}</span>}
-                        </div>
-                      ))}
-                    </div>
-                    {p.resultsSource && <p className="v3-results-src">{p.resultsSource}</p>}
-                  </div>
-                )}
-                <ul className="v3-plus">{p.done.map((d) => <li key={d}>{d}</li>)}</ul>
-                <div className="v3-case-stack v3-mono">{p.stack.join(" · ")}</div>
-                {p.href && (
-                  <Link
-                    href={p.href}
-                    className="v3-link"
-                    {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    {p.cta} <span className="arr" aria-hidden="true">{p.external ? "↗" : "→"}</span>
-                  </Link>
-                )}
-              </div>
-            </article>
-            );
-          })}
+          {clientProjects.map((p, i) => renderProjectCard(p, i, i === 0))}
+        </div>
+      </section>
+
+      <section className="v3-sec" id="eigenprojekte" aria-labelledby="h-eigenprojekte">
+        <div className="v3-wrap">
+          <div className="v3-sec-head v3-sec-head-sm">
+            <span className="num">02 / {de ? "Technische Kompetenzproben" : "Technical engineering showcase"}</span>
+            <h2 id="h-eigenprojekte">{de ? "Eigene Software & Automatisierung" : "In-house software & automation"}</h2>
+            <p>
+              {de
+                ? "Diese abgeschlossenen und laufenden Eigenentwicklungen zeigen die technische Tiefe hinter BrandWerkX (Apps, KI-Workflows, Rechnungs-Automatisierung). Im Tagesgeschäft haben Kunden-Websites und laufende Betreuung klaren Vorrang."
+                : "These in-house builds demonstrate the engineering depth behind BrandWerkX (apps, AI workflows, invoice automation), while client websites and ongoing care always come first."}
+            </p>
+          </div>
+          {labProjects.map((p, i) => renderProjectCard(p, i, false))}
         </div>
       </section>
 
@@ -495,7 +504,7 @@ export default async function Projekte({ params }: { params: Promise<{ lang: str
           <figure className="v3-quote">
             <div><span className="qm" aria-hidden="true">“</span><span className="v3-mono src">MRG · {de ? "Logistik" : "Logistics"}</span></div>
             <div>
-              <blockquote lang="de">Wir sind mit unserer neuen Website rundum zufrieden. BrandWerkX hat von der ersten Idee bis zum fertigen Ergebnis mitgedacht, war schnell erreichbar und alles zuverlässig umgesetzt. <mark>Absolute Empfehlung.</mark></blockquote>
+              <blockquote lang="de">Wir sind mit unserer neuen Website rundum zufrieden. BrandWerkX hat von der ersten Idee bis zum fertigen Ergebnis mitgedacht, war schnell erreichbar und hat alles zuverlässig umgesetzt. <mark>Absolute Empfehlung.</mark></blockquote>
               <figcaption className="v3-mono"><span><b>MRG Trans &amp; Logistik GmbH</b></span></figcaption>
             </div>
           </figure>

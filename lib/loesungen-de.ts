@@ -630,36 +630,36 @@ export const loesungenDe: Loesung[] = [
     slug: "website-wartung",
     label: "Website-Wartung und Betreuung",
     familie: "Sichtbarkeit",
-    metaTitle: "Website-Wartung und Betreuung | ab 49 € im Monat",
+    metaTitle: "Website-Wartung und Betreuung | ab 69 € im Monat",
     metaDescription:
-      "Website-Wartung für kleine Betriebe: Updates, Backups, Sicherheit und Änderungen ab 49 € im Monat, SEO und Wartung ab 99 € im Monat. Fester Ansprechpartner.",
+      "Website-Wartung & SEO-Betreuung für kleine Betriebe: Updates, Backups, Sicherheit, Änderungen und Search-Console-Kontrolle ab 69 € im Monat. Fester Ansprechpartner.",
     eyebrow: "Sichtbarkeit · Wartung",
     h1: "Website-Wartung und Betreuung mit festem Ansprechpartner",
     intro:
-      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit und hin und wieder neue Texte oder Bilder. Ich übernehme das ab 49 € im Monat, mit laufender Suchmaschinen-Optimierung ab 99 € im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
+      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit, Änderungen an Texten oder Bildern sowie regelmäßige Search-Console-Checks. Ich übernehme das optional ab 69 € im Monat, mit erweitertem SEO-Ausbau ab 99 € im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
     preise: [
-      { betrag: "ab 49 € im Monat", wofuer: "Wartung und Updates" },
-      { betrag: "ab 99 € im Monat", wofuer: "SEO und Wartung" },
+      { betrag: "ab 69 € im Monat", wofuer: "Betreuung, Änderungen & Search-Console-Check" },
+      { betrag: "ab 99 € im Monat", wofuer: "Laufender SEO-Ausbau und Wartung" },
     ],
     fuer: ["Handwerksbetriebe", "Kosmetikstudios", "Logistik und Transport", "Selbstständige", "Kleine Unternehmen mit bestehender Website"],
     sections: [
       {
-        title: "Wartung und Updates ab 49 € im Monat",
+        title: "Betreuung und Updates ab 69 € im Monat",
         bullets: [
           "Technische Updates, SSL-Zertifikat und Backups.",
           "Überwachung, ob deine Seite erreichbar ist.",
-          "Kleine Änderungen an Texten und Bildern in einem festen Umfang, den wir vorher vereinbaren.",
+          "Kleine Änderungen an Texten und Bildern sowie monatlicher Check in der Google Search Console.",
           "Ein Blick auf die Technik hinter den Rechtsthemen: lokal eingebundene Schriften, Cookies und Tracker auf der Seite, ein erreichbares Impressum.",
         ],
       },
       {
-        title: "SEO und Wartung ab 99 € im Monat",
-        text: "Alles aus der Wartung, dazu laufende Suchmaschinen-Optimierung: Seitentitel und Inhalte an echte Suchanfragen anpassen, die Ladezeit im Blick behalten und die Daten aus der Google Search Console auswerten. Du bekommst einen kurzen Bericht, was sich getan hat. Platz 1 bei Google kann niemand garantieren, eine saubere Grundlage und messbare Daten schon.",
+        title: "Erweiterter SEO-Ausbau ab 99 € im Monat",
+        text: "Alles aus der Betreuung, dazu laufende Suchmaschinen-Optimierung: Seitentitel und Inhalte an echte Suchanfragen anpassen, neue Nischenabschnitte ergänzen und die Daten aus Google Search Console und Bing auswerten. Du bekommst einen kurzen Bericht, was sich getan hat. Platz 1 bei Google kann niemand garantieren, eine saubere Grundlage und messbare Daten schon.",
       },
       {
         title: "Was nicht dazugehört",
         bullets: [
-          "Domain und Hosting sind nicht im Wartungspreis enthalten. Bei Websites von BrandWerkX sind sie im ersten Jahr im Website-Preis drin, danach kosten sie je nach Anbieter etwa 10 bis 15 € im Monat.",
+          "Domain und Hosting laufen immer direkt in deinem eigenen Konto (für eine .de-Domain fallen beim Anbieter meist rund 10 bis 15 € im Jahr an, statisches Hosting oft 0 €).",
           "Neue Seiten und größere Umbauten sprechen wir vorher ab, sie werden getrennt berechnet.",
           "Kein Notdienst rund um die Uhr. Ich reagiere meist am selben Abend oder am nächsten Werktag.",
           "Die Rechtstexte selbst prüfe ich nicht. Die verantwortest du, mit einem Anwalt oder einem Generator für Rechtstexte.",
@@ -679,11 +679,11 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet Website-Wartung im Monat?",
-        a: "Bei mir kostet das Paket Wartung und Updates ab 49 € im Monat, SEO und Wartung ab 99 € im Monat. Domain und Hosting sind nicht enthalten. Bei Websites von BrandWerkX sind sie im ersten Jahr im Website-Preis drin, danach kosten sie je nach Anbieter etwa 10 bis 15 € im Monat. Die Preise sind Endpreise nach § 19 UStG.",
+        a: "Bei mir kostet das Paket Betreuung, Updates und Search-Console-Check ab 69 € im Monat, erweiterter SEO-Ausbau ab 99 € im Monat. Domain und Hosting laufen direkt in deinem eigenen Konto (für eine .de-Domain meist rund 10 bis 15 € pro Jahr). Die Preise sind Endpreise nach § 19 UStG.",
       },
       {
         q: "Was gehört zur Website-Wartung?",
-        a: "Technische Updates, SSL-Zertifikat, Backups und die Überwachung, ob die Seite erreichbar ist. Dazu kommen kleine Änderungen an Texten und Bildern in einem vorher vereinbarten Umfang. Im Paket SEO und Wartung ist außerdem die laufende Suchmaschinen-Optimierung enthalten.",
+        a: "Technische Updates, SSL-Zertifikat, Backups und die Überwachung, ob die Seite erreichbar ist. Dazu kommen kleine Änderungen an Texten und Bildern in einem vorher vereinbarten Umfang sowie der monatliche Blick in die Google Search Console.",
       },
       {
         q: "Brauche ich Website-Wartung überhaupt?",
@@ -699,7 +699,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Ist SEO in der Website-Wartung enthalten?",
-        a: "Im Paket SEO und Wartung ab 99 € im Monat ja, in der reinen Wartung ab 49 € nicht. Dort halte ich die Seite technisch sauber, und die SEO-Grundlage aus dem Bau bleibt erhalten. Platzierungen bei Google kann kein seriöser Anbieter garantieren.",
+        a: "In der Betreuung ab 69 € ist der monatliche Search-Console-Check enthalten; laufender SEO-Ausbau neuer Inhalte startet ab 99 € im Monat. Platzierungen bei Google kann kein seriöser Anbieter garantieren.",
       },
       {
         q: "Prüfst du auch Impressum und Datenschutzerklärung?",
@@ -1058,9 +1058,9 @@ export const katalogDe: KatalogFamilie[] = [
         seite: "google-profil",
       },
       {
-        name: "Website-Wartung und Updates",
-        was: "Updates, Backups, Überwachung, kleine Änderungen und ein fester Ansprechpartner für deine Website.",
-        preis: "ab 49 €/Monat",
+        name: "Website-Betreuung und Updates",
+        was: "Updates, Backups, Überwachung, kleine Änderungen, Search-Console-Check und ein fester Ansprechpartner für deine Website.",
+        preis: "ab 69 €/Monat",
         seite: "website-betreuung",
       },
       {

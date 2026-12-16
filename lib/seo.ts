@@ -1,13 +1,17 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-export const SITE_URL = 'https://brandwerkx.de';
-export const SITE_NAME = 'BrandWerkX';
+export const SITE_URL = "https://brandwerkx.de";
+export const SITE_NAME = "BrandWerkX";
 /** Fester Stand für die Sitemap – bei inhaltlichen Änderungen anpassen. */
-export const SITEMAP_LAST_MODIFIED = '2026-10-25';
+export const SITEMAP_LAST_MODIFIED = "2026-12-16";
 
-type Lang = 'de' | 'en';
+type Lang = "de" | "en" | "ru";
 
-const OG_LOCALE: Record<Lang, string> = { de: 'de_DE', en: 'en_US' };
+const OG_LOCALE: Record<Lang, string> = {
+  de: "de_DE",
+  en: "en_US",
+  ru: "ru_RU",
+};
 
 interface PageMetaInput {
   lang: string;
@@ -22,15 +26,14 @@ interface PageMetaInput {
   onlyDe?: boolean;
   /**
    * Eigene hreflang-Ziele, wenn sich die Pfade je Sprache unterscheiden
-   * (z. B. /de/loesungen/ki-chatbot ↔ /en/solutions/ai-chatbot ↔ /ru). Ersetzt die Standard-Alternativen.
+   * (z. B. /de ↔ /en ↔ /ru oder /de/webdesign/handwerker ↔ /ru/sajt-dlya-stroitelnoj-firmy).
    */
   languages?: Record<string, string>;
 }
 
 /**
  * Einheitliche Metadaten pro Seite: selbstreferenzierende Canonical,
- * hreflang (de/en/x-default), OpenGraph und Twitter inkl. Vorschaubild.
- * Verhindert, dass Seiten Canonical/hreflang der Startseite erben.
+ * hreflang (de/en/ru/x-default), OpenGraph und Twitter inkl. Vorschaubild.
  */
 export function pageMetadata({
   lang,
@@ -42,39 +45,50 @@ export function pageMetadata({
   onlyDe = false,
   languages,
 }: PageMetaInput): Metadata {
-  const locale: Lang = lang === 'en' ? 'en' : 'de';
+  const locale: Lang = lang === "en" ? "en" : lang === "ru" ? "ru" : "de";
   const url = `/${locale}${path}`;
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const image = {
-    url: '/og.jpg',
+    url: "/images/bx-hero-3d.jpg",
     width: 1200,
-    height: 630,
-    alt: `${SITE_NAME}: ${locale === 'de' ? 'Webdesign aus Geretsried' : 'Web design from Geretsried'}`,
+    height: 675,
+    alt:
+      locale === "ru"
+        ? `${SITE_NAME}: разработка сайтов в Германии на русском и немецком`
+        : locale === "en"
+        ? `${SITE_NAME}: web design studio from Geretsried near Munich`
+        : `${SITE_NAME}: Webdesign-Studio aus Geretsried bei München`,
   };
+
+  const resolvedLanguages =
+    languages ??
+    (onlyDe
+      ? { de: `/de${path}`, "x-default": `/de${path}` }
+      : { de: `/de${path}`, en: `/en${path}`, "x-default": `/de${path}` });
+
+  const altLocales = (["de", "en", "ru"] as const)
+    .filter((l) => l !== locale && Boolean(resolvedLanguages[l]))
+    .map((l) => OG_LOCALE[l]);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,
-      languages:
-        languages ??
-        (onlyDe
-          ? { de: `/de${path}`, 'x-default': `/de${path}` }
-          : { de: `/de${path}`, en: `/en${path}`, 'x-default': `/de${path}` }),
+      languages: resolvedLanguages,
     },
     openGraph: {
-      type: 'website',
+      type: "website",
       siteName: SITE_NAME,
       locale: OG_LOCALE[locale],
-      alternateLocale: OG_LOCALE[locale === 'de' ? 'en' : 'de'],
+      ...(altLocales.length > 0 ? { alternateLocale: altLocales } : {}),
       url,
       title: fullTitle,
       description,
       images: [image],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: fullTitle,
       description,
       images: [image.url],

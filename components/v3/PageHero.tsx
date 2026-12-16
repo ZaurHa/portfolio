@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type Fact = { label: string; value: ReactNode };
 
-/** Seitenkopf im V3-Stil: Mono-Meta, große Headline, Lead, Aktionen, Faktenleiste. */
+/** Seitenkopf im Refokus-Studio-Stil: 3D-Dunkelglas-Akzent, Mono-Meta, Serif-Headline, Faktenleiste. */
 export default function PageHero({
   meta,
   metaRight,
@@ -22,6 +22,10 @@ export default function PageHero({
 }) {
   return (
     <section className="v3-hero v3-page-hero" data-glow>
+      <div className="v3-page-hero-bg" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/bx-layers-3d.jpg" alt="" />
+      </div>
       <div className="v3-wrap">
         <div className="v3-hero-top v3-rise">
           <span className="v3-mono"><span className="v3-dot" />{meta}</span>

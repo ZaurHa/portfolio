@@ -19,13 +19,13 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
     ? [
         ["Festpreis vorab", "Du weißt vor dem Start, was es kostet. Kein Stundenzettel, keine Überraschung."],
         ["Direkter Draht", "Du sprichst immer mit mir: per Telefon, WhatsApp, Mail oder auf Wunsch persönlich bei dir im Betrieb. Kein Callcenter, kein Projektmanager dazwischen."],
-        ["Schnell online", "Muster-Websites in 3 bis 5 Werktagen. Weil ein Betrieb nicht monatelang auf seine Website warten sollte."],
+        ["Schnell & sauber", "Individuelle Websites ohne Baukasten-Bremse, klar strukturiert und mobil in Top-Geschwindigkeit."],
         ["Gefunden werden", "Saubere Technik, klare Texte und lokale Signale, damit Kunden dich finden, wenn sie suchen."],
       ]
     : [
         ["Fixed price upfront", "You know the cost before we start. No timesheets, no surprises."],
         ["Direct line", "You always talk to me: by phone, WhatsApp or email. No call centre, no project manager in between."],
-        ["Online fast", "Template websites in 3 to 5 working days. A business shouldn't wait months for its website."],
+        ["Fast & clean", "Custom websites without page-builder bloat, cleanly structured and fast on mobile."],
         ["Get found", "Clean tech, clear copy and local signals, so customers find you when they search."],
       ];
 
@@ -74,8 +74,8 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
               </p>
               <p className="v3-lead v3-rise d2">
                 {de
-                  ? "Ich bin Webdesigner und Entwickler aus Geretsried. Ich baue Websites für Handwerker, Selbstständige und kleine Betriebe, die keine Zeit für Webdesign haben, und betreibe mit Mobilwerk selbst einen. Ich weiß also, worauf es ankommt: schnell online, gut gefunden werden, Anfragen bekommen."
-                  : "I'm a web designer and developer from Geretsried. I build websites for tradespeople, freelancers and small businesses with no time for web design, and run one myself, Mobilwerk. So I know what matters: online fast, easy to find, getting enquiries."}
+                  ? "Ich bin Webdesigner und Entwickler aus Geretsried bei München. Ich baue individuelle Websites ohne Baukasten für Bau-, Logistik-, Umzugs- und lokale Betriebe auf Deutsch, Russisch und Englisch. Durch eigene Projekte weiß ich genau, worauf es ankommt: seriös wirken, gefunden werden und echte Anfragen gewinnen."
+                  : "I'm a web designer and developer from Geretsried near Munich. I build custom websites without page builders for construction, logistics, moving and local businesses in German, Russian and English."}
               </p>
               <div className="v3-cta-row v3-rise d3">
                 <Link href={`/${lang}/kontakt`} className="v3-btn v3-btn-accent">{de ? "Schreib mir" : "Get in touch"} <span className="arr" aria-hidden="true">→</span></Link>
@@ -101,7 +101,7 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
           <div className="v3-sec-head">
             <span className="num">01 / {de ? "Arbeitsweise" : "How I work"}</span>
             <h2 id="h-prinzip">{de ? <>Vier Regeln.<br /><span className="o">Keine</span> Ausnahmen</> : <>Four rules.<br /><span className="o">No</span> exceptions</>}</h2>
-            <p>{de ? "So arbeite ich mit jedem Betrieb, egal ob Muster-Website oder individuelles Projekt." : "This is how I work with every business: template website or custom project."}</p>
+            <p>{de ? "So arbeite ich mit jedem Betrieb, egal ob kompakte Unternehmens-Website oder mehrsprachige B2B-Plattform." : "This is how I work with every business, from compact company sites to multilingual B2B platforms."}</p>
           </div>
           <div className="v3-rules">
             {principles.map(([t, d], i) => (
@@ -139,13 +139,9 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
           <div className="v3-sec-head">
             <span className="num">03 / {de ? "Eigene Projekte" : "Own projects"}</span>
             <h2 id="h-proof">{de ? <>Ich baue auch<br /><span className="o">für mich selbst</span></> : <>I also build<br /><span className="o">for myself</span></>}</h2>
-            <p>{de ? "Mit Mobilwerk, der Social-App Serlo, dem Ärzte-Netzwerk Mogashal und der Live-Auktions-App Berkat betreibe ich eigene Projekte. Was dort funktioniert, kommt deinem Betrieb zugute." : "With Mobilwerk, the social app Serlo, the doctors' network Mogashal and the live auction app Berkat I run my own projects. What works there benefits your business."}</p>
+            <p>{de ? "Mit der Social-App Serlo, dem Ärzte-Netzwerk Mogashal und der Live-Auktions-App Berkat entwickle ich eigene Software-Produkte. Was dort technisch funktioniert, kommt deinem Betrieb direkt zugute." : "With the social app Serlo, the doctors' network Mogashal and the live auction app Berkat I build my own software products. Everything learned flows directly into client builds."}</p>
           </div>
-          <div className="v3-bento v3-bento-2">
-            <a href="https://mobilwerk.vercel.app" target="_blank" rel="noopener noreferrer" className="v3-tile">
-              <figure><Image src="/images/mobilwerk-preview.webp" alt={de ? "Website Mobilwerk" : "Mobilwerk website"} fill sizes="(max-width: 860px) 100vw, 50vw" /><span className="tag">{de ? "Eigener Betrieb" : "Own business"}</span></figure>
-              <div className="meta"><div><h3>Mobilwerk</h3><p>{de ? "Transport & Umzug" : "Moving & transport"}</p></div><span className="n">↗</span></div>
-            </a>
+          <div className="v3-bento v3-bento-2 v3-bento-3">
             <a href="https://serlo.ch" target="_blank" rel="noopener noreferrer" className="v3-tile">
               <figure><Image src="/images/serlo-preview-2026.webp" alt={de ? "Social-App Serlo" : "Serlo social app"} fill sizes="(max-width: 860px) 100vw, 50vw" /><span className="tag live">{de ? "Im App Store" : "On the App Store"}</span></figure>
               <div className="meta"><div><h3>Serlo</h3><p>{de ? "Social-App: Live, Shop, Community" : "Social app: live, shop, community"}</p></div><span className="n">↗</span></div>

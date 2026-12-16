@@ -19,7 +19,7 @@ export async function generateMetadata({
   const count = config.versions.length;
   return {
     title: { absolute: `Website-Designs für ${config.branche} | ${count} Versionen | BrandWerkX` },
-    description: `${count} fertige Website-Designs für ${config.branche} im Vergleich. Favorit wählen, individuell angepasst, in 3 bis 5 Werktagen online, ab 490 €.`,
+    description: `${count} Website-Stilrichtungen für ${config.branche} im Vergleich. Individuell gestaltet und programmiert ab 1.500 € pauschal (§ 19 UStG).`,
     // Demo-Seiten mit fiktiven Firmeninhalten: nicht indexieren, Links aber verfolgen.
     robots: { index: false, follow: true },
   };

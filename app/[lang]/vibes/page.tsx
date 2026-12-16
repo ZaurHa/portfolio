@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description:
       "Serlo ist die Social-Video-Plattform mit Video-Feed, Live-Streaming, Geschenken und Coins, Shop, Guilds und Women-Only-Bereich. Im Browser auf serlo.ch oder als App fürs iPhone.",
     noindex: true,
-    onlyDe: true,
   });
 }
 

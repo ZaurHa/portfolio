@@ -46,7 +46,7 @@ export default async function WebdesignHub({ params }: { params: Promise<{ lang:
         meta="Webdesign · Themen"
         metaRight={<b>Leistungen · Branchen · Regionen</b>}
         title={<><span className="l">Webdesign</span><span className="l"><span className="c">von BrandWerkX</span></span></>}
-        lead="Websites für Handwerker, Selbstständige und kleine Unternehmen aus Geretsried, ab 490 €, SEO inklusive. Hier findest du Antworten zu Leistungen, Preisen, Branchen und Regionen."
+        lead="Individuelle Websites ohne Baukasten für Handwerker, Bau, Logistik, Umzug und lokale Betriebe aus Geretsried, ab 1.500 € pauschal, SEO und KI-Sichtbarkeit inklusive. Hier findest du alle Themen im Überblick."
         actions={<Link href="/de/kontakt" className="v3-btn v3-btn-accent">Kostenloses Erstgespräch <span className="arr" aria-hidden="true">→</span></Link>}
       />
       {kinds.map((kind, i) => (

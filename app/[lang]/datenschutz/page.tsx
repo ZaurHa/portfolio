@@ -55,7 +55,7 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <section>
           <h2>4. Kontaktformular</h2>
           <div>
-            <p>Wenn du das Kontaktformular nutzt, verarbeite ich die Angaben, die du eingibst: Name, E-Mail-Adresse, optional Telefonnummer und gewünschtes Paket sowie deine Nachricht. Die Daten werden ausschließlich zur Bearbeitung deiner Anfrage und für eventuelle Anschlussfragen genutzt.</p>
+            <p>Wenn du das Kontaktformular nutzt, verarbeite ich die Angaben, die du eingibst: Name, Telefonnummer oder E-Mail-Adresse, optional gewünschtes Paket, Herkunft der Anfrage („Wie hast du mich gefunden?“), bestehende Website sowie deine Nachricht. Die Daten werden ausschließlich zur Bearbeitung deiner Anfrage und für eventuelle Anschlussfragen genutzt.</p>
             <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
             <p>Für den Versand der Formular-E-Mails nutze ich den Dienst <strong>Resend</strong> (Plus Five Five, Inc., USA). Die Anfrage wird an mein E-Mail-Postfach bei <strong>Google</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) zugestellt. Mit beiden Anbietern bestehen Verträge zur Auftragsverarbeitung; Übermittlungen in die USA erfolgen auf Grundlage der EU-Standardvertragsklauseln bzw. des EU-US Data Privacy Framework.</p>
             <p>Deine Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Kommt ein Auftrag zustande, gelten die handels- und steuerrechtlichen Aufbewahrungsfristen (bis zu 10 Jahre).</p>
@@ -63,10 +63,10 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         </section>
 
         <section>
-          <h2>5. Kontakt per E-Mail, Telefon oder WhatsApp</h2>
+          <h2>5. Kontakt per E-Mail, Telefon, WhatsApp oder Telegram</h2>
           <div>
             <p>Wenn du mich per E-Mail oder Telefon kontaktierst, verarbeite ich deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
-            <p>Der WhatsApp-Button ist ein einfacher Link. Erst wenn du ihn anklickst, wirst du zu WhatsApp (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland) weitergeleitet; ab dann gilt deren Datenschutzerklärung. Vorher werden keine Daten an WhatsApp übertragen.</p>
+            <p>Die Links zu <strong>WhatsApp</strong> (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland) und <strong>Telegram</strong> (Telegram FZ-LLC) sind einfache externe Links. Erst wenn du einen Link aktiv anklickst, wirst du zum jeweiligen Dienst weitergeleitet; ab dann gilt dessen Datenschutzerklärung. Vorher werden keine Daten übertragen.</p>
           </div>
         </section>
 
