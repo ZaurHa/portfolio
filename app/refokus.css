@@ -1515,6 +1515,7 @@ body.rf-body {
 .rf-footer-col a:hover { color: var(--rf-white); }
 .rf-footer-bottom {
   padding-top: 22px;
+  padding-right: 76px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;

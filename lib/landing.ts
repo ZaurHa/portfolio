@@ -375,7 +375,7 @@ export const landingPages: LandingPage[] = [
     faqs: [
       { q: 'Ist BrandWerkX eine Webdesign-Agentur aus Geretsried?', a: 'BrandWerkX ist ein Ein-Personen-Studio. Ich, Zaur Hatuev, arbeite als Webdesigner in Geretsried und plane, gestalte und baue deine Website selbst. Du sprichst also immer direkt mit mir, ohne Projektmanager dazwischen. Das spart Abstimmung und sorgt für kurze Wege.' },
       { q: 'Arbeitest du auch mit Kunden außerhalb von Geretsried?', a: 'Ja, mit Betrieben im gesamten Oberland, in München und deutschlandweit per Telefon, Video und WhatsApp.' },
-      { q: 'Wie komme ich in Kontakt?', a: 'Per Telefon oder WhatsApp unter 0172 8471641, per E-Mail an brandwerkx@gmail.com oder über das Kontaktformular auf dieser Website.' },
+      { q: 'Wie komme ich in Kontakt?', a: 'Per Telefon oder WhatsApp unter 0172 8471641, per E-Mail an zaur@brandwerkx.de oder über das Kontaktformular auf dieser Website.' },
       { q: 'Was kostet eine Website in Geretsried?', a: 'Eine individuelle Unternehmens-Website startet bei 1.500 € pauschal (§ 19 UStG), ohne laufendes Baukasten-Abo.' },
     ],
     related: ['oberland', 'muenchen', 'handwerker', 'website-erstellen-lassen'],

@@ -32,7 +32,7 @@ export default async function Impressum({ params }: { params: Promise<{ lang: st
           <div>
             <p>
               Telefon: <a href="tel:+491728471641">0172 8471641</a><br />
-              E-Mail: <a href="mailto:brandwerkx@gmail.com">brandwerkx@gmail.com</a><br />
+              E-Mail: <a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a><br />
               Website: <a href="https://brandwerkx.de">brandwerkx.de</a>
             </p>
           </div>

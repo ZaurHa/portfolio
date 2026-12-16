@@ -66,7 +66,7 @@ export const jsonLd = {
       url: SITE,
       logo: `${SITE}/images/brandwerkxweiss.webp`,
       image: `${SITE}/images/bx-hero-3d.jpg`,
-      email: "brandwerkx@gmail.com",
+      email: "zaur@brandwerkx.de",
       telephone: "+491728471641",
       founder: { "@id": `${SITE}/#zaur` },
       address: {
@@ -180,7 +180,7 @@ export const jsonLdRu = {
       url: `${SITE}/ru`,
       logo: `${SITE}/images/brandwerkxweiss.webp`,
       image: `${SITE}/images/bx-hero-3d.jpg`,
-      email: "brandwerkx@gmail.com",
+      email: "zaur@brandwerkx.de",
       telephone: "+491728471641",
       founder: { "@id": `${SITE}/#zaur` },
       address: {

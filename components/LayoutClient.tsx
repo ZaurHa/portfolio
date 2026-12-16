@@ -241,7 +241,7 @@ export default function LayoutClient({ children, lang, dict }: Props) {
               <p className="v3-foot-h">{dict.footer.contact}</p>
               <ul>
                 <li><a href="tel:+491728471641">0172 8471641</a></li>
-                <li><a href="mailto:brandwerkx@gmail.com">brandwerkx@gmail.com</a></li>
+                <li><a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></li>
                 <li><a href="https://wa.me/491728471641" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                 <li><a href="https://www.linkedin.com/in/zaur-hatuev-8559b91a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               </ul>

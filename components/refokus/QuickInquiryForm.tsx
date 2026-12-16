@@ -62,7 +62,7 @@ export default function QuickInquiryForm({
           submit: "Отправить заявку",
           sending: "Отправляю…",
           ok: "Заявка отправлена. Я свяжусь с вами в течение 24 часов.",
-          err: "Не удалось отправить. Напишите напрямую в WhatsApp +49 172 8471641 или на brandwerkx@gmail.com.",
+          err: "Не удалось отправить. Напишите напрямую в WhatsApp +49 172 8471641 или на zaur@brandwerkx.de.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Здравствуйте, Заур! Хочу обсудить сайт для бизнеса в Германии.")}`,
           waText: "WhatsApp: написать сразу →",
           telText: "Телефон: +49 172 8471641",
@@ -98,7 +98,7 @@ export default function QuickInquiryForm({
           submit: "Send inquiry",
           sending: "Sending…",
           ok: "Message received. I will get back to you within 24 hours.",
-          err: "Could not send. Please message WhatsApp +49 172 8471641 or brandwerkx@gmail.com directly.",
+          err: "Could not send. Please message WhatsApp +49 172 8471641 or zaur@brandwerkx.de directly.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Hi Zaur, I would like to discuss a website project.")}`,
           waText: "WhatsApp: message directly →",
           telText: "Phone: +49 172 8471641",
@@ -133,7 +133,7 @@ export default function QuickInquiryForm({
           submit: "Anfrage absenden",
           sending: "Wird gesendet…",
           ok: "Anfrage angekommen. Ich melde mich innerhalb von 24 Stunden.",
-          err: "Senden fehlgeschlagen. Schreib direkt per WhatsApp an 0172 8471641 oder an brandwerkx@gmail.com.",
+          err: "Senden fehlgeschlagen. Schreib direkt per WhatsApp an 0172 8471641 oder an zaur@brandwerkx.de.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Hallo Zaur, ich interessiere mich für eine Website von BrandWerkX.")}`,
           waText: "WhatsApp: direkt schreiben →",
           telText: "Telefon: 0172 8471641",
@@ -213,8 +213,8 @@ export default function QuickInquiryForm({
           <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--rf-gray)" }}>
             Telegram: @brandwerkxy
           </a>
-          <a href="mailto:brandwerkx@gmail.com" style={{ color: "var(--rf-gray)" }}>
-            {lang === "ru" ? "Эл. почта: brandwerkx@gmail.com" : "E-Mail: brandwerkx@gmail.com"}
+          <a href="mailto:zaur@brandwerkx.de" style={{ color: "var(--rf-gray)" }}>
+            {lang === "ru" ? "Эл. почта: zaur@brandwerkx.de" : "E-Mail: zaur@brandwerkx.de"}
           </a>
         </div>
       </div>

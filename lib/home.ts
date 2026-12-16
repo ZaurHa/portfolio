@@ -7,7 +7,7 @@ import type { Locale } from './i18n';
 export const PHONE_DISPLAY = '0172 8471641';
 export const PHONE_TEL = '+491728471641';
 export const WHATSAPP = 'https://wa.me/491728471641';
-export const EMAIL = 'brandwerkx@gmail.com';
+export const EMAIL = 'zaur@brandwerkx.de';
 
 export interface HomeProject {
   slug: string;

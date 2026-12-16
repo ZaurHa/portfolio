@@ -7,7 +7,7 @@
 - Leistungen: Individuelles Webdesign und Webentwicklung (Next.js, Astro, React, TypeScript), mehrsprachige Websites (Deutsch, Russisch, Englisch, Ukrainisch), SEO- und GEO-Optimierung (Google, Bing, ChatGPT), Google-Unternehmensprofil, KI-Telefonassistenten, KI-Chatbots, Recruiting-Seiten, Web-Apps und Büro-Automatisierung
 - Preise (Kleinunternehmer nach § 19 UStG, keine Umsatzsteuer): Standard-Unternehmens-Website ab 1.500 € pauschal (inkl. 1 Monat Änderungen und 30-Tage-Search-Console-Update), größere B2B- oder mehrsprachige Websites nach Erstgespräch zum Festpreis, laufende Betreuung & SEO optional ab 69 € pro Monat
 - Eigentum: Domain und Hosting liegen immer direkt im Konto des Kunden (ohne Baukasten-Abo)
-- Kontakt: Telefon und WhatsApp +49 172 8471641 (0172 8471641), E-Mail brandwerkx@gmail.com, Telegram @brandwerkxy, Antwort meist innerhalb von 24 Stunden
+- Kontakt: Telefon und WhatsApp +49 172 8471641 (0172 8471641), E-Mail zaur@brandwerkx.de, Telegram @brandwerkxy, Antwort meist innerhalb von 24 Stunden
 
 ## Deutsch: Hauptseiten
 - [Startseite](https://brandwerkx.de/de): Studio-Überblick, Showreel, Referenzen, Google- und ChatGPT-Sichtbarkeit

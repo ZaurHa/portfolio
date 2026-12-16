@@ -361,7 +361,7 @@ export default function RefokusShell({
               <h3>{lang === "ru" ? "Контакты и право" : lang === "en" ? "Contact & legal" : "Kontakt & Recht"}</h3>
               <ul>
                 <li><a href="tel:+491728471641">{lang === "ru" ? "+49 172 8471641" : "0172 8471641"}</a></li>
-                <li><a href="mailto:brandwerkx@gmail.com">brandwerkx@gmail.com</a></li>
+                <li><a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></li>
                 <li><a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer">Telegram @brandwerkxy</a></li>
                 <li><a href="https://www.linkedin.com/in/zaur-hatuev-8559b91a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 <li><Link href={lang === "en" ? "/en/impressum" : "/de/impressum"}>{lang === "ru" ? "Impressum (DE)" : lang === "en" ? "Legal Notice" : "Impressum"}</Link></li>

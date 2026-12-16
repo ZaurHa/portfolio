@@ -257,10 +257,10 @@ export default function KontaktClient({ lang, dict }: { lang: Locale; dict: Dict
                     <div className="kontakt-info-link-value">0172 8471641</div>
                   </div>
                 </a>
-                <a href="mailto:brandwerkx@gmail.com" className="kontakt-info-link">
+                <a href="mailto:zaur@brandwerkx.de" className="kontakt-info-link">
                   <div>
                     <div className="kontakt-info-link-label">E-Mail</div>
-                    <div className="kontakt-info-link-value">brandwerkx@gmail.com</div>
+                    <div className="kontakt-info-link-value">zaur@brandwerkx.de</div>
                   </div>
                 </a>
                 <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer" className="kontakt-info-link">

@@ -132,7 +132,7 @@ function customerMailHtml(firstName: string, lang: Lang) {
         <div style="background:#161A20;border-radius:12px;padding:18px 20px;">
           <div style="font-size:1.05rem;color:${accentSoft};font-weight:600;margin-bottom:8px;">${c.reach}</div>
           <div style="margin-bottom:4px;"><b>${c.phone}:</b> <a href="tel:+491728471641" style="color:${accentSoft};text-decoration:none;">+49 172 8471641</a></div>
-          <div style="margin-bottom:4px;"><b>E-Mail:</b> <a href="mailto:brandwerkx@gmail.com" style="color:${accentSoft};text-decoration:none;">brandwerkx@gmail.com</a></div>
+          <div style="margin-bottom:4px;"><b>E-Mail:</b> <a href="mailto:zaur@brandwerkx.de" style="color:${accentSoft};text-decoration:none;">zaur@brandwerkx.de</a></div>
         </div>
       </div>
       <div style="background:#0B0E13;padding:20px 32px;text-align:center;border-top:1px solid #232732;">
@@ -154,7 +154,7 @@ const MSG = {
     phone: 'Bitte gib eine gültige Telefonnummer an (nur Ziffern, Leerzeichen, +, -, Klammern; max. 40 Zeichen).',
     pkg: 'Bitte wähle einen gültigen Umfang aus.',
     invalid: 'Ungültige Anfrage.',
-    sendFailed: 'Deine Nachricht konnte leider nicht gesendet werden. Schreib mir gern direkt per WhatsApp an 0172 8471641 oder an brandwerkx@gmail.com.',
+    sendFailed: 'Deine Nachricht konnte leider nicht gesendet werden. Schreib mir gern direkt per WhatsApp an 0172 8471641 oder an zaur@brandwerkx.de.',
     success: 'Anfrage erfolgreich gesendet! Ich melde mich innerhalb von 24 Stunden.',
   },
   en: {
@@ -166,7 +166,7 @@ const MSG = {
     phone: 'Please enter a valid phone number (digits, spaces, +, -, parentheses only; max. 40 characters).',
     pkg: 'Please choose a valid option.',
     invalid: 'Invalid request.',
-    sendFailed: 'Your message could not be sent. Please contact me directly via WhatsApp +49 172 8471641 or brandwerkx@gmail.com.',
+    sendFailed: 'Your message could not be sent. Please contact me directly via WhatsApp +49 172 8471641 or zaur@brandwerkx.de.',
     success: 'Message sent successfully! I will get back to you within 24 hours.',
   },
   ru: {
@@ -178,7 +178,7 @@ const MSG = {
     phone: 'Укажите корректный номер телефона (только цифры, пробелы, +, -, скобки; до 40 символов).',
     pkg: 'Выберите корректный вариант.',
     invalid: 'Некорректный запрос.',
-    sendFailed: 'Не удалось отправить заявку. Напишите напрямую в WhatsApp +49 172 8471641 или на brandwerkx@gmail.com.',
+    sendFailed: 'Не удалось отправить заявку. Напишите напрямую в WhatsApp +49 172 8471641 или на zaur@brandwerkx.de.',
     success: 'Заявка отправлена! Я свяжусь с вами в течение 24 часов.',
   },
 } as const;

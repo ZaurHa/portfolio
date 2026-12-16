@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /** Fester Stand – bei Änderungen an Diensten (Hosting, Mail, Tracking) anpassen. */
-const STAND = 'Oktober 2026';
+const STAND = 'Dezember 2026';
 
 export default async function Datenschutz({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -28,7 +28,7 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <section>
           <h2>1. Verantwortlicher</h2>
           <div>
-            <p>BrandWerkX, Inhaber Zaur Hatuev<br />Steiner Ring 64, 82538 Geretsried<br />Telefon: <a href="tel:+491728471641">0172 8471641</a><br />E-Mail: <a href="mailto:brandwerkx@gmail.com">brandwerkx@gmail.com</a></p>
+            <p>BrandWerkX, Inhaber Zaur Hatuev<br />Steiner Ring 64, 82538 Geretsried<br />Telefon: <a href="tel:+491728471641">0172 8471641</a><br />E-Mail: <a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></p>
           </div>
         </section>
 
@@ -65,7 +65,7 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <section>
           <h2>5. Kontakt per E-Mail, Telefon, WhatsApp oder Telegram</h2>
           <div>
-            <p>Wenn du mich per E-Mail oder Telefon kontaktierst, verarbeite ich deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
+            <p>Wenn du mich per E-Mail oder Telefon kontaktierst, verarbeite ich deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Eingehende E-Mails an Adressen unter @brandwerkx.de werden über Cloudflare Email Routing an mein Postfach bei Google (Google Ireland Limited) weitergeleitet.</p>
             <p>Die Links zu <strong>WhatsApp</strong> (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland) und <strong>Telegram</strong> (Telegram FZ-LLC) sind einfache externe Links. Erst wenn du einen Link aktiv anklickst, wirst du zum jeweiligen Dienst weitergeleitet; ab dann gilt dessen Datenschutzerklärung. Vorher werden keine Daten übertragen.</p>
           </div>
         </section>
