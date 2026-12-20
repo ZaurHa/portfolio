@@ -1,7 +1,70 @@
 {
-  "telegram": "",
-  "telegramRu": "",
+  "telegram": "https://t.me/brandwerkx",
+  "telegramRu": "https://t.me/brandwerkxy",
   "ausgaben": [
+    {
+      "slug": "2026-kw51",
+      "nr": 51,
+      "jahr": 2026,
+      "datum": "20.12.2026",
+      "datumIso": "2026-12-20",
+      "signale": 194,
+      "kandidaten": 27,
+      "strategie": 6,
+      "bestanden": 1,
+      "einordnung": "Diese Woche bleibt eine Chance übrig, und sie kommt aus dem Büro, nicht aus dem Videostudio. Bei Rechnungen geht es um echte Pflichten und um Geld, das zu spät oder gar nicht eingeht, während die neuen Video- und Schnittwerkzeuge bisher nur mit Herstellerangaben auftreten. Für kleine Betriebe heißt das: erst den eigenen Umsatz klären und dann den Rechnungsablauf in Ruhe umstellen, statt sich von der Frist treiben zu lassen.",
+      "chancen": [
+        {
+          "titel": "E-Rechnung einrichten",
+          "titelAkzent": "für Betriebe vor der Pflicht 2027",
+          "neu": "Ab 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 Euro Umsatz im Jahr 2026 E-Rechnungen ausstellen, wenn sie an Unternehmen in Deutschland abrechnen. Wer das nicht schafft, dem drohen laut Handwerks Zeitung denkbare Folgen wie ein Bußgeld, ein gekürzter Vorsteuerabzug beim Kunden oder Zweifel an der Buchführung.",
+          "geld": "Viele Handwerks-, Umzugs- und Logistikbetriebe schreiben ihre Rechnungen noch in Word oder als PDF und brauchen einen neuen Ablauf. Wer als Umsetzer die Ausstellung von E-Rechnungen einrichtet und mit einer automatischen Zahlungserinnerung verbindet, verkauft Einrichtung und Betreuung, während Steuerfragen beim Steuerberater bleiben.",
+          "schritt": "Prüfe in lexoffice oder sevDesk, ob du dort E-Rechnungen ausstellen kannst, und kläre vorher deinen Umsatz für 2026.",
+          "angebot": "Rechnungsablauf prüfen, E-Rechnung und Erinnerung einrichten",
+          "werZahlt": "Handwerk, Umzug, Logistik und Werkstätten",
+          "werkzeuge": "lexoffice oder sevDesk, Zahlungserinnerung",
+          "ersterEuro": "Tage bis wenige Wochen, Frist drängt",
+          "aufwand": "Einrichtung, danach laufende Betreuung",
+          "beachten": "Pflicht 2027 erst ab 800.000 Euro Umsatz",
+          "kategorie": "Marktlücke",
+          "punkte": 9,
+          "quelle": {
+            "name": "Handwerks Zeitung",
+            "url": "https://www.deutsche-handwerks-zeitung.de/keine-e-rechnung-ab-2027-welche-folgen-betrieben-drohen-387943/"
+          },
+          "umsetzung": {
+            "titel": "E-Rechnung Startpaket einrichten",
+            "leistungen": [
+              "Rechnungsablauf und vorhandene Software prüfen",
+              "E-Rechnungen im XRechnung- oder ZUGFeRD-Format einrichten",
+              "Automatische Zahlungserinnerungen anbinden",
+              "Kurze Einweisung für das Büro"
+            ],
+            "preis": "Preis auf Anfrage"
+          }
+        }
+      ],
+      "aussortiert": [
+        {
+          "idee": "KI-Videomodell Kling 4.5",
+          "quelle": "The Decoder",
+          "url": "https://the-decoder.de/neues-ki-videomodell-kling-4-5-erzeugt-clips-von-bis-zu-45-sekunden-in-einem-durchgang/",
+          "grund": "Die Vorschauversion war erst einen Tag alt, alle Angaben stammen vom Hersteller, und KI-Werbeclips lassen sich an lokale Firmen schwer verkaufen."
+        },
+        {
+          "idee": "Clueso AI für Erklärvideos",
+          "quelle": "Product Hunt",
+          "url": "https://www.producthunt.com/products/clueso",
+          "grund": "Das Werkzeug zielt auf Bildschirm-Anleitungen für Softwarefirmen, und kurze Clips für lokale Firmen gelingen mit CapCut oder Descript günstiger und erprobt."
+        },
+        {
+          "idee": "Snap by Brila",
+          "quelle": "Product Hunt",
+          "url": "https://www.producthunt.com/products/snap-by-brila",
+          "grund": "Es gibt nur eine Herstellerzeile ohne Belege, und Websites für lokale Firmen lassen sich mit bewährten Werkzeugen genauso bauen."
+        }
+      ]
+    },
     {
       "slug": "2026-kw43",
       "nr": 43,
