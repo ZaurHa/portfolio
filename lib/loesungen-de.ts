@@ -571,7 +571,7 @@ export const loesungenDe: Loesung[] = [
         bullets: [
           "2 bis 4 Beiträge im Monat zu Leistungen, Aktionen oder Einsätzen.",
           "Antworten auf alle Bewertungen, in der Regel innerhalb von 1 bis 2 Werktagen, persönlich statt aus der Schablone.",
-          "Neue Fotos jedes Quartal, aus deinen Bildern oder, im Raum München und im Oberland, bei einem Termin vor Ort.",
+          "Neue Fotos jedes Quartal, aus deinen Bildern oder, in München und im Oberland, bei einem Termin vor Ort.",
           "Öffnungszeiten und Leistungen immer aktuell, auch an Feiertagen.",
         ],
       },
@@ -632,11 +632,11 @@ export const loesungenDe: Loesung[] = [
     familie: "Sichtbarkeit",
     metaTitle: "Website-Wartung und Betreuung | 69 € im Monat",
     metaDescription:
-      "Website-Wartung & SEO-Betreuung für kleine Betriebe: Updates, Backups, Sicherheit, Änderungen und Search Console. 69 € im Monat, fester Ansprechpartner.",
+      "Website-Wartung und Betreuung für kleine Betriebe: Updates, Backups, Sicherheit und kleine Änderungen für 69 € im Monat. SEO-Ausbau ab 99 € im Monat.",
     eyebrow: "Sichtbarkeit · Wartung",
     h1: "Website-Wartung und Betreuung mit festem Ansprechpartner",
     intro:
-      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit und Änderungen an Texten oder Bildern. Ich übernehme das auf Wunsch für 69\u00a0€ im Monat, jederzeit kündbar, und werfe dazu jeden Monat einen Blick in die Google-Zahlen. Laufend neue Texte und Abschnitte für Google gibt es im SEO-Ausbau ab 99\u00a0€ im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
+      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit und Änderungen an Texten oder Bildern. Ich übernehme das auf Wunsch für 69\u00a0€ im Monat, jederzeit kündbar, mit einem Blick in die Google-Zahlen. Laufend neue Texte für Google gibt es im SEO-Ausbau ab 99\u00a0€ im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
     preise: [
       { betrag: "69\u00a0€ im Monat", wofuer: "Betreuung: kleine Änderungen an Texten und Bildern, Updates und Backups, dazu jeden Monat ein Blick in die Google-Zahlen. Jederzeit kündbar." },
       { betrag: "ab 99\u00a0€ im Monat", wofuer: "SEO-Ausbau: alles aus der Betreuung, dazu laufend neue Texte und Abschnitte für Google." },

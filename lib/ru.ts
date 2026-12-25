@@ -5,5 +5,5 @@
 export const ruSeite = {
   metaTitle: "Разработка сайтов в Германии на русском и немецком | BrandWerkX",
   metaDescription:
-    "Русскоязычный веб-дизайнер в Германии: создание сайтов под ключ для Gewerbe, UG и GmbH за 1.500 €. Impressum, DSGVO, SEO, ИИ-ассистенты и Telegram-боты.",
+    "Русскоязычный веб-дизайнер в Германии: создание сайтов под ключ для Gewerbe, UG и GmbH, на одном языке за 1.500 €. DSGVO, SEO. Отдельно ИИ и Telegram-боты.",
 };

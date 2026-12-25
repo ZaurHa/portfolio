@@ -359,7 +359,7 @@ export default function RefokusShell({
           </div>
           <a className="tel" href="tel:+491728471641">{w.telKopf}</a>
           <a className="knopf klein" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <button type="button" className="menueknopf" aria-haspopup="dialog" onClick={() => menue.current?.showModal()}>{w.menue}</button>
+          <button type="button" className="menueknopf" aria-haspopup="dialog" onClick={(e) => { menue.current?.showModal(); if (e.detail) menue.current?.focus(); }}>{w.menue}</button>
         </div>
       </header>
 
@@ -393,6 +393,7 @@ export default function RefokusShell({
       {/* Ein echtes <dialog>: geschlossen ist es mit der Tabulatortaste nicht erreichbar, offen bleibt der Fokus darin, Esc schließt */}
       <dialog
         id="menue"
+        tabIndex={-1}
         ref={menue}
         aria-label={w.menue}
         onClick={(e) => {

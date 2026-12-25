@@ -24,32 +24,37 @@ export function mische(a, b, t, bogen = 0) {
   r.zx = r.x + Math.sin(g) * Math.cos(n) * l; r.zy = r.y + Math.sin(n) * l; r.zz = r.z + Math.cos(g) * Math.cos(n) * l; return r;
 }
 
+/** So viel Spiel hat jede Naht, davor und dahinter (Anteil der Fensterhoehe, am Handy 38 Pixel): Ein Finger, der genau auf der Grenze auf und ab wackelt, loest nichts aus */
+const SPIEL = .045;
+
 export class Plan {
-  /** Uebergang nach einem Abschnitt: [bis hierhin steht der alte Text, ab hier der neue, ab hier zaehlt die neue Station]. Dazwischen gehoert das Bild der Kamera, damit kein Text vor seinem Motiv da ist.
-   *  Haelt dort jemand an, kommt der Text der naeheren Station trotzdem (weg.js, halt).
-   *  Die Zeiten sind so gewaehlt, dass eine Textkarte nie auf einem Motiv liegt. Hochkant liegt sie woanders, deshalb gibt es dort eigene Zeiten.
-   *  Der Text der Kunden ist auf die Wand gedruckt und faehrt mit ihr aus dem Bild */
-  zeiten(hoch) { this.wechsel = { start: [.12, .60, .30], netz: [.14, .46, .24], ...(hoch ? { kunden: [.80, .84, .80], preis: [.14, .84, .55], fahrt: [.40, .88, .62] } : { kunden: [.82, .84, .82], preis: [.14, .62, .22], fahrt: [.50, .92, .84] }) }; }
+  /** In jedem Uebergang liegt eine Naht (Anteil). Davor steht der alte Text, dahinter der neue: Ein Text, der einmal steht, bleibt stehen, bis der naechste kommt. So verschwindet keiner, um gleich wiederzukommen, und kein Halt ist ohne Worte.
+   *  Sie liegt dort, wo die Textkarte am wenigsten vom Motiv verdeckt. Hochkant liegt die Karte woanders, deshalb gibt es dort eigene Zahlen.
+   *  Zwischen den eigenen Wegen und der Kundenwand ist die Naht zugleich ein Schnitt (gewechselt) */
+  zeiten(hoch) { this.naht = { start: .33, netz: .4, ...(hoch ? { kunden: .62, preis: .5, fahrt: .47 } : { kunden: .82, preis: .28, fahrt: .7 }) }; }
   /** sel: Abschnitte mit data-blick. blick(name, p, y) liefert die Kamera, zwischen(a, b, t, y) die Kamera in einem Uebergang */
   constructor(sel, blick, zwischen, ruhig = false) {
     this.ab = [...document.querySelectorAll(sel)].map((e) => ({ e, name: e.dataset.blick })); this.blick = blick; this.zwischen = zwischen; this.ruhig = ruhig; this.jetzt = { name: this.ab[0].name, p: 0, i: 0, t: 0 }; this.zeiten(false); this.messen();
-    // Tastatur: Kommt der Fokus in einen Abschnitt, der gerade nicht zu sehen ist, faehrt die Seite dorthin
-    for (const a of this.ab) a.e.addEventListener('focusin', (ev) => { if ((!a.e.hasAttribute('data-jetzt') || scrollY > a.bis + innerHeight * .3) && ev.target.matches(':focus-visible')) scrollTo({ top: a.von + (a.bis - a.von) * .3, behavior: 'instant' }); });
+    // Tastatur: Kommt der Fokus in einen Abschnitt, der gerade nicht zu sehen ist, faehrt die Seite dorthin. In der flachen Fassung steht alles untereinander, da rollt der Browser selbst
+    for (const a of this.ab) a.e.addEventListener('focusin', (ev) => { if (document.documentElement.classList.contains('ohne3d')) return; if ((!a.e.hasAttribute('data-jetzt') || scrollY > a.bis + innerHeight * .15) && ev.target.matches(':focus-visible')) scrollTo({ top: a.von + (a.bis - a.von) * .3, behavior: 'instant' }); });
   }
   /** von und bis: Hier steht die Kamera vor dieser Station. Der Innenabstand oben und unten (--vor und --nach in weg.css) gehoert schon zum Uebergang.
    *  hoehe ist 100svh, gemessen am ersten Textfeld. innerHeight taugt nicht: Klappt am Handy die Adressleiste ein, spraenge das Bild */
-  messen() { this.hoehe = this.ab[0].e.querySelector('.fest')?.offsetHeight || innerHeight; for (const a of this.ab) { const r = a.e.getBoundingClientRect(), s = getComputedStyle(a.e); a.von = r.top + scrollY + (parseFloat(s.paddingTop) || 0); a.bis = Math.max(a.von, r.bottom + scrollY - (parseFloat(s.paddingBottom) || 0) - this.hoehe); } }
-  /** Was liegt auf der Rollhoehe y? name und i: die naehere Station, p: Anteil darin, t: Anteil des Uebergangs (0 heisst: Station steht), stumm: Hier gehoert das Bild der Kamera allein */
-  ort(y) {
+  messen() { this.hoehe = this.ab[0].e.querySelector('.fest')?.offsetHeight || innerHeight; this.spiel = SPIEL * this.hoehe; for (const a of this.ab) { const r = a.e.getBoundingClientRect(), s = getComputedStyle(a.e); a.von = r.top + scrollY + (parseFloat(s.paddingTop) || 0); a.bis = Math.max(a.von, r.bottom + scrollY - (parseFloat(s.paddingBottom) || 0) - this.hoehe); } }
+  /** Ist der Finger gerade ueber den Schnitt zur Kundenwand hinueber? Es zaehlt der Finger, nicht die weich nachlaufende Kamera: Sonst wird das Bild erst weiss, wenn man laengst steht */
+  gewechselt(rh) { const a = this.ab[1], neu = rh > mix(a.bis, this.ab[2].von, this.naht.netz) + (a.nach ? -this.spiel : this.spiel), war = a.nach; a.nach = neu; return war !== undefined && war !== neu; }
+  /** Was liegt auf der Rollhoehe y? name und i: die Station, deren Text dort steht, p: Anteil darin, t: Anteil des Uebergangs (0 heisst: Kamera steht davor). merken: auf welcher Seite der Naht der Besucher ist */
+  ort(y, merken) {
     const ab = this.ab;
     for (let i = 0; i < ab.length; i++) {
       const a = ab[i], n = ab[i + 1]; if (y <= a.bis || !n) return { name: a.name, p: klemm((y - a.von) / (a.bis - a.von || 1)), i, t: 0 };
-      if (y < n.von) { const t = (y - a.bis) / (n.von - a.bis), [weg, da, mitte] = this.wechsel[a.name]; return t < mitte ? { name: a.name, p: 1, i, t, stumm: t > weg } : { name: n.name, p: 0, i: i + 1, t, stumm: t < da }; }
+      if (y < n.von) { const w = n.von - a.bis, t = (y - a.bis) / w, nach = i === 1 && a.nach !== undefined ? a.nach : t > this.naht[a.name] + (a.nach ? -this.spiel : this.spiel) / w; if (merken) a.nach = nach; return nach ? { name: n.name, p: 0, i: i + 1, t } : { name: a.name, p: 1, i, t }; }
     }
   }
   /** Gegenstueck zu ort(): Rollhoehe einer gemerkten Stelle, auch wenn die Abschnitte inzwischen anders hoch sind */
   hin({ name, p, t }) { const i = this.ab.findIndex((a) => a.name === name), a = this.ab[i]; return !t ? mix(a.von, a.bis, p) : p ? mix(a.bis, this.ab[i + 1].von, t) : mix(this.ab[i - 1].bis, a.von, t); }
-  bei(y) { const j = this.jetzt = this.ort(y); if (!j.t || this.ruhig) return this.blick(j.name, j.p, y); const v = j.p ? j.i : j.i - 1; return this.zwischen(this.ab[v].name, this.ab[v + 1].name, j.t, y); }
-  /** Der Text der aktuellen Station steht fest im Bild. Unterwegs ist er ausgeblendet, damit Bild und Text zusammenpassen. da: trotzdem zeigen, weil jemand hier anhaelt */
-  texte(da) { const n = da || !this.jetzt.stumm ? this.jetzt.i : -1; if (n === this.text) return; this.text = n; this.ab.forEach((a, i) => a.e.toggleAttribute('data-jetzt', i === n)); }
+  /** u sagt zwischen(), auf welcher Seite der Naht die Kamera ist: 0..1 davor, 1..2 dahinter. Das Spiel zaehlt mit, sonst stuende die Kamera kurz vor dem Schnitt still */
+  bei(y) { const j = this.jetzt = this.ort(y, true); if (!j.t || this.ruhig) return this.blick(j.name, j.p, y); const v = j.p ? j.i : j.i - 1, a = this.ab[v], n = this.ab[v + 1], s = this.naht[a.name], d = this.spiel / (n.von - a.bis), u = j.p ? Math.min(1, j.t / (s + d)) : 1 + klemm((j.t - s + d) / (1 - s + d), 1e-6); return this.zwischen(a.name, n.name, j.t, y, u); }
+  /** Der Text der aktuellen Station steht fest im Bild */
+  texte() { const n = this.jetzt.i; if (n === this.text) return; this.text = n; this.ab.forEach((a, i) => a.e.toggleAttribute('data-jetzt', i === n)); }
 }

@@ -71,7 +71,7 @@ export default function RuNichePageView({ page: roh }: { page: RuNichePageData }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="v3-wrap v3-crumbs v3-mono" aria-label="Навигация">
-        <Link href="/ru">BrandWerkX (RU)</Link> / <span>{page.eyebrow}</span>
+        <Link href="/ru">BrandWerkX (RU)</Link> <span>{page.eyebrow}</span>
       </nav>
 
       <PageHero

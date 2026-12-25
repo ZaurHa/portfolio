@@ -1,6 +1,6 @@
 // Bedienung der Seite: Firmenname, Ort, Gewerbe, Nachrichten an Zaur. Läuft auch ohne 3D. Die Bühne (mass-buehne.js) und das Suchfeld (mass-suche.js) hören nur zu.
 import { GEWERBE, erkenne, genau } from './entwurf.js';
-import { lesbar, ortAus, schreibe } from './orte.js';
+import { kuerzen, lesbar, ortAus, schreibe } from './orte.js';
 import { WORT } from '#sprache';
 import { MASS } from '#mass';
 import { gerahmt, karte, schriften, tonBereit } from './mass-skizze.js';
@@ -84,7 +84,7 @@ if (q.has('ruhig')) for (const a of mit) a.search = 'ruhig=1';
 for (const b of $$('.bewegung')) { b.hidden = sparsam; b.textContent = WORT.bewegung[+ruhig]; b.addEventListener('click', () => { if (ruhig) q.delete('ruhig'); else q.set('ruhig', 1); for (const k of ['name', 'ort', 'art']) q.delete(k); history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : '') + (S.name ? '#' + paket() : '')); location.reload(); }); }      // neu laden statt hingehen: So bleibt der Besucher an seiner Stelle
 // Kommt der Besucher aus einer anderen Sprache oder Bühne, bringt er seinen Betrieb mit
 { const m = location.hash.match(/^#(?:laden|skizze)=(.+)/); const t = m ? lesbar(m[1]).split('|') : [q.get('name') || '', q.get('ort') || '', q.get('art') || ''];
-  if (t[0]) { feld.value = t[0].slice(0, 60); if (t[1]) { ortsfeld.value = t[1].slice(0, 30); S.ort = sauber(ortsfeld); ortFest = true; } if (t[3]) { S.frei = true; berufsfeld.value = t[3].slice(0, 28); } S.erkannt = erkenne(sauber(feld)); if (!S.frei && t[2] && t[2] !== 'anderes' && GEWERBE.some((g) => g.id === t[2])) S.wahl = t[2]; }
+  if (t[0]) { feld.value = kuerzen(t[0], 60); if (t[1]) { ortsfeld.value = kuerzen(t[1], 30); S.ort = sauber(ortsfeld); ortFest = true; } if (t[3]) { S.frei = true; berufsfeld.value = kuerzen(t[3], 28); } S.erkannt = erkenne(sauber(feld)); if (!S.frei && t[2] && t[2] !== 'anderes' && GEWERBE.some((g) => g.id === t[2])) S.wahl = t[2]; }
   if (m) history.replaceState(null, '', location.pathname + location.search); lies(); if (S.name) umbau(true); }
 addEventListener('DOMContentLoaded', sagAn);      // kern.js startet nach diesem Programm und hört erst jetzt zu
 if (ruhig) W.classList.add('ruhig'); lies(); zeichnen(); leise(); S.lies = lies; S.umbau = umbau; S.karte = () => S.aufnahme?.() || karte(handy.matches, S);

@@ -80,7 +80,7 @@ export default async function ZairaBeautyCaseStudy({ params }: { params: Promise
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="v3-wrap v3-crumbs v3-mono" aria-label={de ? "Brotkrumen" : "Breadcrumbs"}>
-        <Link href={`/${lang}`}>BrandWerkX</Link> / <Link href={`/${lang}/projekte`}>{de ? "Projekte" : "Projects"}</Link> / <span>Zaira Beauty Face</span>
+        <Link href={`/${lang}`}>BrandWerkX</Link> / <Link href={`/${lang}/projekte`}>{de ? "Projekte" : "Projects"}</Link> <span>Zaira Beauty Face</span>
       </nav>
 
       <PageHero

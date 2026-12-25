@@ -152,6 +152,11 @@ const OST = [['wolle', 37.6, { jacke: '#a8743f', schal: '#8c2f2b', muetze: '#e9d
 const WEST = [['jacke', 9, { jacke: '#1f4b52', muetze: '#c8c0ae', hose: '#2a3854', schuh: '#e4e1da', haut: HELL }, 1, 1.02], ['wolle', 25, { jacke: '#b08a5a', schal: '#3c5568', muetze: '#3c5568', haar: '#33211a', haut: MITTEL }, 0, .96], ['mantel', 41, { jacke: '#7a2d2a', hose: '#1f222a', schuh: '#1d1c1c', haut: HELL }, 1, 1.0], ['jacke', 60, { jacke: '#3a3d42', muetze: '#8f3026', hose: '#23304a', schuh: '#3a3a3c', haut: DUNKEL }, 0, 1.04], ['wolle', 81, { jacke: '#4a5a4a', schal: '#d8b25a', muetze: '#ece3d2', haar: '#6b4526', haut: HELL }, 0, .97]];
 const VS = /* glsl */ `varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 
+/** Zwei Websites haengen direkt am Gehweg im Fenster: ihre Mitte in Metern ab der linken Hauswand, wie SCHIRM in licht.js */
+const WEBSITE = { zaira: 2.04, dpfkat: 6.77 };
+/** So stehen die fuenf der westlichen Runde, wenn die Kamera am Anfang der Strasse ankommt: so viele Meter hinter welcher Website, in welcher Richtung. Alle gehen von ihr weg, dann ist die Strasse belebt, und trotzdem steht keiner davor */
+const START = [['zaira', 1, 1.7], ['zaira', -1, 1.7], ['zaira', 1, 5.4], ['zaira', -1, 5], ['dpfkat', 1, 4]];
+
 export class Passanten {
   constructor(strasse) { this.S = strasse; this.t = 0; this.alle = []; }
   async laden(pfad) {
@@ -172,7 +177,9 @@ export class Passanten {
     this.lampen = P.slice(1).map((q) => q[1] + .1); this.farben = P.map(([n, a, b]) => [a, b, FENSTER[n] || [.1, .07, .05]]);
     const ost = new Weg([[a, 2.10], [s0 - 2, 2.05], [s0, 2.74], [s1, 2.74], [s1 + 2, 2.05], [e, 2.05], [e + .55, 2.5], [e, 3.0], [s1 + 2, 2.98], [s1, 3.16], [s0, 3.16], [s0 - 2, 2.98], [a, 2.98], [a - .5, 2.5]], true);
     const west = new Weg([[w0, 2.08], [g.a + 3.2, 2.08], [g.a + 5, 2.42], [g.a + 7.8, 2.42], [w1 - .4, 2.08], [w1 + .25, 2.5], [w1 - .4, 2.98], [w0, 2.98], [w0 - .5, 2.5]], true);
-    for (const m of this.geher) m.weg = m.i < 20 ? ost : west;
+    for (const m of this.geher) {
+      m.weg = m.i < 20 ? ost : west; if (m.i < 20) continue; const [n, r, weiter] = START[m.i - 20], x = L[n].a + WEBSITE[n], vorn = (s) => (west.bei(s)[0] - x) * r > 0; let s = 0; while (s < west.l && (vorn(s) || !vorn(s + .2))) s += .2; m.start = s + weiter;
+    }
     this.gast.weg = new Weg([[T + 1.40, 1.36], [T + .60, 1.18], [T + .10, .80]]); this.zwei.weg = new Weg([[L.salon.a + 3.4, 1.62], [L.salon.a + 5.2, 1.98], [f.a - 1.2, 2.02], [f.a + .42, 1.42]]);
     this.drei.weg = new Weg([[L['n-gruen'].a + 2.2, 1.35], [L.werkstatt.b - 1.6, 1.95], [f.b + 1.9, 1.92], [T + 1.12, 1.52]]); this.klingel.position.x = T + .74;
   }
@@ -183,12 +190,17 @@ export class Passanten {
     for (let i = 0; i < 7; i++) { const X = x + [-6.2, -3.6, -1.6, 0, 1.6, 3.6, 6.2][i], q = this.farben.find((f) => X >= f[0] && X < f[1]), h = this.stufe(X) * 1.35; U.uWx.value[i] = X; if (q) U.uW.value[i].set(q[2][0] * h, q[2][1] * h, q[2][2] * h); else U.uW.value[i].set(0, 0, 0); }
     U.uAus.value = this.S.s.U.uAus.value; U.uOrt.value.z = st(3.4, 3.1, z) * U.uNah.value; m.schatten.position.set(x, .012, 1.68);
   }
+  /** Kommt er in den naechsten elf Sekunden an einer der beiden Websites vorbei? Solange man ihn nicht sieht, bleibt er dann weg, sonst steht er genau davor, wenn die Kamera sie zeigt */
+  _quer(m, s) {
+    const f = this.S.fokus; if (!WEBSITE[f]) return false;
+    return Object.entries(WEBSITE).some(([n, d]) => { const x = this.S.lage[n].a + d, rechts = (k) => m.weg.bei(s + k)[0] > x, jetzt = rechts(-1.5); for (let k = 1; k < 15; k += 2.5) if (rechts(k) !== jetzt) return true; return false; });
+  }
   /** Ist die Stelle im Bild, und wie nah ist sie an der Kamera? */
   _sicht(m) { const v = this.v ||= new Vector3(), k = this.S.s.kamera, { x, z } = m.ort; v.set(x, .9, z).applyMatrix4(k.matrixWorldInverse); if (v.z > -1) return 0; const w = -v.z, d = v.length(); v.applyMatrix4(k.projectionMatrix); return abs(v.x) < 1 + 2.6 * k.projectionMatrix.elements[0] / w ? st(4.6, 6.4, d) * (this.nah || 0) : 0; }
   bild(dt, sek) {
     if (!this.bereit) return; const S = this.S, ruhig = S.ruhig, still = S.still; dt = min(dt, .1); if (!still) this.t += dt; const t = this.t, an = sek >= 0; { const da = +((S.leer || 0) < .12), n = this.nah ?? da; this.nah = still ? da : n + max(-dt / .4, min(dt / .4, da - n)); }            // nach der Uhr, nie auf halbem Weg: vor der eigenen Skizze und der Preistafel geht niemand durchs Bild
     for (const m of this.geher) {
-      if (ruhig) { m.gruppe.visible = false; continue; } const s = m.s0 + m.v * t, [x, z, w] = m.weg.bei(s); Object.assign(m.ort, { x, z, y: hoehe(z), w }); const n = this._sicht(m); if (n <= .02) m.weg_ = an && m.i < 20 && m.i % 2 === 1;                      // brennt dein Licht, gehen weniger vor deinem Bildschirm vorbei
+      if (ruhig) { m.gruppe.visible = false; continue; } if (m.start && (!this.nah || S.fokus === 'kopf')) m.s0 = m.start - m.v * t; const s = m.s0 + m.v * t, [x, z, w] = m.weg.bei(s); Object.assign(m.ort, { x, z, y: hoehe(z), w }); const n = this._sicht(m); if (n <= .02) m.weg_ = m.i < 20 ? an && m.i % 2 === 1 : this._quer(m, s);                      // brennt dein Licht, gehen weniger vor deinem Bildschirm vorbei
       m.gruppe.visible = n > .02 && !m.weg_; if (m.gruppe.visible) m.deckt(n); if (!m.gruppe.visible) { m.kopf = 0; continue; }
       const r = sin(w) > 0 ? 1 : -1, i = this.farben.findIndex((f) => x >= f[0] && x < f[1]), q = this.farben[i]; let blick = 0; if (q && q[2][0] > .5 && wurf(m.i, i) > .35) { const M = (q[0] + q[1]) / 2, h = (q[1] - q[0]) / 2; blick = st(h, h * .35, abs(x - M + r * .9)) * this.stufe(x); }
       m.kopf += (r * blick * 46 * G - m.kopf) * (1 - Math.exp(-dt * 5)); gehen(m.P, m.u0 + s / (S0 * m.mass), 1, m.taschen); m.P[4 + KOPF * 3] += m.kopf; m.P[4 + BRUST * 3] += m.kopf * .22; m.stellen(); this._licht(m);

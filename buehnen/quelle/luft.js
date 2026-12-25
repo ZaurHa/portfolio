@@ -11,7 +11,7 @@ import { Schilder } from './weg-schilder.js';
 import { Netz } from './weg-netz.js';
 import { raeumer } from './weg-raeumer.js';
 import { wagenschatten, wagenschattenStellen, stangenschatten, kante } from './weg-schatten.js';
-import { klemm, mix, weich, rampe, gleiten, mische } from './weg-plan.js';
+import { klemm, mix, weich, rampe, gleiten } from './weg-plan.js';
 import { WORT } from '#sprache';
 
 const GRAD = 180 / Math.PI, KW = HOF.w;
@@ -21,7 +21,11 @@ const HOFWEG = [[24, 19], [24, 9], [20.5, -2], [12, -8.6], [-2, -10.4], [-14, -1
 const MORGEN = WINTERMORGEN.map((z, i) => (i ? z : { ...z, sf: [2.7, 1.30, .74], ho: '#4a86d2', hm: '#a4c4ee', hh: '#ffc39a', hg: '#efc4d4', bod: '#7f9ad0', d: [1 / 42000, 1 / 9500], um: 1.16, bel: 1.26 }));
 const NAH = 1.17, R0 = -62;                                                                        // Rechner: Die Kamera steht links vom Hof, damit links Platz fuer den Namen ist
 const LOS = 66;                                                                        // Meter, die der Raeumer am Anfang schon geschafft hat: So steht er frei neben Wald und Eingabekarte, und hinter ihm liegt schon ein Stueck Strasse
-const FLUG = { an: .9, raeumen: 5.7, dauer: 7.6, tempo: 1.7 };                          // Sekunden im Drehbuch; tempo: So viel schneller laeuft es ab, damit die Skizze nach gut vier Sekunden steht
+/** Nach „Weg freiraeumen“, in Sekunden: drei Einstellungen wie im Film, das Tal, der Raeumer bei der Arbeit (ab nah), der eigene Hof (ab hof). Die beiden Schnitte deckt der Schneeschauer zu.
+ *  Als ein Flug raste das Bild am Handy ueber leeren Schnee. rutscht: Der Schnee geht von der Tafel, text: Die Texte kommen, tempo: Meter je Sekunde, so faehrt ein echter Raeumer */
+const FLUG = { nah: .16, hof: 2.3, rutscht: 2.65, text: 3.9, dauer: 4.5, tempo: 17 };
+/** Anflug auf die Kundenwand. hin: So weit fliegt die Kamera vor dem Schnitt schon auf sie zu (Anteil des ganzen Wegs), gross: So gross steht sie danach im Bild (Anteil der vollen Groesse). Dazwischen laege nur leerer Schnee */
+const ANFLUG = { hin: .05, gross: .52 };
 
 export class Luft {
   /** el: { leinwand, griff } melde(art): 'zieht' | 'zukurz' | 'flug' | 'gebaut' */
@@ -49,7 +53,7 @@ export class Luft {
   }
   /** Alles, was am Verlauf der eigenen Strasse haengt: der Weg des Raeumers und die Schatten der Stangen. Die Reihe weicht ihr aus */
   _stellen() {
-    raeumer(this.o, this.h); wagenschatten(this.o, this.h); stangenschatten(this.o, this.h); kante(this.h); const h = this.h, W = h.weg, P = []; for (let s = 0; s < W.lang - 4; s += 5) P.push(W.bei(s).slice(0, 2)); for (const [u, v] of HOFWEG) P.push(this.hof.K(u, v)); this.fahrt = new Weg(catmull(P, 5)); this.raeumZeit = FLUG.raeumen * Math.max(1, Math.sqrt(this.fahrt.lang / 385));
+    raeumer(this.o, this.h); wagenschatten(this.o, this.h); stangenschatten(this.o, this.h); kante(this.h); const h = this.h, W = h.weg, P = []; for (let s = 0; s < W.lang - 4; s += 5) P.push(W.bei(s).slice(0, 2)); for (const [u, v] of HOFWEG) P.push(this.hof.K(u, v)); this.fahrt = new Weg(catmull(P, 5));
     this.fahrplan();
   }
   /** Wand, Mast und Schilder aufstellen und die Schiene davor legen. Nach jeder Aenderung an Fenster, Texten oder Strasse. ab: Abschnitte aus dem Plan */
@@ -58,7 +62,6 @@ export class Luft {
     const r = this.el.leinwand.getBoundingClientRect(); this.B = r.width; this.H = r.height; this.o.groesse(r.width, r.height); this.netz?.lage(r.height < 520 && r.width > r.height * 1.9); this._nameLegen();
   }
   get hoch() { return this.B / this.H < .95; }
-  get dauer() { return FLUG.dauer + this.raeumZeit - FLUG.raeumen; }
   /** Freies Fenster zwischen den Texten, in Bildpunkten von oben: [oben, unten] */
   _fenster(name, oben, unten) { const f = this.frei[name]; return f ? f : [oben * this.H, unten * this.H]; }
 
@@ -106,26 +109,28 @@ export class Luft {
     const m = (S) => { const d = P[1] - S.f, s = S.F / d; return { d, s, n: (S.h - P[2]) / d, q: (S.r - P[0]) / d, x: S.cx + (P[0] - S.r) * s, y: S.cy + (S.h - P[2]) * s }; }, a = m(A), z = m(Z), geo = (k) => a[k] * (z[k] / a[k]) ** e, ger = (k) => mix(a[k], z[k], e);
     return this._auf(P, { x: ger('x'), y: ger('y'), s: geo('s'), d: geo('d'), n: ger('n'), q: ger('q'), tag: mix(A.tag, Z.tag, e) });
   }
-  /** Wie weit der Raeumer nach t Sekunden gekommen ist: anfahren, gleichmaessig raeumen, im Hof ausrollen */
-  _raeumer(t) { const L = this.fahrt.lang, a = .9, b = 1.7, T = this.raeumZeit, v = (L - LOS) / (T - a / 2 - b / 2); t = klemm(t, 0, T); return t < a ? LOS + v * t * t / 2 / a : t < T - b ? LOS + v * (t - a / 2) : L - v * (T - t) ** 2 / 2 / b; }
-  /** Der Flug: hinunter zum Raeumer, vor ihm her bis in den Hof, dann zurueck, bis die Tafel gross im Bild steht */
-  _flug(t) {
-    const W = this.fahrt, s = this._raeumer(t - FLUG.an), M = (a) => W.bei(klemm(a, 0, W.lang)), hk = this.hoch; let x = 0, y = 0; for (const q of [-20, -4, 12, 28, 44]) { const [a, b] = M(s + q); x += a / 5; y += b / 5; }
+  /** Wie weit der Raeumer nach t Sekunden ist: am Start, bei der Arbeit auf halber Strecke, am Ende fertig */
+  _raeumer(t) { return t < FLUG.nah ? LOS : t < FLUG.hof ? mix(LOS, this.h.weg.lang, .3) + FLUG.tempo * (t - FLUG.nah) : this.fahrt.lang; }
+  /** Die drei Einstellungen. Der Schauer ist so schnell wie nach einem Sprung (weg.js): .16 s zu, .36 s auf. Im Hof rueckt die Kamera noch ein wenig heran. p: So weit hat der Besucher am Anfang schon gerollt */
+  _flug(t, p) {
+    const weiss = Math.max(...[FLUG.nah, FLUG.hof].map((s) => weich(t < s ? 1 - (s - t) / .16 : 1 - (t - s) / .36))); if (t < FLUG.nah) return { ...this._start(), weiss };
+    if (t >= FLUG.hof) { const q = 1.1 - .1 * gleiten((t - FLUG.hof) / (FLUG.dauer - FLUG.hof), 0, .7); return this._hofBlick('ziel', { tag: .92, D: 62 * q, pxm: this._hofMass('ziel').pxm / q, seit: mix(0, 5, p), weiss }); }
+    const W = this.fahrt, s = this._raeumer(t), M = (a) => W.bei(klemm(a, 0, W.lang)), hk = this.hoch; let x = 0, y = 0; for (const q of [-20, -4, 12, 28, 44]) { const [a, b] = M(s + q); x += a / 5; y += b / 5; }
     const [px, py] = M(s), [ax, ay] = M(s + 34), [bx, by] = M(s - 6), l = Math.hypot(ax - bx, ay - by) || 1, w = this.h.hof.w; let dx = .36 * (ax - bx) / l + .8 * Math.sin(w), dy = .36 * (ay - by) / l - .8 * Math.cos(w); const n = Math.hypot(dx, dy), D = hk ? 21 : 27; dx /= n; dy /= n;
-    const T = this.dauer, C = this._blick([x + dx * D, 9, -(y + dy * D)], [mix(px, x, .35), 3, -mix(py, y, .35)], { fov: hk ? 54 : 42, tag: .62, hoch: hk ? .03 : .06 }), k = mische(this._start(), C, rampe(.05, 2.5, t)); return mische(k, this._hofBlick('ziel', { tag: .92 }), rampe(T - 3.5, T - .5, t));
+    return this._blick([x + dx * D, 9, -(y + dy * D)], [mix(px, x, .35), 3, -mix(py, y, .35)], { fov: hk ? 54 : 42, tag: .62, hoch: hk ? .03 : .06, weiss });
   }
-  /** Uebergaenge zwischen zwei Abschnitten. y: Rollhoehe */
-  zwischen(a, b, t, y) {
-    if (a === 'start') {
-      const Z = this._stand(this.blick('netz', 0)), flug = this.phase === 'flug', A = flug ? this._hofBlick('ziel', { tag: .92, seit: 5 }) : this.blick('start', 1), k = this._gerade(this._um([-14, 272, 8], this._stand(A), Z, gleiten(t, .2, .2))); if (!flug) return k;
-      return mische(this._flug(this.uhr), k, Math.max(weich(t), rampe(this.dauer - 1.4, this.dauer - .1, this.uhr)));                  // Der Raeumer faehrt noch, aber der Besucher rollt schon weiter
+  /** Uebergaenge zwischen zwei Abschnitten. y: Rollhoehe, u: 0..1 vor der Naht, 1..2 dahinter (Plan.bei) */
+  zwischen(a, b, t, y, u) {
+    if (a === 'start') return this._gerade(this._um([-14, 272, 8], this._stand(this.phase === 'flug' ? this._hofBlick('ziel', { tag: .92, seit: 5 }) : this.blick('start', 1)), this._stand(this.blick('netz', 0)), gleiten(t, .2, .2)));
+    if (a === 'netz') {      // Ein Schnitt statt eines Flugs: Von hoch oben bis vor die Wand laegen 1.350 Pixel fast leerer Schnee
+      const f = this.reihe.tiefe, A = this._stand(this.blick('netz', 1)), Z = this._stand(this.blick('kunden', 0)), nah = 1 + Math.log(ANFLUG.gross) / Math.log(Z.F / (f - Z.f) / (A.F / (f - A.f)));
+      return this._gerade(this._um([this.reihe.r.wand, f, this._wandMass().z], A, Z, u <= 1 ? ANFLUG.hin * gleiten(u, .4, 0) : mix(nah, 1, gleiten(u - 1, 0, .4))));
     }
-    if (a === 'netz') return this._gerade(this._um([this.reihe.r.wand, this.reihe.tiefe, this._wandMass().z], this._stand(this.blick('netz', 1)), this._stand(this.blick('kunden', 0)), gleiten(t, .2, .2)));
     return this._gerade(this.reihe.bei(y, this.B));
   }
   blick(name, p, y) {
     const hk = this.hoch, { B, H } = this;
-    if (name === 'start') return this.phase === 'flug' ? this._flug(this.uhr) : this.phase === 'frei' ? this._hofBlick('ziel', { tag: .92, seit: this.ruhig ? 0 : mix(0, 5, p) }) : this._start();
+    if (name === 'start') return this.phase === 'flug' ? this._flug(this.uhr, p) : this.phase === 'frei' ? this._hofBlick('ziel', { tag: .92, seit: this.ruhig ? 0 : mix(0, 5, p) }) : this._start();
     if (name === 'netz') {                                                                  // von schraeg oben auf die Wege. Nicht gekippt, sondern das Bild nach unten verschoben: So bleiben Haeuser und Baeume gerade, und die Kamera muss sich nie drehen
       if (this.ruhig) p = .5; const [o, u] = this._fenster('netz', .07, .56); if (hk) return this._gerade(this._auf([-12, 318, 0], { x: B / 2, y: (o + u) / 2, s: Math.min(1.75 * B, (u - o - 30) / .26) / mix(702, 684, p), d: 740, n: .53, q: 0, tag: .72 }));
       return this._gerade(this._auf([-22, 312, 0], { x: .63 * B, y: H / 2, s: Math.min(H / 2, B / 3.44) / Math.tan(18.5 / GRAD) / mix(406, 416, p), d: 440, n: mix(.515, .54, p), q: mix(.07, .09, p), tag: .72 }));
@@ -135,7 +140,7 @@ export class Luft {
   }
   /** Massstab und Platz der Wechselwand im Bild */
   _wandMass() {
-    const { B, H } = this, hk = this.hoch, o = this.frei.kopf || 64, u = this.frei.wandUnten || H, oben = hk ? 30 : 16.8, unten = hk ? 2.1 : 1.9, br = hk ? 20.2 : 31.4, pxm = Math.min(.962 * B / br, (u - o - 16) / (oben - unten)), z = (oben + unten) / 2; return { pxm, z, u: .5, v: (o + u) / 2 / H };
+    const { B, H } = this, hk = this.hoch, o = this.frei.wandOben || 64, u = this.frei.wandUnten || H, oben = hk ? 30 : 16.8, unten = hk ? 2.1 : 2.5, br = hk ? 20.2 : 31.4, pxm = Math.min(.962 * B / br, (u - o - 12) / (oben - unten)), z = (oben + unten) / 2; return { pxm, z, u: .5, v: (o + u) / 2 / H };
   }
   /** Textfeld oder Bild der Wand in Bildpunkten, sobald die Kamera davor steht */
   textfeld(was = 'text') { const { pxm, z, u, v } = this._wandMass(), [l, un, b, h] = AUFBAU[this.hoch ? 'hoch' : 'breit'][was]; return { x: u * this.B + l * pxm, y: v * this.H - (un + h - z) * pxm, b: b * pxm, h: h * pxm }; }
@@ -152,17 +157,19 @@ export class Luft {
   }
   _gezogen() { this.linie = this.strich.g.drawRange.count / 6; this.strich.fertig(); this._stellen(); navigator.vibrate?.(18); this.phase = 'offen'; this.raeumen(); }
   /** Der Raeumer faehrt los */
-  raeumen() { if (this.phase !== 'offen') return; this.phase = 'flug'; this.uhr = this.ruhig ? this.dauer : 0; this.hof.malen(); this.neu = true; this.melde('flug'); }
-  /** Flug abkuerzen: Die Tafel steht sofort da */
-  fertig() { if (this.phase === 'flug') this.uhr = Math.max(this.uhr, this.dauer - .02); }
+  raeumen() { if (this.phase !== 'offen') return; this.phase = 'flug'; this.uhr = this.ruhig ? FLUG.dauer : 0; this.hof.malen(); this.neu = true; this.melde('flug'); }
+  /** Flug abkuerzen: Die Tafel steht sofort da. Den Schneeschauer davor macht weg.js */
+  fertig() { if (this.phase === 'flug') this.uhr = Math.max(this.uhr, FLUG.dauer - .02); }
 
   /** Die Skizze ist schon bekannt (Link oder neu geladen): Weg frei, Tafel frei, ohne Flug */
-  sofort() { const h = this.h; this.phase = 'frei'; this.gezeigt = true; this.uhr = this.dauer; this.stand = this.fahrt.lang; h.bau = h.weg.lang; for (const g of h.gaeste) g.s = g.w.lang; this.hof.malen(); this.neu = true; this.melde('gebaut'); }
+  sofort() { const h = this.h; this.phase = 'frei'; this.gezeigt = true; this.uhr = FLUG.dauer; this.stand = this.fahrt.lang; h.bau = h.weg.lang; for (const g of h.gaeste) g.s = g.w.lang; this.hof.malen(); this.neu = true; this.melde('gebaut'); }
 
   /** Bis hierher ist die Strasse frei: genau bis zum Schild */
   _frei() { return this.stand + 4.05 * (this.gross || 3.2); }
   /** Nur zum Pruefen: den Flug an der Stelle t (Sekunden) anhalten */
-  halt(t) { this.takt = () => {}; this.phase = t >= this.dauer ? 'frei' : 'flug'; this.uhr = t; this.stand = this._raeumer(t - FLUG.an); this.h.bau = klemm(this._frei(), 0, this.h.weg.lang); this.hof.malen(); this.hof.frei(1.02 * klemm((t - this.dauer + 1.9) / 1.6)); document.documentElement.dataset.strasse = t >= this.dauer ? 'gebaut' : 'flug'; return 0; }
+  halt(t) { this.takt = () => {}; this.phase = t >= FLUG.dauer ? 'frei' : 'flug'; this.uhr = t; this.stand = this._raeumer(t); this.h.bau = klemm(this._frei(), 0, this.h.weg.lang); this.hof.malen(); this.hof.frei(this._rutscht()); document.documentElement.dataset.strasse = t >= FLUG.text ? 'gebaut' : 'flug'; return 0; }
+  /** Wie viel von der Tafel der Schnee im Flug schon freigibt */
+  _rutscht() { return 1.02 * klemm((this.uhr - FLUG.rutscht) / 1.2); }
   /** Zeit vergeht. ort: Abschnitt im Bild { name, i, p, t }. Laeuft vor der Kamera, damit Bild und Raeumer zusammenpassen */
   takt(dt, { name, t, i = 0, p = 0 }) {
     const h = this.h, L = h.weg.lang, u = i === 0 ? t : i === 1 && !p && t ? t : 1; if (!this.ruhig) this.zeit += dt;                 // u: 0 am Anfang, 1 sobald der naechste Abschnitt da ist
@@ -170,26 +177,26 @@ export class Luft {
       const a = this.ruhig ? +(u > .36) : weich((u - .06) / .62); this.stand = mix(LOS, this.fahrt.lang, a); h.bau = a ? Math.min(L, Math.max(h.vorab + .01, this._frei())) : h.vorab; if (!a) h.plan = 0;
       for (const g of h.gaeste) { const m = a ? Math.max(g.start, g.sj - 11 + Math.max(0, h.bau - 34) - g.abstand * .72) : g.start; if (g.s > m) { g.s = m; g.v = 0; } }
     }
-    if (this.phase === 'flug') { this.uhr = u >= 1 ? this.dauer : Math.min(this.dauer, this.uhr + dt * FLUG.tempo); this.stand = this._raeumer(this.uhr - FLUG.an); h.bau = this.uhr > FLUG.an ? Math.min(L, this._frei()) : Math.max(h.vorab, h.bau); if (this.strich.kraft.value) this.strich.g.setDrawRange(0, Math.max(0, Math.floor((1 - (this.stand + 9) / L) * this.linie)) * 6); }   // Die gezogene Linie verschwindet unter dem Raeumer
-    const T = this.dauer, kennt = (this.werte?.name || '').length > 1, soll = this.phase === 'frei' ? 1.02 : this.phase === 'flug' ? 1.02 * klemm((this.uhr - T + 1.9) / 1.6) : kennt && u >= 1 ? 1.02 : 0; if (soll && this.phase === 'offen') this.hof.malen();
+    if (this.phase === 'flug') { this.uhr = u >= 1 ? FLUG.dauer : Math.min(FLUG.dauer, this.uhr + dt); this.stand = this._raeumer(this.uhr); if (this.uhr >= FLUG.nah) { h.bau = Math.min(L, this._frei()); h.plan = L + 40; } if (this.strich.kraft.value) this.strich.g.setDrawRange(0, Math.max(0, Math.floor((1 - (this.stand + 9) / L) * this.linie)) * 6); }   // Die gezogene Linie verschwindet unter dem Raeumer
+    const kennt = (this.werte?.name || '').length > 1, soll = this.phase === 'frei' ? 1.02 : this.phase === 'flug' ? this._rutscht() : kennt && u >= 1 ? 1.02 : 0; if (soll && this.phase === 'offen') this.hof.malen();
     this.rut = this.phase === 'offen' && soll && name === 'kontakt' && !this.ruhig ? Math.min(soll, this.rut + dt / 1.5) : soll; this.hof.frei(this.rut); this.unruhig = this.phase === 'flug' || this.rut < soll;        // Wer seinen Namen erst unten schreibt, sieht den Schnee dort von der Tafel rutschen
-    if (this.phase === 'flug' && this.uhr >= T - .75 && !this.gezeigt) { this.gezeigt = this.neu = true; h.gaeste.forEach((g, i) => { g.s = this.ruhig ? g.w.lang : Math.max(g.s, g.w.lang - 44 - 33 * i); g.v = 9; });   // Der Weg ist frei: Die ersten Kunden biegen in den Hof ein
-      this.melde('gebaut'); } if (this.phase === 'flug' && this.uhr >= T) { this.phase = 'frei'; this.strich.kraft.value = 0; }
+    if (this.phase === 'flug' && this.uhr >= FLUG.text && !this.gezeigt) { this.gezeigt = this.neu = true; h.gaeste.forEach((g, i) => { g.s = this.ruhig ? g.w.lang : Math.max(g.s, g.w.lang - 44 - 33 * i); g.v = 9; });   // Der Weg ist frei: Die ersten Kunden biegen in den Hof ein
+      this.melde('gebaut'); } if (this.phase === 'flug' && this.uhr >= FLUG.dauer) { this.phase = 'frei'; this.strich.kraft.value = 0; }
   }
   /** Ein Bild. teil: Abschnitt, netz: 0..1, weiss: 0..1 Uebergang ins weisse Blatt */
   bild(k, { teil, t = 0, p = 0, netz = 0, weiss = 0, gleich = false }, dt) {
     const h = this.h, o = this.o, el = this.el; this.stapf = Math.min(1, this.stapf + dt / .8); this.zw += ((this.zeilen > 1 ? 1 : 0) - this.zw) * (this.ruhig ? 1 : Math.min(1, dt * 5));   // zwei Zeilen brauchen vorn mehr Platz
-    const naheZiel = (teil === 'start' && (this.phase !== 'frei') ? 1 : 0) * (this.phase === 'flug' ? 1 - rampe(this.dauer - 3.4, this.dauer - 1.8, this.uhr) : 1) * (t > 0 && teil === 'start' ? 1 - rampe(0, .4, t) : 1); this.nah = this.ruhig ? naheZiel : this.nah + (naheZiel - this.nah) * Math.min(1, dt * 6);
+    const flug = this.phase === 'flug', naheZiel = teil === 'start' && this.phase !== 'frei' && !(flug && this.uhr >= FLUG.hof) ? 1 - rampe(0, .4, t) : 0; this.nah = this.ruhig || flug ? naheZiel : this.nah + (naheZiel - this.nah) * Math.min(1, dt * 6);
     h.spurN.U.uNaK.value = (this.ruhig ? 1 : weich(this.stapf)) * this.nah; h.asphalt.uniforms.uT.value.x = teil === 'preis' || teil === 'fahrt' || teil === 'kontakt' ? -999 : this.wortX;
     this.netz.stand(netz, weich((k.y - 24) / 110), this.hoch, this.ruhig ? 0 : dt); if (h.uTa) h.uTa.value = 0; h.uLa.value = klemm(1.05 - k.tag * 2.2); o.tageszeit(k.tag); Object.assign(o.blick, k);
     const m = o.mEnde.uniforms; m.uSchaerfe.value.set(1 - k.fy, k.fb, k.fs * o.dpr * (this.H / 900), 1); m.uWeiss.value = Math.max(weiss, k.weiss);
-    const weg = teil === 'netz' && t > .10 && p === 1, an = weg || teil !== 'start' && teil !== 'netz'; this.reihe.zeigen(this.hoch, this.B, { an, fahrt: an && !weg && (teil !== 'kunden' || !t || p === 1), st: an && this._stand(k), gleich: gleich || this.ruhig }, dt); this.wand.schritt(this.ruhig ? 9 : dt);
+    const an = teil !== 'start' && teil !== 'netz'; this.reihe.zeigen(this.hoch, this.B, { an, fahrt: teil !== 'kunden' || !t || p === 1, st: an && this._stand(k), gleich: gleich || this.ruhig }, dt); this.wand.schritt(this.ruhig ? 9 : dt);
     h.leerZiel = +(this.phase === 'flug'); h.schritt(this.zeit, this.ruhig && this.phase === 'frei' ? 0 : dt); this._raeumerStellen(k); o.zeichnen(this.zeit);
     if (teil === 'start' && (this.phase === 'offen' || this.phase === 'zieht') && !this.hoch) { const [x, y] = this.phase === 'zieht' ? this.strich.spitze : this.strich.tor, [u, w] = o.zeigen(x, y, 0); el.griff.style.transform = `translate(${u * this.B}px,${w * this.H}px)`; }
   }
   /** Raeumer auf seiner Strecke. Weit weg groesser, damit man ihn sieht, im Hof fast in echter Groesse */
   _raeumerStellen(k) {
     const h = this.h, W = this.fahrt, s = klemm(this.stand ?? LOS, 0, W.lang), [x, y, a] = W.bei(s), d = Math.hypot(x - k.x, y + k.z), nah = s > W.lang - 60, g = this.gross = klemm(d / 70, 1.35, nah ? 1.6 : 3.2); wagenschattenStellen(h, x, y, a, g, true); h.walze.position.set(x, 0, -y); h.walze.rotation.y = a; h.wSchatten.position.set(x + 2.4 * g / 2, .06, -y - .9 * g); h.wSchatten.rotation.y = nah ? a : .39; h.wSchatten.scale.setScalar(g / 2.6);
-    h.walze.children[0].scale.setScalar(g); h.spray.scale.setScalar(g / 2.15); if (this.phase === 'flug' && this.uhr > FLUG.an) h.bau = Math.min(h.weg.lang, this._frei());
+    h.walze.children[0].scale.setScalar(g); h.spray.scale.setScalar(g / 2.15); if (this.phase === 'flug' && this.uhr >= FLUG.nah) h.bau = Math.min(h.weg.lang, this._frei());
   }
 }

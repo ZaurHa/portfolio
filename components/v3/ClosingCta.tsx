@@ -24,7 +24,7 @@ export default function ClosingCta({
   ask?: string;
   /** Auf Preisseiten führt der Link rechts zu den Projekten statt auf sich selbst. */
   linkToProjects?: boolean;
-  /** Ort der Seite: Damit kommt der Entwurf aus dem Namensfeld gleich in der richtigen Stadt an (NameProbe) */
+  /** Ort der Seite: Damit kommt der Entwurf aus dem Namensfeld gleich in der richtigen Stadt an (NameProbe), und das Bild daneben zeigt sie auch */
   ort?: string;
   /** Für Seiten, die das Zitat von Zaira K. schon selbst zeigen */
   ohneStimme?: boolean;
@@ -115,7 +115,7 @@ export default function ClosingCta({
   return (
     <section className="schluss" aria-labelledby="h-closing">
       <div className="v3-wrap">
-        <NameProbe lang={sprache} bild={gesicht(sprache)} ort={ort} />
+        <NameProbe lang={sprache} bild={gesicht(sprache, ort)} ort={ort} />
         {!ohneStimme && (
           <figure className="schluss-stimme">
             <blockquote>{zaira.zitat}</blockquote>

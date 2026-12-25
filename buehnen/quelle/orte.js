@@ -5,6 +5,8 @@ const RUSSISCH = 'Герецрид|Вольфратсхаузен|Мюнхен|�
 const NAH = new Set([...ORTE.split('München|')[0].split('|'), 'München']), THEMA = /caf[eé]|kaffee|hotel|pension|restaurant|gasth|bistro|bar\b|konditor|кафе|ресторан|отель|гостиниц|кофе/i;
 const alle = [...BAD.split('|').map((b) => 'Bad ' + b), ...ORTE.split('|'), ...RUSSISCH.split('|')].sort((a, b) => b.length - a.length), sauber = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+').replace(/ё/g, '[её]');
 const M = new RegExp(`(?<![\\p{L}-])(?:(?:in|aus|bei|в|во|из)\\s+)?(${alle.map((o) => (/[а-я]{2}[аь]$/.test(o) ? sauber(o.slice(0, -1)) + '[аеуыьи]' : sauber(o) + (/[а-я]$/.test(o) ? '(?:[еауы]|ом)?' : ''))).join('|')})(?![\\p{L}])`, 'iu'), IN = /(?<![\p{L}])(?:in|aus)\s+(\p{Lu}[\p{L}-]+(?:\s+(?:an|am|im|in|bei|ob)\s+(?:der\s+)?\p{Lu}[\p{L}-]+)?)\s*$/u, gleich = (a, b) => a.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ') === b.toLowerCase().replace(/ё/g, 'е');
+/** Hoechstens n Stellen, gekuerzt nach ganzen Zeichen: Von einem Emoji bleibt nie eine Haelfte stehen, sonst scheitert daran jeder Link (encodeURIComponent) */
+export function kuerzen(t, n) { t = t.replace(/\p{Cs}/gu, ''); if (t.length <= n) return t; let r = ''; for (const z of globalThis.Intl?.Segmenter ? Array.from(new Intl.Segmenter().segment(t), (s) => s.segment) : t) { if (r.length + z.length > n) break; r += z; } return r; }
 /** Aus einem Link lesen. Ist er unterwegs abgeschnitten worden, bleibt der heile Teil */
 export const lesbar = (t) => { for (; t; t = t.slice(0, -1)) try { return decodeURIComponent(t); } catch { /* ein Zeichen kuerzer */ } return ''; };
 const KLEIN = /^(?:an|am|auf|bei|dem|den|der|im|in|ob|vor|vorm|на|в)$/;

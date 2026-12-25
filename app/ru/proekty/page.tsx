@@ -136,7 +136,7 @@ export default function RuProektyPage() {
     <div className="v3">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="v3-wrap v3-crumbs v3-mono" aria-label="Навигация">
-        <Link href="/ru">BrandWerkX (RU)</Link> / <span>Проекты</span>
+        <Link href="/ru">BrandWerkX (RU)</Link> <span>Проекты</span>
       </nav>
 
       <PageHero

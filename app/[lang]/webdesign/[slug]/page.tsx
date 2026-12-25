@@ -327,7 +327,7 @@ export default async function LandingPageRoute({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="v3-wrap v3-crumbs v3-mono" aria-label="Brotkrumen">
-        <Link href="/de">BrandWerkX</Link> / <Link href="/de/webdesign">Webdesign</Link> / <span>{page.label}</span>
+        <Link href="/de">BrandWerkX</Link> / <Link href="/de/webdesign">Webdesign</Link> <span>{page.label}</span>
       </nav>
 
       <PageHero

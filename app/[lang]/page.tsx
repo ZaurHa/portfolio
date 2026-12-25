@@ -9,7 +9,7 @@ const META = {
   de: {
     title: "Webdesign Geretsried & München | Google & ChatGPT | BrandWerkX",
     description:
-      "Webdesign-Studio aus Geretsried bei München: individuelle Websites für Bau, Logistik, Umzug und lokale Betriebe. 1.500 € pauschal, DE & RU.",
+      "Webdesign-Studio aus Geretsried bei München: individuelle Websites für Bau, Logistik, Umzug und lokale Betriebe. 5 bis 10 Seiten für 1.500 € pauschal.",
   },
   en: {
     title: "Web Design Geretsried & Munich | Websites Built for Google and ChatGPT",

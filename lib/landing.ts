@@ -57,7 +57,7 @@ export const landingPages: LandingPage[] = [
     eyebrow: 'Website erstellen lassen',
     h1: 'Website erstellen lassen: individuell gebaut für Google und ChatGPT',
     intro:
-      'BrandWerkX baut Websites für Handwerker, Bau-, Logistik- und lokale Betriebe, für Selbstständige und Kleinunternehmen, immer ohne Baukasten. Du bekommst ein eigenes Design, eine eigene Seite für jede wichtige Leistung und einen Monat Änderungen. Alles ist so aufgebaut, dass Google und ChatGPT es lesen können. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal (Endpreis nach §\u00a019\u00a0UStG). Dein fester Ansprechpartner ist Zaur Hatuev aus Geretsried.',
+      'BrandWerkX baut Websites für Handwerker, Bau-, Logistik- und lokale Betriebe, für Selbstständige und Kleinunternehmen, immer ohne Baukasten. Du bekommst ein eigenes Design, eine eigene Seite für jede wichtige Leistung und einen Monat Änderungen. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal (Endpreis nach §\u00a019\u00a0UStG). Dein fester Ansprechpartner ist Zaur Hatuev aus Geretsried.',
     sections: [
       {
         title: 'Was du statt eines Baukastens bekommst',
@@ -224,7 +224,7 @@ export const landingPages: LandingPage[] = [
     eyebrow: 'SEO & KI-Sichtbarkeit',
     h1: 'SEO-Optimierung für kleine Unternehmen bei Google und ChatGPT',
     intro:
-      'Bei BrandWerkX ist SEO (Suchmaschinenoptimierung) kein Zusatz, sondern in jeder Website von Anfang an drin: eigene Seiten für deine Leistungen, kurze Ladezeit, klare Angaben zu deinem Ort und Fakten, die ChatGPT lesen kann. Nach 30 Tagen sehe ich in der Google Search Console nach, was die Leute suchen, und passe deine Texte an. Die Betreuung mit Blick in die Google-Zahlen kostet 69\u00a0€ im Monat und ist jederzeit kündbar. Laufend neue Texte und Abschnitte für Google gibt es ab 99\u00a0€ im Monat.',
+      'SEO (Suchmaschinenoptimierung) ist bei BrandWerkX in jeder Website schon drin: eigene Seiten für deine Leistungen, kurze Ladezeit, klare Angaben zu deinem Ort und Fakten, die ChatGPT lesen kann. Nach 30 Tagen sehe ich nach, was die Leute suchen, und passe deine Texte an. Die Betreuung kostet 69\u00a0€ im Monat, mit laufend neuen Texten für Google ab 99\u00a0€.',
     sections: [
       {
         title: 'Was ich optimiere',
@@ -321,7 +321,7 @@ export const landingPages: LandingPage[] = [
     eyebrow: 'Für Handwerk & Bau',
     h1: 'Website für Handwerker und Baubetriebe: gefunden werden, wenn der Kunde sucht',
     intro:
-      'Wer einen Maler, Trockenbauer, Installateur oder Elektriker braucht, sucht am Handy und ruft den ersten an, der ordentlich wirkt. BrandWerkX baut Handwerker- und Bau-Websites, die schnell laden, Gewerke und Einzugsgebiet klar benennen und Anfragen per WhatsApp oder Anruf in Sekunden möglich machen. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal.',
+      'Wer einen Maler, Trockenbauer, Installateur oder Elektriker braucht, sucht am Handy und ruft den ersten an, der ordentlich wirkt. BrandWerkX baut Handwerker- und Bau-Websites, die schnell laden, Gewerke und Einzugsgebiet klar nennen und Anfragen per WhatsApp oder Anruf leicht machen. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal.',
     sections: [
       {
         title: 'Was eine starke Handwerker-Website leisten muss',
@@ -645,7 +645,7 @@ export const landingPages: LandingPage[] = [
     eyebrow: 'Webdesign München',
     h1: 'Webdesign für München: Websites für Kleinunternehmen, Handwerk und B2B',
     intro:
-      'BrandWerkX erstellt individuelle Websites für Kleinunternehmen, Handwerker, Bauunternehmen, Dienstleister und B2B-Betriebe im Raum München. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal. Als Alternative zur großen Webdesign-Agentur sitzt mein Studio direkt südlich von München in Geretsried: Du redest direkt mit mir, deinem Webdesigner, und zahlst keinen großen Apparat mit.',
+      'BrandWerkX erstellt individuelle Websites für Kleinunternehmen, Handwerker, Bauunternehmen, Dienstleister und B2B-Betriebe im Raum München. 5 bis 10 Seiten kosten 1.500\u00a0€ pauschal. Als Alternative zur großen Webdesign-Agentur sitzt mein Studio direkt südlich von München in Geretsried: Du redest direkt mit mir, deinem Webdesigner.',
     sections: [
       {
         title: 'Website für Kleinunternehmen in München',
@@ -732,7 +732,7 @@ export const landingPages: LandingPage[] = [
       { q: 'Was kostet Webdesign für München bei BrandWerkX?', a: 'Eine individuelle Unternehmens-Website mit 5 bis 10 Seiten kostet 1.500\u00a0€ pauschal (§\u00a019\u00a0UStG), mit Texten, Anfrageformular und Google-Profil. Der Preis richtet sich nach dem Umfang, nicht nach der Postleitzahl.' },
       { q: 'Gibt es auch günstiges Webdesign in München?', a: 'Günstig heißt für jeden etwas anderes. Reicht dir eine einzelne Landingpage, nenne ich dir dafür nach dem Gespräch einen eigenen Festpreis. Ein Baukasten ist am Anfang billiger. Dafür zahlst du meist jeden Monat, solange die Website läuft, und machst Texte und Änderungen selbst.' },
       { q: 'Ich suche in München eine Agentur für Webdesign und SEO aus einer Hand. Bin ich bei dir richtig?', a: 'Ja, wenn du lieber mit einer Person als mit einem Team arbeitest. BrandWerkX ist keine Agentur, sondern mein Webdesign-Studio in Geretsried, südlich von München. Webdesign und SEO mache ich selbst, die Grundlage für Google ist im Festpreis drin. Für ein kleines Unternehmen reicht das meistens. Eine Webagentur mit Team passt eher, wenn du rund um die Uhr jemanden erreichen musst, denn einen Notdienst biete ich nicht an. Achte bei jedem Anbieter darauf, dass Domain, Hosting und Code auf deinen Namen laufen. Bei mir ist das so: Falle ich einmal aus, bleibt deine Website online, und jeder andere Entwickler kann sie übernehmen.' },
-      { q: 'Hast du Referenzen aus der Region München?', a: 'Ja. Direkt südlich von München, in Geretsried, habe ich Websites für den Umzugsbetrieb und die DPF-Reinigung von SM Team und für das Kosmetikstudio Zaira Beauty Face gebaut. Die Umzugs-Website von SM Team ist für Kunden im Raum München und im Oberland gemacht. Andere Betriebe sitzen weiter weg, zum Beispiel in Bielefeld, Hamburg und Bornheim bei Bonn. Alle Beispiele mit Bildern findest du im Menü unter „Projekte“. Kundenstimmen und der Link zu den Google-Bewertungen stehen auf der Startseite.' },
+      { q: 'Hast du Referenzen aus der Region München?', a: 'Ja. Direkt südlich von München, in Geretsried, habe ich Websites für den Umzugsbetrieb und die DPF-Reinigung von SM Team und für das Kosmetikstudio Zaira Beauty Face gebaut. Die Umzugs-Website von SM Team ist für Kunden im Raum München und im Oberland gemacht. Andere Betriebe sitzen weiter weg, zum Beispiel in Bielefeld, Hamburg und Bornheim bei Bonn. Alle Beispiele mit Bildern findest du im Menü unter „Projekte“. Den Link zu meinen Google-Bewertungen findest du oben auf dieser Seite, eine Kundenstimme unten.' },
       { q: 'Ich brauche kurzfristig eine Website. Wie schnell geht das?', a: 'Meist 1 bis 2 Wochen, sobald du eine Richtung ausgesucht hast und ich deine Angaben habe. Sofort, also von heute auf morgen, geht es nicht. Wenn es eilt, sag es gleich im ersten Gespräch und schick Logo, Stichpunkte und Fotos zusammen, dann verlieren wir keine Zeit. Große Websites brauchen länger. Den Termin schreibe ich ins Angebot.' },
       { q: 'Machst du auch Webdesign mit WordPress?', a: 'Alle Websites, die du hier siehst, sind mit eigenem Code gebaut, ohne WordPress und ohne Baukasten. So fällt wenig Technik an, und die Seiten laden am Handy schnell. Willst du später etwas ändern, schreibst du mir. Im ersten Monat ist das im Preis drin, danach sage ich dir vorher, was es kostet. Hast du schon eine Website mit WordPress, schaue ich sie mir an und sage dir, ob sich die Wartung lohnt oder ein Neubau günstiger kommt.' },
       { q: 'Machst du auch einen Relaunch, wenn ich schon eine Website habe?', a: 'Ja, einen Relaunch habe ich zum Beispiel für MH Logistik in Herford gemacht. Schick mir die Adresse deiner Website, dann sage ich dir, was ich ändern würde und was bleiben kann. Diese erste Beratung kostet nichts. Deine Internetadresse und deine E-Mail-Adressen kannst du behalten. Läuft die Adresse noch über eine Agentur, sage ich dir, was du dort anfordern musst. Der Preis ist derselbe wie für jede neue Website: 1.500\u00a0€ pauschal für 5 bis 10 Seiten. Stört dich nur die lange Ladezeit, kann ich auch nur die verbessern, für einmalig 199\u00a0€.' },

@@ -124,7 +124,7 @@ export default function LoesungView({ l }: { l: Loesung }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="v3-wrap v3-crumbs v3-mono" aria-label={t.crumbs}>
-        <Link href={`/${lang}`}>BrandWerkX</Link> / <Link href={LOESUNGEN_BASIS[lang]}>{t.hub}</Link> / <span>{l.label}</span>
+        <Link href={`/${lang}`}>BrandWerkX</Link> / <Link href={LOESUNGEN_BASIS[lang]}>{t.hub}</Link> <span>{l.label}</span>
       </nav>
 
       <PageHero

@@ -14,6 +14,8 @@ export const TIEFE = 62, AUGE = 6;
 const BREMSE = .5;
 /** So weit hinten steht die Reihe (Hofkoordinaten). Zieht der Besucher seine Strasse mitten hindurch, rueckt sie auf den naechsten freien Platz */
 const PLATZ = [263, 250, 277, 238, 226];
+/** Von der Wand zum Mast faehrt die Kamera erst zur Seite und steigt erst ab diesem Anteil des Wegs. Sonst schoebe sich die Website des Kunden am Handy unter die Ueberschrift */
+const STEIGT = { breit: .6, hoch: .54 };
 /** Linke Hauswand, halbe Breite von Wand (quer, hochkant), Mast und Schild, Luft zum Bildrand */
 const HAUS = -34, HALB = { breit: 15.6, hoch: 10.1, mast: 4.05, schild: 5.85 }, LUFT = .35, TAFELTIEFE = 270 + TAFEL.v;
 
@@ -25,7 +27,7 @@ export class Reihe {
   /** Plaetze und Kamera aus dem Fenster rechnen. Steht die Kamera vor einem Stueck, ist der Nachbar links ganz im Bild oder ganz draussen.
    *  B, H: Fenster. frei: Platz zwischen den Texten. wand und hof: Massstab { pxm, z, v } und { pxm, u, v } */
   stellen({ B, H, hoch: hk, frei: f, wand: W0, hof: A }) {
-    const s = W0.pxm, W = B / s, F = s * TIEFE, kopf = f.kopf || 64, titel = f.fahrt || kopf + .08 * H, D = TAFELTIEFE - (this._platz() - TIEFE), hof = { X: -16 - (A.u - .5) * B / A.pxm, F: A.pxm * D, cy: A.v * H + (TAFEL.z + TAFEL.h / 2 - AUGE) * A.pxm, tag: 1 };
+    this.steigt = STEIGT[hk ? 'hoch' : 'breit']; const s = W0.pxm, W = B / s, F = s * TIEFE, kopf = f.kopf || 64, titel = f.fahrt || kopf + .08 * H, D = TAFELTIEFE - (this._platz() - TIEFE), hof = { X: -16 - (A.u - .5) * B / A.pxm, F: A.pxm * D, cy: A.v * H + (TAFEL.z + TAFEL.h / 2 - AUGE) * A.pxm, tag: 1 };
     // uM, uE: Platz des Mastes im Bild, wenn der Preis kommt und wenn er geht. Dazwischen zieht er langsam. uS: Platz der Schilder
     const hW = hk ? HALB.hoch : HALB.breit, [uM, uE] = hk ? [.55, .45] : [.80, .67], uS = hk ? .5 : .625, cyW = W0.v * H + (W0.z - AUGE) * s; let kM, kS, cyM, cyS, lift = 0;
     if (hk) {                                                                              // hochkant: Mast im Fenster ueber der Karte, Wald und Berge schauen gerade noch darueber. Schilder gross zwischen Ueberschrift und unterem Rand, aber nie tiefer als der Horizont am Mast: So steigt das Bild auf der ganzen Fahrt nur in eine Richtung
@@ -53,8 +55,8 @@ export class Reihe {
   }
   /** Kamera auf der Rollhoehe y: { r, f, h, F, cx, cy, tag }. name und p: ohne Rollhoehe genau vor diesem Stueck (weniger Bewegung) */
   bei(y, B, name, p) {
-    const P = this.halte, L = P.length - 1, x = !name ? this.X(y) : name === 'preis' ? (P[1].X + P[2].X) / 2 : P[name === 'fahrt' ? 3 + Math.round(p * (L - 4)) : L].X; let j = 0; while (j < P.length - 2 && x > P[j + 1].X) j++; const a = P[j], b = P[j + 1], u = sacht((x - a.X) / (b.X - a.X));
-    return { r: x, f: this.tiefe - TIEFE, h: AUGE, F: a.F * (b.F / a.F) ** u, cx: B / 2, cy: mix(a.cy, b.cy, u), tag: mix(a.tag, b.tag, u) };
+    const P = this.halte, L = P.length - 1, x = !name ? this.X(y) : name === 'preis' ? (P[1].X + P[2].X) / 2 : P[name === 'fahrt' ? 3 + Math.round(p * (L - 4)) : L].X; let j = 0; while (j < P.length - 2 && x > P[j + 1].X) j++; const a = P[j], b = P[j + 1], u = sacht((x - a.X) / (b.X - a.X)), v = j || name ? u : sacht(((y - this.Y[0]) / (this.Y[1] - this.Y[0]) - this.steigt) / (1 - this.steigt));
+    return { r: x, f: this.tiefe - TIEFE, h: AUGE, F: a.F * (b.F / a.F) ** u, cx: B / 2, cy: mix(a.cy, b.cy, v), tag: mix(a.tag, b.tag, u) };
   }
   /** Was steht gerade da? Die Wand stellt sich beim Anflug auf (nach der Uhr), Mast und Schilder kommen erst dazu, wenn sie ausserhalb des Bildes stehen. So taucht nichts ploetzlich auf.
    *  an: Wand soll stehen. fahrt: Kamera ist auf der Schiene. st: Stand der Kamera beim Anflug */

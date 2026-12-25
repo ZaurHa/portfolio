@@ -27,11 +27,15 @@ function stand(ordner: string): string {
 
 export const buehnenDatei = (p: string): string => `/buehne/${p}?v=${stand(p.split("/")[0])}`;
 
-/** Das Bild der Fassung, die gerade auf der Startseite läuft. Wechselt mit, sobald umgeschaltet wird (buehnen/buehne.json) */
-export function gesicht(lang: "de" | "en" | "ru"): string {
+/**
+ * Das Bild der Fassung, die gerade auf der Startseite läuft. Wechselt mit, sobald umgeschaltet wird (buehnen/buehne.json).
+ * Auf einer Ortsseite steht der eigene Ort im Schaufenster, wenn es das Bild dazu gibt (gesicht-muenchen.webp), sonst Geretsried.
+ */
+export function gesicht(lang: "de" | "en" | "ru", ort = ""): string {
   const { aktiv } = JSON.parse(fs.readFileSync(path.join(process.cwd(), "buehnen/buehne.json"), "utf8")) as { aktiv: string };
-  const eigen = `${aktiv}/gesicht-${lang}.webp`;
-  return buehnenDatei(lang !== "de" && fs.existsSync(path.join(LAGER, eigen)) ? eigen : `${aktiv}/gesicht.webp`);
+  const zusatz = lang === "de" ? ort.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue") : lang;
+  const eigen = `${aktiv}/gesicht-${zusatz}.webp`;
+  return buehnenDatei(zusatz && fs.existsSync(path.join(LAGER, eigen)) ? eigen : `${aktiv}/gesicht.webp`);
 }
 
 const LATEIN = "U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122";

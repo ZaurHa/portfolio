@@ -41,7 +41,7 @@ export default function MusterIndex() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
           <nav className="v3-wrap v3-crumbs v3-mono" aria-label="Brotkrumen">
-            <Link href="/de">BrandWerkX</Link> / <span>Design-Muster</span>
+            <Link href="/de">BrandWerkX</Link> <span>Design-Muster</span>
           </nav>
 
           <PageHero
