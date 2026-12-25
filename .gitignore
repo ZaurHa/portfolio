@@ -49,3 +49,6 @@ dist
 # Cloudflare Wrangler (lokale Testdaten)
 /.wrangler/
 .dev.vars
+
+# Zwischenstand der Startseiten-Hüllen (buehnen/bauen.mjs)
+/buehnen/.huelle/

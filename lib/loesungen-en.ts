@@ -13,22 +13,22 @@ export const loesungenEn: Loesung[] = [
     lang: "en",
     slug: "ai-phone-assistant",
     label: "AI phone assistant",
-    familie: "Reachability",
+    familie: "Calls and messages",
     metaTitle: "AI phone assistant and AI receptionist | from €490",
     metaDescription:
       "AI phone assistant that answers inbound calls, asks your questions and sends you a summary. EU-hosted and GDPR-minded. Setup from €490, then from €99/month.",
-    eyebrow: "AI · Reachability",
-    h1: "AI phone assistant for the calls you can't take",
+    eyebrow: "AI · Calls and messages",
+    h1: "AI phone assistant for the calls you can’t take",
     intro:
-      "I set up an AI phone assistant that answers inbound calls when you can't, asks the questions your business needs and sends you a short summary by email (or Telegram, if you prefer). It is made for service businesses that lose jobs to missed calls. Setup from €490, then from €99 a month for operation and support.",
+      "I set up an AI phone assistant that answers inbound calls when you can’t, asks the questions your business needs and sends you a short summary by email (or Telegram, if you prefer). It is made for service businesses that lose jobs to missed calls. Setup from €490, then from €99 a month for operation and support.",
     preise: [
-      { betrag: "from €490", wofuer: "setup, one-off" },
+      { betrag: "from €490", wofuer: "one-time setup" },
       { betrag: "from €99/month", wofuer: "operation and support, call minutes agreed per project" },
     ],
     fuer: [
       "Trades and home services",
       "Moving and transport companies",
-      "Car repair workshops",
+      "Auto repair shops",
       "Property managers",
       "Cleaning and facility services",
     ],
@@ -37,28 +37,28 @@ export const loesungenEn: Loesung[] = [
         title: "What the assistant does",
         bullets: [
           "Answers inbound calls with a greeting and questions written for your business.",
-          "Asks for the details you need before you call back, for example address, type of job and preferred date, or vehicle and fault.",
+          "Asks for the details you need before you call back, for example address, type of job and preferred date, or the vehicle and the problem.",
           "Sends you a short summary of every call by email, or by Telegram if you prefer.",
           "Books appointments if your calendar or booking tool can be connected.",
-          "Puts urgent calls through to your mobile or takes a message.",
+          "Puts urgent calls through to your cell phone or takes a message.",
         ],
       },
       {
         title: "The value is in the questions, not the voice",
-        text: "Plain AI answering services are easy to find and cheap. What saves you time is a conversation built for your trade: a moving enquiry that arrives with the floor, volume and moving date, or a workshop call that arrives with the vehicle and fault. I write that conversation for your business and adjust it as the calls come in.",
+        text: "Plain AI answering services are easy to find and cheap. What saves you time is a conversation built for your trade: a moving inquiry that arrives with the floor, volume and moving date, or a repair shop call that arrives with the vehicle and the problem. I write that conversation for your business and adjust it as the calls come in.",
       },
       {
         title: "EU-hosted, set up and looked after by me",
-        text: "I don't build a voice platform from scratch. I set up a partner platform hosted in the EU, write the conversation and connect it to your email, Telegram or calendar. In the first few weeks, I read the call summaries and adjust the script where the assistant gets things wrong. Every plan includes a fallback to your mobile, the platform's own support and a response time agreed in writing.",
+        text: "I don’t build a voice platform from scratch. I set up a partner platform hosted in the EU, write the conversation and connect it to your email, Telegram or calendar. In the first few weeks, I read the call summaries and adjust the script where the assistant gets things wrong. Every plan includes a fallback to your cell phone, the platform’s own support and a response time agreed in writing.",
       },
       {
         title: "Rules built in from the first call",
         bullets: [
-          "The assistant says it is an AI at the start of every call. In the EU, Article 50 of the AI Act has required this since 2 August 2026, and a mention in your legal notice is not enough.",
-          "Calls are only recorded with the caller's prior consent.",
-          "Inbound calls only: in the US, AI voice calls need the prior express consent of the person called, so I don't set up outbound calling.",
+          "The assistant says it is an AI at the start of every call. In the EU, Article 50 of the AI Act has required this since August 2, 2026, and a mention in your legal notice is not enough.",
+          "Calls are only recorded with the caller’s prior consent.",
+          "Inbound calls only: in the US, AI voice calls need the prior express consent of the person called, so I don’t set up outbound calling.",
           "Data processing agreements with the voice platform and other providers that process personal data.",
-          "I deliver the technology, not legal advice. You or your lawyer check the wording of notices and consent texts.",
+          "I deliver the technology, not legal advice. You or your lawyer check the wording of notices and consent requests.",
         ],
       },
     ],
@@ -71,7 +71,7 @@ export const loesungenEn: Loesung[] = [
     faqs: [
       {
         q: "How much does an AI phone assistant cost?",
-        a: "Setup is a one-off fee starting at €490, and operation and support start at €99 a month. The number of call minutes included is agreed per project, based on your call volume. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "Setup is a one-time fee starting at €490, and operation and support start at €99 a month. The number of call minutes included is agreed per project, based on your call volume. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "Is an AI receptionist GDPR compliant?",
@@ -79,11 +79,11 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Does the caller know they are talking to an AI?",
-        a: "Yes. The assistant says it is an AI at the start of every call. In the EU, Article 50 of the AI Act has required this since 2 August 2026, and a mention in your legal notice is not enough.",
+        a: "Yes. The assistant says it is an AI at the start of every call. In the EU, Article 50 of the AI Act has required this since August 2, 2026, and a mention in your legal notice is not enough.",
       },
       {
         q: "Can the AI assistant make outbound calls?",
-        a: "No, I only set up assistants for inbound calls. In the US, the FCC has confirmed that the TCPA, the law on automated and artificial voice calls, applies to AI-generated voices, so outbound AI calls need the prior express consent of the person called. Each unlawful call can cost 500 to 1,500 USD in damages.",
+        a: "No, I only set up assistants for inbound calls. In the US, the FCC has confirmed that the TCPA, the law on automated and artificial voice calls, applies to AI-generated voices, so outbound AI calls need the prior express consent of the person called. Each unlawful call can cost $500 to $1,500 in damages.",
       },
       {
         q: "Which languages can the assistant speak?",
@@ -91,15 +91,15 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Can I keep my phone number?",
-        a: "Yes, in most setups. Your number forwards calls to the assistant, for example when you don't pick up or outside opening hours, so callers dial the number they already know.",
+        a: "Yes, in most setups. Your number forwards calls to the assistant, for example when you don’t pick up or outside business hours, so callers dial the number they already know.",
       },
       {
-        q: "What happens when the assistant can't answer a question?",
-        a: "It takes a message or puts the caller through to your mobile, depending on how we set it up. You get a summary either way, so you can call back with the details at hand.",
+        q: "What happens when the assistant can’t answer a question?",
+        a: "It takes a message or puts the caller through to your cell phone, depending on how we set it up. You get a summary either way, so you can call back with the details at hand.",
       },
       {
-        q: "Who helps if something goes wrong during the day?",
-        a: "During the day, calls fall back to your mobile and the platform has its own support. I'm based in Germany (CET) and usually reply the same evening or the next business day. The response time is agreed in writing in the quote.",
+        q: "Who helps if something goes wrong?",
+        a: "Calls fall back to your cell phone, and the platform has its own support. I usually reply within 24 hours. The response time is agreed in writing in the quote.",
       },
     ],
     related: ["ki-chatbot", "buero-automatisierung", "mehrsprachige-websites"],
@@ -112,21 +112,21 @@ export const loesungenEn: Loesung[] = [
     lang: "en",
     slug: "ai-chatbot",
     label: "AI website chatbot",
-    familie: "Reachability",
+    familie: "Calls and messages",
     metaTitle: "AI chatbot for your website | GDPR-minded, from €500",
     metaDescription:
-      "AI chatbot for your website that answers only from content you approved, takes enquiries and sends them to you. Setup from €500, then from €29/month.",
-    eyebrow: "AI · Reachability",
+      "AI chatbot for your website that answers only from content you approved, takes inquiries and sends them to you. Setup from €500, then from €29/month.",
+    eyebrow: "AI · Calls and messages",
     h1: "AI chatbot for your website that answers from your own content",
     intro:
-      "I set up an AI chatbot on your website that answers visitors' questions from content you have approved, takes enquiries and sends them to you by email (or Telegram, if you prefer). It suits businesses that get the same questions every day, and it can answer in German, English or Russian. Setup from €500, then from €29 a month for operation and care of the knowledge base.",
+      "I set up an AI chatbot on your website that answers visitors’ questions from content you have approved, takes inquiries and sends them to you by email (or Telegram, if you prefer). It suits businesses that get the same questions every day, and it can answer in German, English or Russian. Setup from €500, then from €29 a month for operation and care of the knowledge base.",
     preise: [
-      { betrag: "from €500", wofuer: "setup, one-off" },
+      { betrag: "from €500", wofuer: "one-time setup" },
       { betrag: "from €29/month", wofuer: "operation and knowledge base care" },
     ],
     fuer: [
       "Service and trade businesses",
-      "Hotels and holiday rentals",
+      "Hotels and vacation rentals",
       "B2B suppliers and manufacturers",
       "Agencies and consultancies",
       "Property managers",
@@ -135,10 +135,10 @@ export const loesungenEn: Loesung[] = [
       {
         title: "What the chatbot does",
         bullets: [
-          "Answers questions about your services, process, service area and opening hours from content you have approved.",
-          "Takes enquiries with name, contact details and request, and sends them to you by email, or by Telegram if you prefer.",
+          "Answers questions about your services, process, service area and business hours from content you have approved.",
+          "Takes inquiries with name, contact details and request, and sends them to you by email, or by Telegram if you prefer.",
           "Says it is an AI in its first message.",
-          "Says so when it doesn't know the answer, and passes the question on to you instead of guessing.",
+          "Says so when it doesn’t know the answer, and passes the question on to you instead of guessing.",
         ],
       },
       {
@@ -152,16 +152,16 @@ export const loesungenEn: Loesung[] = [
       {
         title: "GDPR and the EU AI Act",
         bullets: [
-          "The chatbot says it is an AI in its first message, as Article 50 of the EU AI Act has required since 2 August 2026.",
+          "The chatbot says it is an AI in its first message, as Article 50 of the EU AI Act has required since August 2, 2026.",
           "I use EU-hosted providers wherever possible and tell you upfront where chats are processed.",
           "Data processing agreements with the AI model and hosting providers.",
-          "It only collects the data an enquiry needs.",
+          "It only collects the data an inquiry needs.",
           "I deliver the technology, not legal advice. Your privacy policy stays with you or your adviser.",
         ],
       },
     ],
     ablauf: [
-      "Free call: We look at the questions you get most often and where enquiries should go.",
+      "Free call: We look at the questions you get most often and where inquiries should go.",
       "Knowledge base: I build it from your website and the documents you approve, and you check the answers.",
       "Setup and test: I add the chatbot to your website, connect email or Telegram and test it with real questions.",
       "Live and care: Once it is live, I keep the knowledge base current as part of the monthly plan.",
@@ -169,19 +169,19 @@ export const loesungenEn: Loesung[] = [
     faqs: [
       {
         q: "How much does an AI chatbot for a website cost?",
-        a: "Setup is a one-off fee starting at €500, and operation and care of the knowledge base start at €29 a month. The final price depends on how much content the chatbot needs and where enquiries should go. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "Setup is a one-time fee starting at €500, and operation and care of the knowledge base start at €29 a month. The final price depends on how much content the chatbot needs and where inquiries should go. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "Is an AI chatbot GDPR compliant?",
-        a: "It can be, if it is set up with that in mind. I use EU-hosted providers wherever possible, the providers involved sign data processing agreements, and it only collects what an enquiry needs. I deliver the technology, not legal advice, so your privacy policy and final checks stay with you or your adviser.",
+        a: "It can be, if it is set up with that in mind. I use EU-hosted providers wherever possible, the providers involved sign data processing agreements, and it only collects what an inquiry needs. I deliver the technology, not legal advice, so your privacy policy and final checks stay with you or your adviser.",
       },
       {
         q: "Does a chatbot have to say it is an AI?",
-        a: "Yes, in the EU it does. Since 2 August 2026, Article 50 of the AI Act has required that people are told at the start when they are talking to an AI. My chatbots say so in their first message.",
+        a: "Yes, in the EU it does. Since August 2, 2026, Article 50 of the AI Act has required that people be told at the start when they are talking to an AI. My chatbots say so in their first message.",
       },
       {
         q: "Can an AI chatbot give wrong answers?",
-        a: "Yes, any AI can, so I limit what it may say. Mine answers only from content you have approved, and when the answer isn't there it says so and passes the question to you. Prices and dates come only from that content.",
+        a: "Yes, any AI can, so I limit what it may say. Mine answers only from content you have approved, and when the answer isn’t there it says so and passes the question to you. Prices and dates come only from that content.",
       },
       {
         q: "Does it work with my existing website?",
@@ -192,12 +192,12 @@ export const loesungenEn: Loesung[] = [
         a: "It answers in German, English and Russian, and I test the answers in all three because I speak them. AI models handle other languages too, but I only promise the ones I can check myself.",
       },
       {
-        q: "Where do the enquiries go?",
-        a: "To you by email, or by Telegram if you prefer, with the visitor's question and contact details. For customer data, email is the safer choice under data protection rules. Other tools, such as a CRM, can often be connected too, and I check yours in the first call.",
+        q: "Where do the inquiries go?",
+        a: "To you by email, or by Telegram if you prefer, with the visitor’s question and contact details. For customer data, email is the safer choice under data protection rules. Other tools, such as a CRM, can often be connected too, and I check yours in the first call.",
       },
       {
         q: "What does the monthly fee cover?",
-        a: "Running the chatbot and updating its knowledge base within a fixed time budget, for example when your prices or opening hours change. If a third-party provider charges by usage, I show you those costs upfront.",
+        a: "Running the chatbot and updating its knowledge base within a fixed time budget, for example when your prices or business hours change. If a third-party provider charges by usage, I show you those costs upfront.",
       },
     ],
     related: ["ki-telefon", "mehrsprachige-websites", "buero-automatisierung"],
@@ -224,7 +224,7 @@ export const loesungenEn: Loesung[] = [
     fuer: [
       "Field service and trade businesses",
       "Logistics and transport companies",
-      "Repair and workshop businesses",
+      "Repair shops and workshops",
       "B2B suppliers with client orders",
       "Marketplaces and booking platforms",
     ],
@@ -266,11 +266,11 @@ export const loesungenEn: Loesung[] = [
     faqs: [
       {
         q: "How much does a custom web app cost?",
-        a: "It depends on the scope: how many workflows, users and integrations the app needs. After a free call, you get a written fixed price before any work starts, and the quote also lists the running costs for hosting and security. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "It depends on the scope: how many workflows, users and integrations the app needs. After a free call, you get a written fixed price before any work starts, and the quote also lists the running costs for hosting and security. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "How long does it take to build a web app?",
-        a: "That depends on the scope, so I don't put a number on this page. You get a schedule together with the written scope and the fixed price. Limiting the first version to the core workflow keeps it small, and further features follow once your team is using it.",
+        a: "That depends on the scope, so I don’t put a number on this page. You get a schedule together with the written scope and the fixed price. Limiting the first version to the core workflow keeps it small, and further features follow once your team is using it.",
       },
       {
         q: "Who owns the code?",
@@ -278,7 +278,7 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Do I need a native app or is a web app enough?",
-        a: "For most business tools a web app is enough. It runs in any browser, installs on the home screen as a PWA and needs no app store review. If you need to be in the App Store, I build with React Native and Expo. Apple's developer program costs 99 USD a year. With a personal account your own name appears as the seller; an organization account requires a legal entity with a D-U-N-S number.",
+        a: "For most business tools a web app is enough. It runs in any browser, installs on the home screen as a PWA and needs no app store review. If you need to be in the App Store, I build with React Native and Expo. Apple’s developer program costs $99 a year. With a personal account your own name appears as the seller; an organization account requires a legal entity with a D-U-N-S number.",
       },
       {
         q: "Do you build with AI tools?",
@@ -294,7 +294,7 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Which time zone do you work in?",
-        a: "I'm based in Germany (CET). My evening hours overlap with the business day on the US East Coast. Calls with clients in Europe, Israel or the Gulf are scheduled in advance. Most coordination is done in writing, and I usually reply the same evening or the next business day.",
+        a: "I’m based in Germany (CET). Calls are scheduled in advance, whether you are in the US, Europe, Israel or the Gulf. Most coordination is done in writing, and I usually reply within 24 hours.",
       },
     ],
     related: ["buero-automatisierung", "white-label", "ki-chatbot"],
@@ -332,14 +332,14 @@ export const loesungenEn: Loesung[] = [
         bullets: [
           "Invoice inbox: new invoices are collected from your mailbox, due dates and early payment discounts are extracted, and the documents go to your accounting software or accountant.",
           "Morning list: one email a day with every incoming invoice that is due soon.",
-          "Payment reminders: sent to clients who haven't paid your invoices, after your approval.",
+          "Payment reminders: sent to clients who haven’t paid your invoices, after your approval.",
           "Office assistant: a voice note or a photo of a letter becomes a task, a deadline or a receipt, with an overview every morning.",
           "Connections between your tools, for example from a form to a spreadsheet or from email to your CRM, built with n8n or Make where that fits.",
         ],
       },
       {
         title: "You approve, the system handles the routine",
-        text: "Automation should take work off your desk, not decisions out of your hands. Someone on your side approves every reminder before it goes out, and nothing is booked or paid automatically. I don't do bookkeeping or give tax advice: your accountant stays in charge and receives the documents properly sorted.",
+        text: "Automation should take work off your desk, not decisions out of your hands. Someone on your side approves every reminder before it goes out, and nothing is booked or paid automatically. I don’t do bookkeeping or give tax advice: your accountant stays in charge and receives the documents properly sorted.",
       },
       {
         title: "Already in use: invoice reminders on a German server",
@@ -365,7 +365,7 @@ export const loesungenEn: Loesung[] = [
     faqs: [
       {
         q: "How much does business automation cost?",
-        a: "It depends on which tasks are automated and which tools you already use. After a free call, you get a written fixed price, and the quote also states the monthly care fee. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "It depends on which tasks are automated and which tools you already use. After a free call, you get a written fixed price, and the quote also states the monthly care fee. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "Is the automation GDPR compliant?",
@@ -373,7 +373,7 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Do you do bookkeeping or tax work?",
-        a: "No. I automate how documents arrive, get sorted and reach your accountant, but I don't post entries, file taxes or give tax advice. Your accountant stays in charge.",
+        a: "No. I automate how documents arrive, get sorted and reach your accountant, but I don’t post entries, file taxes or give tax advice. Your accountant stays in charge.",
       },
       {
         q: "Does an AI read my invoices?",
@@ -381,7 +381,7 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "What happens if an automation breaks?",
-        a: "I get an alert and usually start on it the same evening or the next business day. Workflows mostly break when a provider changes its interface, which is why monitoring is part of the monthly fee.",
+        a: "I get an alert and usually start on it within one business day. Workflows mostly break when a provider changes its interface, which is why monitoring is part of the monthly fee.",
       },
       {
         q: "Can you connect the tools we already use?",
@@ -409,13 +409,13 @@ export const loesungenEn: Loesung[] = [
     familie: "Growth",
     metaTitle: "Multilingual websites in German, English and Russian",
     metaDescription:
-      "Multilingual websites in German, English and Russian, checked in every language by one person who speaks all three. From €1,500, AI chatbot from €500.",
+      "Multilingual websites in German, English and Russian, checked in every language by one person who speaks all three. Fixed price after a free call.",
     eyebrow: "Websites · Growth",
     h1: "Multilingual websites in German, English and Russian",
     intro:
-      "I build multilingual websites in German, English and Russian, and I speak all three, so every language version is checked by a person rather than left to a translation tool. It suits businesses in the EU and Israel with Russian-speaking customers, and international companies that need a German website. A custom website starts at €1,500, and each additional language is part of a written fixed price. An optional AI chatbot in all three languages costs from €500.",
+      "I build multilingual websites in German, English and Russian, and I speak all three, so every language version is checked by a person rather than left to a translation tool. It suits businesses in the EU and Israel with Russian-speaking customers, and international companies that need a German website. You get a written fixed price after a free call, with every language included. An optional AI chatbot in all three languages costs from €500.",
     preise: [
-      { betrag: "from €1,500", wofuer: "custom website; each additional language is included in the written fixed price" },
+      { betrag: "Fixed price after a free call", wofuer: "custom website in two or three languages, quoted in writing before work starts" },
       { betrag: "from €500", wofuer: "optional AI chatbot in all languages" },
     ],
     fuer: [
@@ -423,12 +423,12 @@ export const loesungenEn: Loesung[] = [
       "International companies in Germany",
       "Firms with Russian-speaking clients",
       "B2B suppliers and manufacturers",
-      "Hotels and holiday rentals",
+      "Hotels and vacation rentals",
     ],
     sections: [
       {
         title: "Three languages, one person who speaks them",
-        text: "I speak German, English and Russian. I draft with AI tools and then read every page myself, so the wording sounds natural, and prices, names and facts match in every language. You don't have to coordinate three translators, and any change is made in all languages in one go.",
+        text: "I speak German, English and Russian. I draft with AI tools and then read every page myself, so the wording sounds natural, and prices, names and facts match in every language. You don’t have to coordinate three translators, and any change is made in all languages in one go.",
       },
       {
         title: "Why a Russian version can matter",
@@ -445,19 +445,19 @@ export const loesungenEn: Loesung[] = [
       },
       {
         title: "One AI chatbot for all languages",
-        text: "The optional AI chatbot answers in German, English and Russian from the same approved content as your website. It says it is an AI in its first message, as the EU AI Act requires, and sends enquiries to you by email or Telegram.",
+        text: "The optional AI chatbot answers in German, English and Russian from the same approved content as your website. It says it is an AI in its first message, as the EU AI Act requires, and sends inquiries to you by email or Telegram.",
       },
     ],
     ablauf: [
       "Free call: We clarify who your visitors are and which languages and pages you need.",
-      "Design and texts: You send the key facts, and I design the site and write the texts in all languages.",
+      "Design and text: You send the key facts, and I take care of the design and the text in every language.",
       "Review and launch: You approve every language version, and then the site goes live with its own web address for each language.",
       "Chatbot, if you want it: The AI chatbot uses the same content and answers in all three languages.",
     ],
     faqs: [
       {
         q: "How much does a multilingual website cost?",
-        a: "A custom website starts at €1,500, and each additional language (German, English or Russian) is part of a written fixed price you get before work starts. An AI chatbot that answers in all three languages costs from €500 on top. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "That depends on the number of pages and languages (German, English or Russian). After a free call you get a written fixed price before work starts. A website in one language with 5 to 10 pages costs €1,500 fixed. An AI chatbot that answers in all three languages costs from €500 on top. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "Do you use machine translation?",
@@ -465,23 +465,23 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "Can you add other languages?",
-        a: "Yes, the site can be built to take more languages, but I only promise the ones I can check myself: German, English and Russian. For any other language, a native speaker on your side would need to review the texts.",
+        a: "Yes, the site can be built to take more languages, but I only promise the ones I can check myself: German, English and Russian. For any other language, a native speaker on your side would need to review the text.",
       },
       {
         q: "Will each language version rank on Google?",
-        a: "Nobody can guarantee rankings, and I don't promise them. What I take care of is the technical basis: each language gets its own pages, titles and language tags (hreflang), so search engines can show the right version.",
+        a: "Nobody can guarantee rankings, and I don’t promise them. What I take care of is the technical basis: each language gets its own pages, titles and language tags (hreflang), so search engines can show the right version.",
       },
       {
-        q: "Who writes the texts?",
-        a: "I do, from the key facts you send me, and you check them before launch. If you already have texts in one language, I build the other versions from them.",
+        q: "Who writes the text?",
+        a: "I do, from the key facts you send me. I use AI for the first draft, then I edit and read every page myself, and you check the text before launch. If you already have text in one language, I build the other versions from it.",
       },
       {
         q: "Do you work with businesses in Israel?",
-        a: "Yes, businesses in Israel are welcome. We work remotely, by video call and in writing, in English or Russian. Israel is usually one hour ahead of Germany, so early evening calls work for both sides.",
+        a: "Yes, businesses in Israel are welcome. We work remotely, by video call and in writing, in English or Russian. Israel is usually one hour ahead of Germany, so it is easy to find a time for a call.",
       },
       {
         q: "Do you work with companies based in Russia?",
-        a: "No. EU sanctions prohibit providing IT and AI services to companies based in Russia, so I don't offer them. Before a project with a link to Russia or Belarus, I check the company register, the owners and the EU sanctions lists.",
+        a: "No. EU sanctions prohibit providing IT and AI services to companies based in Russia, so I don’t offer them. Before a project with a link to Russia or Belarus, I check the company register, the owners and the EU sanctions lists.",
       },
     ],
     related: ["ki-chatbot", "white-label", "ki-telefon"],
@@ -501,8 +501,8 @@ export const loesungenEn: Loesung[] = [
     eyebrow: "Agencies · Growth",
     h1: "White-label development for agencies, built under your name",
     intro:
-      "I build web apps, AI automations and multilingual websites that your agency sells under its own name. You get a fixed price per project, coordination in writing and no contact with your client unless you want it. I'm based in Germany, work with GDPR in mind and communicate in English, German or Russian.",
-    preise: [{ betrag: "Fixed price per project", wofuer: "quoted after a short call, built under your agency's name" }],
+      "I build web apps, AI automations and multilingual websites that your agency sells under its own name. You get a fixed price per project, coordination in writing and no contact with your client unless you want it. I’m based in Germany, work with GDPR in mind and communicate in English, German or Russian.",
+    preise: [{ betrag: "Fixed price per project", wofuer: "quoted after a short call, built under your agency’s name" }],
     fuer: [
       "Web design agencies",
       "Marketing agencies",
@@ -518,14 +518,14 @@ export const loesungenEn: Loesung[] = [
           "AI automations and assistants, such as invoice workflows, website chatbots and phone assistants.",
           "Web apps and portals with login, roles and payments, including marketplaces with Stripe Connect.",
           "Mobile apps with React Native and Expo.",
-          "3D hero sections with three.js, like the one on this website's home page.",
+          "3D hero sections with three.js, like the one on this website’s homepage.",
           "German-language and multilingual projects that need GDPR care.",
         ],
       },
       {
         title: "Your name, your client, your rules",
         bullets: [
-          "Everything is delivered under your agency's name.",
+          "Everything is delivered under your agency’s name.",
           "No contact with your client unless you want it.",
           "I sign your NDA after reading it, and I review non-solicitation clauses before we start.",
           "White-label projects stay out of my portfolio unless you allow it.",
@@ -538,7 +538,7 @@ export const loesungenEn: Loesung[] = [
       },
       {
         title: "EU-based and GDPR-minded",
-        text: "I'm based in Germany. Hosting is in the EU by default, data processing agreements are part of the setup, and I write and check German, English and Russian myself. That helps when your client is in Europe or needs German-language work.",
+        text: "I’m based in Germany. Hosting is in the EU by default, data processing agreements are part of the setup, and I write and check German, English and Russian myself. That helps when your client is in Europe or needs German-language work.",
       },
     ],
     ablauf: [
@@ -554,23 +554,23 @@ export const loesungenEn: Loesung[] = [
       },
       {
         q: "How much does white-label development cost?",
-        a: "Every project gets a fixed price based on a written brief, quoted after a short call and agreed before work starts. I charge no German VAT under the small business rule (§ 19 UStG).",
+        a: "Every project gets a fixed price based on a written brief, quoted after a short call and agreed before work starts. I charge no German VAT under the small business rule (§\u00a019\u00a0UStG).",
       },
       {
         q: "Will you contact my client?",
-        a: "Not unless you want me to. I work through you, in writing, and your client only sees your agency's name. If a call with your client would help, we agree on it beforehand and I join as part of your team.",
+        a: "Not unless you want me to. I work through you, in writing, and your client only sees your agency’s name. If a call with your client would help, we agree on it beforehand and I join as part of your team.",
       },
       {
         q: "What are your payment terms?",
-        a: "A deposit before work starts and the rest on acceptance. Rights to the work pass to you once the invoice is paid. I use these terms because I have no contract with your client and can't chase a late payment there.",
+        a: "A deposit before work starts and the rest on acceptance. Rights to the work pass to you once the invoice is paid. I use these terms because I have no contract with your client and can’t chase a late payment there.",
       },
       {
         q: "Which time zone do you work in?",
-        a: "I'm based in Germany (CET). My evening hours overlap with the business day on the US East Coast. Most coordination is done in writing, and I usually reply the same evening or the next business day.",
+        a: "I’m based in Germany (CET). Calls are scheduled in advance, whether you are in the US, Europe, Israel or the Gulf. Most coordination is done in writing, and I usually reply within 24 hours.",
       },
       {
         q: "What kinds of projects do you take on?",
-        a: "Specialist work rather than standard brochure sites: AI automations and assistants, web apps and portals, apps with Stripe payments, 3D hero sections and German-language GDPR projects. Send me the brief and I'll tell you honestly whether it fits.",
+        a: "Specialist work rather than standard brochure sites: AI automations and assistants, web apps and portals, apps with Stripe payments, 3D hero sections and German-language GDPR projects. Send me the brief and I’ll tell you honestly whether it fits.",
       },
       {
         q: "Who owns the code after the project?",
@@ -589,8 +589,8 @@ export const loesungenEn: Loesung[] = [
 /** Internationaler Katalog: alle Angebote, die sich aus der Ferne liefern lassen. Preise ohne eigene Seite aus dem Bericht abgeleitet. */
 export const katalogEn: KatalogFamilie[] = [
   {
-    titel: "Reachability",
-    warum: "Missed calls and unanswered questions cost you work, so these offers take enquiries even when you can't.",
+    titel: "Calls and messages",
+    warum: "Missed calls and unanswered questions cost you work, so these offers take inquiries even when you can’t.",
     angebote: [
       {
         name: "AI phone assistant",
@@ -601,18 +601,18 @@ export const katalogEn: KatalogFamilie[] = [
       },
       {
         name: "AI website chatbot",
-        was: "Answers visitors' questions from content you have approved, takes enquiries and sends them to you.",
+        was: "Answers visitors’ questions from content you have approved, takes inquiries and sends them to you.",
         preis: "from €500 + from €29/month",
         seite: "ki-chatbot",
       },
       {
         name: "WhatsApp service bot",
-        was: "Appointment confirmations, status updates and reminders on WhatsApp, with Meta's message fees passed on at cost.",
+        was: "Appointment confirmations, status updates and reminders on WhatsApp, with Meta’s message fees passed on at cost.",
         preis: "from €490 + from €29/month",
       },
       {
         name: "Request funnel with price calculator",
-        was: "A step-by-step enquiry form with photo upload and an instant price range, so requests arrive with the details you need.",
+        was: "A step-by-step inquiry form with photo upload and an instant price range, so requests arrive with the details you need.",
         preis: "from €790 + from €49/month",
       },
     ],
@@ -670,17 +670,17 @@ export const katalogEn: KatalogFamilie[] = [
       {
         name: "Multilingual website",
         was: "A custom website in up to three languages (German, English, Russian), each version checked by me.",
-        preis: "from €1,500, AI chatbot from €500",
+        preis: "Fixed price after a free call, AI chatbot from €500",
         seite: "mehrsprachige-websites",
       },
       {
         name: "Website care plan",
         was: "Technical maintenance, updates and small changes to copy and images, so your site stays current.",
-        preis: "from €69/month",
+        preis: "€69/month",
       },
       {
-        name: "Template website",
-        was: "A ready-made design adapted to your business, colours and logo.",
+        name: "Website from a design template",
+        was: "One of my ready-made designs, adapted to your business, with your colors and your logo.",
         preis: "from €490",
       },
       {

@@ -1,21 +1,39 @@
-import Link from "next/link";
+import Link from "../Link";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, EMAIL } from "../../lib/home";
+import { buehnenDatei, gesicht } from "../../lib/buehne";
+import { stimmen } from "../../lib/stimmen";
+import NameProbe from "./NameProbe";
 
-/** Einheitlicher Refokus Dual-CTA-Abschluss für alle DE-, RU- und EN-Unterseiten. */
+/** Von der Kundenstimme zum Projekt. Auf Russisch gibt es keine eigene Projektseite, dort führt der Link zur Karte in der Übersicht */
+const ZUM_PROJEKT = {
+  de: { href: "/de/projekte/zaira-beauty", text: "So ist ihre Website entstanden" },
+  en: { href: "/en/projekte/zaira-beauty", text: "See how her website was made" },
+  ru: { href: "/ru/proekty#zaira", text: "Посмотреть её сайт в проектах" },
+} as const;
+
+/** Abschluss aller Unterseiten: oben der Weg in die Szene der Startseite, dann eine Kundenstimme, darunter links Zaur und die Wege zu ihm, rechts der Rahmen in vier Zeilen. */
 export default function ClosingCta({
   lang,
-  num,
   ask,
   linkToProjects = false,
+  ort,
+  ohneStimme = false,
 }: {
   lang: string;
   num?: string;
   ask?: string;
-  /** Auf Preis-/Leistungsseiten verlinkt die linke Karte auf Projekte statt auf sich selbst. */
+  /** Auf Preisseiten führt der Link rechts zu den Projekten statt auf sich selbst. */
   linkToProjects?: boolean;
+  /** Ort der Seite: Damit kommt der Entwurf aus dem Namensfeld gleich in der richtigen Stadt an (NameProbe) */
+  ort?: string;
+  /** Für Seiten, die das Zitat von Zaira K. schon selbst zeigen */
+  ohneStimme?: boolean;
 }) {
   const isRu = lang === "ru";
   const isEn = lang === "en";
+  const sprache = isRu ? "ru" : isEn ? "en" : "de";
+  const { zaira } = stimmen(sprache);
+  const zumProjekt = ZUM_PROJEKT[sprache];
   const contactHref = isRu ? "/ru/kontakt" : `/${lang}/kontakt`;
   const leftHref = linkToProjects
     ? isRu
@@ -27,154 +45,101 @@ export default function ClosingCta({
 
   const copy = isRu
     ? {
-        secTop: linkToProjects ? "Портфолио и видео" : "Условия и бюджет",
         secTitle: linkToProjects ? "Реальные проекты" : "Понятный бюджет",
         secItems: linkToProjects
           ? [
-              "TanKarDar UG: стройка и ремонт на 4 языках",
-              "MRG и IP Logistik: B2B-логистика в Германии",
-              "Flott Umzug и SM Team: переезды и сервис",
-              "Zaira Beauty и Jira's: студии с живым видео",
+              "TanKarDar UG: стройка и ремонт, сайт на 4 языках",
+              "MRG, IP Logistik и Olymp: B2B-логистика в Германии",
+              "Flott Umzug и SM Team: переезды и чистка сажевых фильтров",
+              "Zaira Beauty Face: салон красоты, процедуры с ценами",
             ]
           : [
-              "Сайт под ключ: от 1.500 € фикс.",
-              "Итоговая цена без НДС (§ 19 UStG)",
-              "Сопровождение: опционально от 69 € / мес.",
-              "Домен и хостинг всегда на вашем аккаунте",
+              "Сайт до 10 страниц на одном языке: 1.500\u00a0€, цена фиксированная",
+              "Цена итоговая, НДС не добавляется (§\u00a019\u00a0UStG)",
+              "Сопровождение по желанию: 69 € в месяц",
+              "Домен и хостинг оформлены на ваше имя",
             ],
         secFoot: linkToProjects ? "Смотреть все кейсы" : "Подробнее о ценах и DSGVO",
-        secCursor: linkToProjects ? "КЕЙСЫ" : "ЦЕНЫ",
-        priTop: num ?? "Бесплатный разбор",
-        priTitle: ask ?? "Обсудим ваш сайт на русском",
+        priTitle: ask ?? "Обсудим ваш сайт по-русски",
         priText:
-          "Напишите коротко о вашем бизнесе в Германии. Подскажу структуру, реальные шансы в Google и ChatGPT и понятный бюджет.",
+          "Напишите коротко о своём бизнесе в Германии. Подскажу, какие страницы нужны, честно оценю шансы в Google и ChatGPT и назову цену.",
         priFoot: "Оставить заявку",
         waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Здравствуйте, Заур! Хочу обсудить разработку сайта в Германии.")}`,
       }
     : isEn
     ? {
-        secTop: linkToProjects ? "Selected work" : "Scope & pricing",
         secTitle: linkToProjects ? "Real client sites" : "Clear scope",
         secItems: linkToProjects
           ? [
-              "TanKarDar UG: 4-language construction site",
-              "MRG & IP Logistik: B2B contract logistics",
-              "Flott Umzug & SM Team: moving & workshop",
-              "Zaira Beauty & Jira's: local studios with video",
+              "TanKarDar UG: construction website in 4 languages",
+              "MRG, IP Logistik & Olymp: B2B contract logistics",
+              "Flott Umzug & SM Team: moving and DPF cleaning",
+              "Zaira Beauty Face: beauty studio, treatments with prices",
             ]
           : [
-              "Company website: from €1,500 fixed",
-              "Final price under § 19 UStG (no VAT)",
-              "Care & SEO tracking: optional from €69 / mo",
-              "Domain & hosting always in your account",
+              "Company website: €1,500 fixed",
+              "Final price, no VAT added (§\u00a019\u00a0UStG)",
+              "Ongoing care: €69 a month, only if you want it",
+              "Domain and hosting in your name",
             ],
         secFoot: linkToProjects ? "Explore all projects" : "View services & details",
-        secCursor: linkToProjects ? "WORK" : "PRICES",
-        priTop: num ?? "Free initial assessment",
-        priTitle: ask ?? "Let us talk about your website",
+        priTitle: ask ?? "Let’s talk about your website",
         priText:
-          "Tell me briefly about your business. I review your current Google and ChatGPT visibility and give you an honest plan.",
+          "Tell me a little about your business. I’ll check how you show up on Google and ChatGPT today and tell you honestly what’s worth doing.",
         priFoot: "Start a project",
         waHref: WHATSAPP,
       }
     : {
-        secTop: linkToProjects ? "Referenzen & Videos" : "Leistungen & Rahmen",
         secTitle: linkToProjects ? "Echte Referenzen" : "Klarer Rahmen",
         secItems: linkToProjects
           ? [
-              "TanKarDar UG: Bau & Innenausbau in 4 Sprachen",
-              "MRG & IP Logistik: B2B-Lagerlogistik",
-              "Flott Umzug & SM Team: Umzug & Werkstatt",
-              "Zaira Beauty & Jira's: Studios mit Live-Video",
+              "TanKarDar UG: Bau & Innenausbau, Website in 4 Sprachen",
+              "MRG, IP Logistik & Olymp: B2B-Lagerlogistik",
+              "Flott Umzug & SM Team: Umzug & DPF-Reinigung",
+              "Zaira Beauty Face: Kosmetikstudio, Behandlungen mit Preisen",
             ]
           : [
-              "Unternehmens-Website: ab 1.500 € pauschal",
-              "Endpreis nach § 19 UStG (ohne USt)",
-              "Betreuung & Statistik: optional ab 69 € / Mon.",
-              "Domain & Hosting immer in deinem Konto",
+              "5 bis 10 Seiten: 1.500\u00a0€ pauschal",
+              "Umsatzsteuer kommt nicht dazu (§\u00a019\u00a0UStG)",
+              "Betreuung: freiwillig, 69\u00a0€ im Monat",
+              "Domain und Hosting auf deinen Namen",
             ],
         secFoot: linkToProjects ? "Alle Projekte ansehen" : "Alle Leistungen ansehen",
-        secCursor: linkToProjects ? "PROJEKTE" : "PREISE",
-        priTop: num ?? "Kostenlose Ersteinschätzung",
         priTitle: ask ?? "Lass uns über deine Website reden",
         priText:
-          "Schildere kurz deinen Betrieb. Ich prüfe deine aktuelle Sichtbarkeit bei Google und ChatGPT und sage dir ehrlich, was sich lohnt.",
+          "Erzähl mir kurz von deinem Betrieb. Ich sehe nach, wie man dich heute bei Google und ChatGPT findet, und sage dir, was sich lohnt und was nicht.",
         priFoot: "Unverbindlich anfragen",
         waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Hallo Zaur, ich interessiere mich für eine neue Website von BrandWerkX.")}`,
       };
 
   return (
-    <section className="rf-cta-section" aria-labelledby="h-closing">
-      <div className="rf-container">
-        <div className="rf-dual-cta">
-          <Link href={leftHref} className="rf-cta-card secondary" data-rf-reveal data-cursor-pill={copy.secCursor}>
-            <div>
-              <div className="rf-cta-top">
-                <span>{copy.secTop}</span>
-                <span>{linkToProjects ? (isRu ? "КЕЙСЫ" : "LIVE") : "§ 19 UStG"}</span>
-              </div>
-              <h2>{copy.secTitle}</h2>
-              <ul className="rf-cta-list">
-                {copy.secItems.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rf-cta-foot">
-              <span>{copy.secFoot}</span>
-              <span>→</span>
-            </div>
-          </Link>
-
-          <div className="rf-cta-card primary" data-rf-reveal data-cursor-pill={isRu ? "ЗАЯВКА" : "START"}>
-            <div>
-              <div className="rf-cta-top">
-                <span>{copy.priTop}</span>
-                <span>DE / RU / EN</span>
-              </div>
-              <h2 id="h-closing">{copy.priTitle}</h2>
-              <p style={{ marginTop: 18, maxWidth: 520, fontSize: 17, color: "rgba(255,255,255,0.9)" }}>
-                {copy.priText}
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
-                <Link
-                  href={contactHref}
-                  className="rf-pill rf-pill-solid rf-slide-btn rf-magnetic"
-                  style={{ height: 44, padding: "0 22px", fontFamily: "var(--rf-sans)", fontSize: 14, textTransform: "none", letterSpacing: 0, fontWeight: 600 }}
-                >
-                  <span className="lbl"><span>{copy.priFoot}</span></span>
-                  <span className="arr">→</span>
-                </Link>
-                <a
-                  href={`tel:${PHONE_TEL}`}
-                  className="rf-pill rf-pill-outline rf-magnetic"
-                  style={{ height: 44, padding: "0 18px", display: "inline-flex" }}
-                >
-                  {isRu ? "+49 172 8471641" : PHONE_DISPLAY}
-                </a>
-                <a
-                  href={copy.waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rf-pill rf-pill-outline rf-magnetic"
-                  style={{ height: 44, padding: "0 18px", display: "inline-flex" }}
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="rf-pill rf-pill-outline"
-                  style={{ height: 44, padding: "0 18px", display: "inline-flex", textTransform: "none" }}
-                >
-                  {EMAIL}
-                </a>
-              </div>
-            </div>
-            <div className="rf-cta-foot">
-              <span>{isRu ? "Герецрид · Мюнхен · вся Германия онлайн" : isEn ? "Geretsried · Munich · Germany-wide remote" : "Geretsried · München & bundesweit"}</span>
-              <span>→</span>
-            </div>
+    <section className="schluss" aria-labelledby="h-closing">
+      <div className="v3-wrap">
+        <NameProbe lang={sprache} bild={gesicht(sprache)} ort={ort} />
+        {!ohneStimme && (
+          <figure className="schluss-stimme">
+            <blockquote>{zaira.zitat}</blockquote>
+            <figcaption>{zaira.name}{" "}<Link href={zumProjekt.href}>{zumProjekt.text}</Link></figcaption>
+          </figure>
+        )}
+        <div className="schluss-ich">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={buehnenDatei("licht/zaur-kontakt.webp")} width={600} height={750} alt={isRu ? "Заур Хатуев, веб-дизайнер из Герецрида" : isEn ? "Zaur Hatuev, web designer from Geretsried" : "Zaur Hatuev, Webdesigner aus Geretsried"} loading="lazy" decoding="async" />
+          <div>
+            <h2 id="h-closing">{copy.priTitle}</h2>
+            <p>{copy.priText}</p>
           </div>
+          <div className="v3-cta-row">
+            <a href={copy.waHref} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">{isRu ? "Написать в WhatsApp" : isEn ? "Message me on WhatsApp" : "WhatsApp schreiben"}</a>
+            <Link href={contactHref} className="v3-btn v3-btn-ghost">{copy.priFoot}</Link>
+            <a href={`tel:${PHONE_TEL}`} className="v3-btn v3-btn-ghost">{isRu || isEn ? "+49 172 8471641" : PHONE_DISPLAY}</a>
+            <a href={`mailto:${EMAIL}`} className="v3-btn v3-btn-ghost">{EMAIL}</a>
+          </div>
+        </div>
+        <div className="schluss-rahmen">
+          <h2>{copy.secTitle}</h2>
+          <ul>{copy.secItems.map((item) => <li key={item}>{item}</li>)}</ul>
+          <Link href={leftHref} className="v3-btn v3-btn-ghost">{copy.secFoot}</Link>
         </div>
       </div>
     </section>

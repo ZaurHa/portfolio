@@ -6,21 +6,24 @@ export const metadata: Metadata = {
   description: 'Datenschutzerklärung für die App Siraj: Quran & Gebetszeiten',
 };
 
-export default function SirajDatenschutz() {
+export default async function SirajDatenschutz({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+
   return (
-    <main className="min-h-screen bg-[#0d1117] text-[#c9d1d9] py-16 px-5">
-      <div className="max-w-[720px] mx-auto">
-        <h1 className="text-[#57c5b6] text-4xl font-bold mb-2">
+    <div className="v3">
+      <div className="v3-wrap v3-legal">
+        {lang === "en" && <p lang="en">This page is only available in German.</p>}
+        <h1>
           Datenschutzerklärung
         </h1>
-        <p className="text-[#8b949e] text-sm mb-12">
+        <p className="stand">
           Siraj: Quran &amp; Gebetszeiten &nbsp;·&nbsp; Zuletzt aktualisiert: März 2026
         </p>
 
         <Section title="1. Überblick">
           <p>
             Diese Datenschutzerklärung erläutert, wie die App{' '}
-            <strong className="text-[#e6edf3]">Siraj: Quran &amp; Gebetszeiten</strong>{' '}
+            <strong>Siraj: Quran &amp; Gebetszeiten</strong>{' '}
             mit deinen Daten umgeht. Wir legen größten Wert auf den Schutz deiner Privatsphäre.
           </p>
         </Section>
@@ -30,7 +33,7 @@ export default function SirajDatenschutz() {
             Die App sammelt keine persönlichen Daten auf unseren Servern. Alle Daten werden
             ausschließlich lokal auf deinem Gerät gespeichert:
           </p>
-          <ul className="list-disc pl-5 mt-2 space-y-1">
+          <ul>
             <li>Lesefortschritt &amp; besuchte Seiten</li>
             <li>Lesezeichen und Notizen</li>
             <li>App-Einstellungen (Schriftgröße, Sprache, Rezitator)</li>
@@ -49,11 +52,11 @@ export default function SirajDatenschutz() {
 
         <Section title="4. Mikrofon & Spracherkennung" badge="Optional">
           <p>
-            Der <strong className="text-[#e6edf3]">Hifz-Modus</strong> (Quran-Auswendiglernen)
+            Der <strong>Hifz-Modus</strong> (Quran-Auswendiglernen)
             kann dein Mikrofon und Apples Spracherkennungs-Framework (SFSpeechRecognition)
             verwenden, um deine Rezitation Wort für Wort zu überprüfen:
           </p>
-          <ul className="list-disc pl-5 mt-2 space-y-1">
+          <ul>
             <li>Sprachaufnahmen werden nicht von uns gespeichert oder übertragen</li>
             <li>Die Spracherkennung wird von Apples SFSpeechRecognizer verarbeitet</li>
             <li>
@@ -62,7 +65,7 @@ export default function SirajDatenschutz() {
                 href="https://www.apple.com/privacy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#57c5b6] hover:underline"
+               
               >
                 apple.com/privacy
               </a>
@@ -92,20 +95,20 @@ export default function SirajDatenschutz() {
           <p>
             Die App nutzt folgende externe APIs ausschließlich zur Inhaltsbereitstellung:
           </p>
-          <ul className="list-disc pl-5 mt-2 space-y-1">
+          <ul>
             <li>
-              <strong className="text-[#e6edf3]">api.quran.com</strong>: Quran-Text,
+              <strong>api.quran.com</strong>: Quran-Text,
               Übersetzungen, Tajweed, Rezitationen
             </li>
             <li>
-              <strong className="text-[#e6edf3]">api.alquran.cloud</strong>: Quran-Text &amp;
+              <strong>api.alquran.cloud</strong>: Quran-Text &amp;
               Übersetzungen
             </li>
             <li>
-              <strong className="text-[#e6edf3]">aladhan.com</strong>: Gebetszeitenberechnung
+              <strong>aladhan.com</strong>: Gebetszeitenberechnung
             </li>
           </ul>
-          <p className="mt-3">
+          <p>
             Diese Dienste erhalten deine IP-Adresse durch normale Netzwerkanfragen, haben aber
             keinen Zugriff auf persönliche Identifikationsdaten.
           </p>
@@ -137,26 +140,26 @@ export default function SirajDatenschutz() {
             Bei Fragen zum Datenschutz:{' '}
             <a
               href="mailto:zaurhatu@gmail.com"
-              className="text-[#57c5b6] hover:underline"
+             
             >
               zaurhatu@gmail.com
             </a>
           </p>
-          <p className="mt-2">
+          <p>
             Verantwortlicher: Zaur Hatuev &nbsp;·&nbsp; Steiner Ring 64, 82538 Geretsried
           </p>
         </Section>
 
-        <footer className="mt-20 pt-5 border-t border-[#21262d] text-[#484f58] text-sm">
+        <footer>
           <p>
             Siraj: Quran &amp; Gebetszeiten &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp;{' '}
-            <a href="mailto:zaurhatu@gmail.com" className="text-[#57c5b6] hover:underline">
+            <a href="mailto:zaurhatu@gmail.com">
               zaurhatu@gmail.com
             </a>
           </p>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -170,16 +173,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-8">
-      <h2 className="text-[#e6edf3] text-lg font-semibold pb-2 border-b border-[#21262d] mb-3 flex items-center gap-2">
+    <section>
+      <h2>
         {title}
-        {badge && (
-          <span className="text-xs border border-[rgba(87,197,182,0.3)] bg-[rgba(87,197,182,0.12)] text-[#57c5b6] rounded px-2 py-0.5 font-normal">
-            {badge}
-          </span>
-        )}
+        {badge && <small>{badge}</small>}
       </h2>
-      <div className="text-[#8b949e] leading-relaxed space-y-2">{children}</div>
+      <div>{children}</div>
     </section>
   );
 }

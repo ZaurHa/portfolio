@@ -6,9 +6,7 @@
   <meta name="robots" content="noindex, nofollow"/>
 <title>Klempner München | Mustermann Klempner | Meisterbetrieb & 24h Notdienst</title>
 <meta name="description" content="Klempner München gesucht? ✓ Mustermann Klempner, Meisterbetrieb seit 2009. Rohrbruch, Badsanierung, Heizung. 24h Notdienst, Festpreisgarantie."/>
-<link rel="preconnect" href="https://fonts.bunny.net"/>
-<link rel="preconnect" href="https://fonts.bunny.net" crossorigin/>
-<link href="https://fonts.bunny.net/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/muster/schriften.css"/>
 <style>
 :root {
   --ink:     #16211A;
@@ -148,14 +146,59 @@ footer { background: var(--ink); padding: 28px 0; }
   .masthead { padding: 0 24px; }
   .container { padding: 0 24px; }
 }
-@media(max-width:480px){
-  body{overflow-x:hidden}
-  nav{padding:0 14px}
+@media(max-width:700px){
+  .masthead{padding:0 20px}
+  .masthead-top{display:block;padding:10px 0 8px}
+  .mast-meta{display:block;margin-bottom:4px}
+  .mast-nav{justify-content:space-between;gap:12px;padding:0}
+  .mast-nav a{padding:10px 0;letter-spacing:.04em}
+  .mast-brand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+  .brand-claim{grid-row:2;grid-column:1/-1;padding:0}
+  .hero-text{padding:44px 20px}
+  .container{padding:0 20px}
   footer{padding:16px}
 }
+@media(max-width:360px){.hero-text h1{font-size:2.1rem}}
+/* Hinweis: Muster mit erfundener Firma. Steht im Fluss über dem Kopf, der erste Schirm rechnet seine Höhe ab */
+:root{--hinweis:36px}
+.muster-hinweis{display:flex;justify-content:space-between;gap:24px;padding:8px 48px;background:var(--parchment);color:var(--ink);font-size:13px;line-height:20px}
+.muster-hinweis a{color:var(--moss);padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.muster-hinweis a+a{margin-left:14px}
+@media(max-width:820px){:root{--hinweis:76px}.muster-hinweis{display:block;padding:8px 20px}.muster-hinweis span+span{white-space:nowrap}}
+.muster-antwort{display:block;text-align:center;color:var(--moss);font-size:14px;font-weight:600;line-height:1.5}
+.muster-antwort:not(:empty){padding-top:12px}
+/* Ende Hinweis */
+/* lesbar: Farben und Groessen nach WCAG AA */
+body:not(#_) span.mast-meta{color:#848a86;font-size:13px}
+body:not(#_) .mast-nav a:not(:hover){font-size:13px}
+body:not(#_) span.brand-claim{color:#838985}
+body:not(#_) div.hero-kicker{font-size:13px}
+body:not(#_) .hero-img-caption p{font-size:13px}
+body:not(#_) div.section-eyebrow{font-size:13px}
+body:not(#_) #services div.section-eyebrow{color:#467559}
+body:not(#_) div.srv-num-large{color:#6c8d70;opacity:1}
+body:not(#_) #about div.section-eyebrow{color:#416d54}
+body:not(#_) #about .about-body p{color:#57685c}
+body:not(#_) .about-blockquote cite{font-size:13px}
+body:not(#_) .aside-stat-item span{font-size:13px}
+body:not(#_) #testimonials div.section-eyebrow{color:#467559}
+body:not(#_) div.t-stars{color:#41754a}
+body:not(#_) .testi-e cite{color:#467559;font-size:13px}
+body:not(#_) span.testi-e-loc{font-size:13px}
+body:not(#_) div.c-contact-label{color:#909b95;font-size:13px}
+body:not(#_) .fg label{color:#467559;font-size:13px}
+body:not(#_) .footer-editorial p{color:#838985;font-size:13px}
+body:not(#_) nav a:not(:hover){color:#838985;font-size:13px}
+/* Ende lesbar */
 </style>
 </head>
 <body>
+
+<!-- Hinweis: Muster mit erfundener Firma -->
+<div class="muster-hinweis" role="note">
+  <span>Design-Muster von BrandWerkX. Firma, Bewertungen, Siegel und Preise sind erfunden.</span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> <a href="/de/datenschutz" target="_top">Datenschutz</a></span>
+</div>
 
 <header class="masthead">
   <div class="masthead-top">
@@ -177,15 +220,15 @@ footer { background: var(--ink); padding: 28px 0; }
   <div class="hero-text">
     <div class="hero-kicker">Sanitär · Heizung · Notdienst</div>
     <h1>Ihr verlässlicher<br/>Klempner<em>meister</em><br/>in München</h1>
-    <p>Wenn es tropft, leckt oder friert. Wir sind in 45 Minuten vor Ort. 24h Notdienst für ganz München und das Umland, Festpreisgarantie auf jede Leistung.</p>
+    <p>Wenn es tropft, leckt oder friert, sind wir in 45 Minuten vor Ort. 24-Stunden-Notdienst für ganz München und das Umland, Festpreisgarantie auf jede Leistung.</p>
     <div class="hero-btns">
-      <a href="tel:+4989123456789" class="btn-filled">☎ 089 / 123 456 789</a>
+      <a href="tel:+498999998123" class="btn-filled">☎ 089 99998-123</a>
       <a href="#contact" class="btn-border">Kostenlos anfragen</a>
     </div>
-    <p class="hero-pull">„45 Minuten Reaktionszeit, auch an Sonn- und Feiertagen."</p>
+    <p class="hero-pull">„45 Minuten Reaktionszeit, auch an Sonn- und Feiertagen.“</p>
   </div>
   <div class="hero-img">
-    <img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=900&h=1100&dpr=1" alt="Klempnermeister München" loading="eager"/>
+    <img src="/muster/bilder/bad-hell.webp" alt="Waschbecken mit laufendem Wasserhahn" loading="eager"/>
     <div class="hero-img-caption"><p>Mustermann Klempner: Meisterbetrieb seit 2009, München</p></div>
   </div>
 </section>
@@ -197,7 +240,7 @@ footer { background: var(--ink); padding: 28px 0; }
   <div class="divider-sep"></div>
   <div class="divider-item">✓ Festpreisgarantie</div>
   <div class="divider-sep"></div>
-  <div class="divider-item">✓ 4,9★ Google</div>
+  <div class="divider-item">✓ Beispiel: 4,9 von 5</div>
   <div class="divider-sep"></div>
   <div class="divider-item">✓ 15 Jahre Erfahrung</div>
 </div>
@@ -209,7 +252,7 @@ footer { background: var(--ink); padding: 28px 0; }
     <div class="services-columns">
       <div class="srv-col">
         <div class="srv-num-large">01</div>
-        <h3>Rohrbruch Notdienst</h3>
+        <h3>Rohrbruch-Notdienst</h3>
         <p>24 Stunden erreichbar, 45 Minuten Reaktionszeit. Sofortmaßnahmen, Reparatur und Dokumentation für die Versicherung.</p>
       </div>
       <div class="srv-col">
@@ -240,10 +283,10 @@ footer { background: var(--ink); padding: 28px 0; }
     </div>
     <div class="notdienst-editorial">
       <div class="nd-e-text">
-        <h3>24h Notdienst: immer erreichbar</h3>
+        <h3>24-Stunden-Notdienst: immer erreichbar</h3>
         <p>Rohrbruch, Wassereinbruch, Heizungsausfall: sofortige Reaktion</p>
       </div>
-      <a href="tel:+4989123456789" class="nd-e-phone">089 / 123 456 789</a>
+      <a href="tel:+498999998123" class="nd-e-phone">089 99998-123</a>
     </div>
   </div>
 </section>
@@ -256,21 +299,21 @@ footer { background: var(--ink); padding: 28px 0; }
         <h2 class="section-h2">Familienbetrieb<br/>mit Münchner Wurzeln</h2>
         <div class="about-body">
           <p>Mustermann Klempner ist ein inhabergeführter Münchner Familienbetrieb. Kein Callcenter, keine Warteschleife. Sie sprechen direkt mit unserem Meister.</p>
-          <p>Seit der Gründung 2009 haben wir über 1.200 Projekte erfolgreich abgeschlossen und zählen zu den meistbewerteten Klempnerbetrieben Münchens auf Google.</p>
+          <p>Seit der Gründung 2009 haben wir über 1.200 Projekte erfolgreich abgeschlossen.</p>
           <div class="about-blockquote">
-            <p>„Unser Versprechen: Saubere Arbeit zum fairen Festpreis, pünktlich und ohne Überraschungen. Das ist nicht nur ein Slogan, das ist unser täglicher Anspruch."</p>
+            <p>„Unser Versprechen: Saubere Arbeit zum fairen Festpreis, pünktlich und ohne Überraschungen. Das ist nicht nur ein Slogan, das ist unser täglicher Anspruch.“</p>
             <cite>Hans Mustermann, Meister & Inhaber</cite>
           </div>
-          <p>Als eingetragener Meisterbetrieb nach § 7 HwO sind wir vollversichert und gewähren 2 Jahre Garantie auf alle durchgeführten Reparaturen und Installationen.</p>
+          <p>Als Meisterbetrieb sind wir vollversichert und gewähren 2 Jahre Garantie auf alle durchgeführten Reparaturen und Installationen.</p>
         </div>
       </div>
       <div class="about-aside">
         <div class="aside-photo">
-          <img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" alt="Meisterklempner Mustermann" loading="lazy"/>
+          <img src="/muster/bilder/rohre-hell-detail.webp" alt="Manometer an einem Kupferrohr" loading="lazy"/>
         </div>
         <div class="aside-stat">
           <div class="aside-stat-item"><strong>15+</strong><span>Jahre Münchner Handwerk</span></div>
-          <div class="aside-stat-item"><strong>4,9 ★</strong><span>214 Google-Bewertungen</span></div>
+          <div class="aside-stat-item"><strong>4,9 ★</strong><span>Beispiel-Bewertung</span></div>
           <div class="aside-stat-item"><strong>1.200+</strong><span>Abgeschlossene Projekte</span></div>
         </div>
       </div>
@@ -280,22 +323,22 @@ footer { background: var(--ink); padding: 28px 0; }
 
 <section id="testimonials">
   <div class="container">
-    <div class="section-eyebrow">Kundenstimmen</div>
+    <div class="section-eyebrow">Beispiel-Bewertungen</div>
     <h2 class="section-h2">Was Münchner über uns sagen</h2>
     <div class="testi-editorial">
       <div class="testi-e">
         <div class="t-stars">★★★★★</div>
-        <blockquote>„Rohrbruch am Samstagabend. Mustermann war in 40 Minuten da und hat alles tadellos repariert. Klarer Festpreis, keine Überraschungen, absolut zu empfehlen."</blockquote>
+        <blockquote>„Rohrbruch am Samstagabend. Mustermann war in 40 Minuten da und hat alles tadellos repariert. Klarer Festpreis, keine Überraschungen, absolut zu empfehlen.“</blockquote>
         <cite>Thomas K.,</cite> <span class="testi-e-loc">Maxvorstadt</span>
       </div>
       <div class="testi-e">
         <div class="t-stars">★★★★★</div>
-        <blockquote>„Badsanierung vom Feinsten. Pünktlich, sauber, Festpreis eingehalten. Wir sind begeistert und würden Mustermann jederzeit wieder beauftragen."</blockquote>
+        <blockquote>„Badsanierung vom Feinsten. Pünktlich, sauber, Festpreis eingehalten. Wir sind begeistert und würden Mustermann jederzeit wieder beauftragen.“</blockquote>
         <cite>Sandra M.,</cite> <span class="testi-e-loc">Bogenhausen</span>
       </div>
       <div class="testi-e">
         <div class="t-stars">★★★★★</div>
-        <blockquote>„Heizungsausfall im tiefsten Winter, schnelle und kompetente Hilfe. Der einzige Klempner in München, den ich aktiv weiterempfehle."</blockquote>
+        <blockquote>„Heizungsausfall im tiefsten Winter, schnelle und kompetente Hilfe. Der einzige Klempner in München, den ich aktiv weiterempfehle.“</blockquote>
         <cite>Markus L.,</cite> <span class="testi-e-loc">München-Schwabing</span>
       </div>
     </div>
@@ -310,21 +353,22 @@ footer { background: var(--ink); padding: 28px 0; }
         <h2 class="section-h2">Termin anfragen</h2>
         <p>Füllen Sie das Formular aus oder rufen Sie direkt an. Wir antworten innerhalb von 2 Stunden.</p>
         <div class="c-contacts">
-          <div class="c-contact-row"><div class="c-contact-label">Telefon</div><div class="c-contact-val">089 / 123 456 789</div></div>
-          <div class="c-contact-row"><div class="c-contact-label">E-Mail</div><div class="c-contact-val">info@mustermann-klempner.de</div></div>
+          <div class="c-contact-row"><div class="c-contact-label">Telefon</div><div class="c-contact-val">089 99998-123</div></div>
+          <div class="c-contact-row"><div class="c-contact-label">E-Mail</div><div class="c-contact-val">info@beispiel-betrieb.example</div></div>
           <div class="c-contact-row"><div class="c-contact-label">Adresse</div><div class="c-contact-val">Musterstraße 42, 80331 München</div></div>
         </div>
       </div>
-      <div class="c-form-wrap">
+      <form class="c-form-wrap" onsubmit="return false" novalidate>
         <div class="form-row">
           <div class="fg"><label>Vorname</label><input type="text" placeholder="Max"/></div>
           <div class="fg"><label>Nachname</label><input type="text" placeholder="Mustermann"/></div>
         </div>
-        <div class="fg"><label>E-Mail</label><input type="email" placeholder="max@beispiel.de"/></div>
+        <div class="fg"><label>E-Mail</label><input type="email" placeholder="max@beispiel.example"/></div>
         <div class="fg"><label>Telefon</label><input type="tel" placeholder="089 / ..."/></div>
         <div class="fg"><label>Anliegen</label><textarea placeholder="Beschreiben Sie kurz das Problem..."></textarea></div>
-        <button class="form-btn">Anfrage senden →</button>
-      </div>
+        <button type="submit" class="form-btn">Anfrage senden →</button>
+        <output class="muster-antwort"></output>
+      </form>
     </div>
   </div>
 </section>
@@ -333,12 +377,21 @@ footer { background: var(--ink); padding: 28px 0; }
   <div class="footer-editorial">
     <p>© 2025 Mustermann Klempner GmbH · München · Meisterbetrieb seit 2009</p>
     <nav>
-      <a href="#">Impressum</a>
-      <a href="#">Datenschutz</a>
+      <a href="/de/impressum" target="_top">Impressum</a>
+      <a href="/de/datenschutz" target="_top">Datenschutz</a>
       <a href="#">AGB</a>
     </nav>
   </div>
 </footer>
 
+<script>
+// Muster: Das Formular sendet nichts und sagt das auch
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var antwort = this.querySelector('.muster-antwort');
+  antwort.textContent = 'Das ist ein Muster, es wurde nichts gesendet.';
+  antwort.scrollIntoView({ block: 'nearest' });
+});
+</script>
 </body>
 </html>

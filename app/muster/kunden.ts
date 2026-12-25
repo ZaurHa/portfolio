@@ -1,127 +1,55 @@
 import type { MusterVersion } from "../../components/MusterShowcase";
 
-// Zentrale Muster-Konfiguration — genutzt von /muster (Übersicht) und /muster/[kunde].
-// Neue Branche: hier einen Eintrag ergänzen, die Anzahl der Versionen wird überall
-// automatisch aus `versions.length` abgeleitet.
-
+/**
+ * Die Design-Muster: genutzt von /muster (Übersicht) und /muster/[kunde] (Betrachter).
+ * Neue Branche: hier eintragen, die Seiten nach public/muster/<kunde>/ legen und je Entwurf
+ * ein Bild (800 x 500) nach public/images/muster/<kunde>-<id>.webp.
+ */
 export interface KundenConfig {
-  clientName: string;
-  /** Branchenname für Überschriften/Metadaten */
+  /** Name der Branche für Überschriften und Metadaten */
   branche: string;
-  /** Kurztitel für die Übersichtskarte */
+  /** Überschrift in der Übersicht */
   title: string;
-  /** Kurzbeschreibung (ohne Versionsanzahl) für die Übersichtskarte */
-  teaser: string;
-  /** Mono-Chip auf der Übersichtskarte */
-  tag?: string;
-  icon: "wrench" | "bolt" | "sparkle";
+  /** Ein bis zwei Sätze unter der Überschrift */
+  text: string;
   versions: MusterVersion[];
 }
 
 export const kundenConfig: Record<string, KundenConfig> = {
   klempner: {
-    clientName: "Mustermann Klempner",
     branche: "Klempner & Sanitär",
     title: "Klempner",
-    teaser: "SEO-optimiert für München & Umland",
-    tag: "Demo",
-    icon: "wrench",
+    text: "Sechs Entwürfe für denselben Betrieb in München und Umland: von ruhig und klassisch bis laut und kräftig.",
     versions: [
-      {
-        id: "v1",
-        label: "Version 1: Warm & Serif",
-        description: "Warme Creme- und Kupfertöne mit eleganter Serifen-Typografie. Traditionell und vertrauenswürdig.",
-        src: "/muster/klempner/v1.html",
-      },
-      {
-        id: "v2",
-        label: "Version 2: Modern Dark",
-        description: "Dunkles Navy mit leuchtenden Akzenten. Stripe-inspiriert, auffällig.",
-        src: "/muster/klempner/v2.html",
-      },
-      {
-        id: "v3",
-        label: "Version 3: Editorial Grün",
-        description: "Dunkelgrün mit klassischer Serif: ruhig, edel, maximal seriös.",
-        src: "/muster/klempner/v3.html",
-      },
-      {
-        id: "v4",
-        label: "Version 4: Brutalist",
-        description: "Weiß mit Signal-Orange und Mono-Typografie. Direkt, technisch, unverwechselbar.",
-        src: "/muster/klempner/v4.html",
-      },
-      {
-        id: "v5",
-        label: "Version 5: Bold Dark",
-        description: "Dunkel mit kräftigem Orange, fette Condensed-Typografie. Maximal auffällig.",
-        src: "/muster/klempner/v5.html",
-      },
-      {
-        id: "final",
-        label: "Version 6: SEO Final",
-        description: "Beste Version: Klassisch in Blau & Weiß, SEO-optimiert, München & Umland, FAQ, Schema.org.",
-        tag: "Empfohlen",
-        src: "/muster/klempner/final.html",
-      },
+      { id: "v1", label: "Warm und klassisch", description: "Creme und Kupfer mit eleganter Schrift. Wirkt traditionell und vertrauenswürdig." },
+      { id: "v2", label: "Dunkles Blau", description: "Dunkles Blau mit leuchtenden Akzenten. Modern und auffällig." },
+      { id: "v3", label: "Dunkelgrün und ruhig", description: "Dunkelgrün mit klassischer Schrift: ruhig, edel und seriös." },
+      { id: "v4", label: "Weiß mit Orange", description: "Weiß mit Signalorange und technischer Schrift. Direkt und unverwechselbar." },
+      { id: "v5", label: "Dunkel und kräftig", description: "Dunkel mit kräftigem Orange und fetter, schmaler Schrift. Fällt sofort auf." },
+      { id: "final", label: "Klassisch in Blau und Weiß", description: "Hell und übersichtlich, mit Fragen und Antworten und Texten für die Google-Suche in München und Umland.", empfohlen: true },
     ],
   },
   elektriker: {
-    clientName: "Mustermann Elektro",
     branche: "Elektriker",
     title: "Elektriker",
-    teaser: "E-Check, Notdienst, Smart Home",
-    tag: "Neu",
-    icon: "bolt",
+    text: "Drei Entwürfe mit E-Check, Notdienst und Smart Home.",
     versions: [
-      {
-        id: "v1",
-        label: "Version 1: Bold Gelb",
-        description: "Schwarz mit gelben Akzenten und riesiger Typografie. Auffällig und selbstbewusst.",
-        src: "/muster/elektriker/v1.html",
-      },
-      {
-        id: "v2",
-        label: "Version 2: Klassisch Blau",
-        description: "Hell und seriös mit blauem Leistungs-Panel. Vertrauen auf den ersten Blick.",
-        src: "/muster/elektriker/v2.html",
-      },
-      {
-        id: "v3",
-        label: "Version 3: Poster Orange",
-        description: "Dunkel mit Signal-Orange und Plakat-Typografie. Modern und markant.",
-        tag: "Empfohlen",
-        src: "/muster/elektriker/v3.html",
-      },
+      { id: "v1", label: "Schwarz und Gelb", description: "Schwarz mit gelben Akzenten und riesiger Schrift. Auffällig und selbstbewusst." },
+      { id: "v2", label: "Klassisch in Blau", description: "Hell und seriös, die Leistungen stehen auf einer blauen Fläche. Vertrauen auf den ersten Blick." },
+      { id: "v3", label: "Plakat in Orange", description: "Dunkel mit Signalorange und Schrift wie auf einem Plakat. Modern und markant.", empfohlen: true },
     ],
   },
   kosmetik: {
-    clientName: "Bella Beauté Studio",
     branche: "Kosmetikstudios",
     title: "Kosmetikstudio",
-    teaser: "Wimpern, Pflege, Permanent Make-up",
-    tag: "Neu",
-    icon: "sparkle",
+    text: "Drei Entwürfe mit Wimpern, Pflege und Permanent-Make-up.",
     versions: [
-      {
-        id: "v1",
-        label: "Version 1: Rose & Cream",
-        description: "Warm, feminin, einladend. Rosa Akzente auf cremefarbenem Hintergrund.",
-        src: "/muster/kosmetik/v1.html",
-      },
-      {
-        id: "v2",
-        label: "Version 2: Luxury Dark",
-        description: "Schwarz mit Goldakzenten: premium und exklusiv.",
-        src: "/muster/kosmetik/v2.html",
-      },
-      {
-        id: "v3",
-        label: "Version 3: Modern Minimal",
-        description: "Sauber, hell, modern. Mit Bewertungen und vollständiger Preisliste.",
-        tag: "Empfohlen",
-        src: "/muster/kosmetik/v3.html",
-      },
+      { id: "v1", label: "Rosa und Creme", description: "Warm, feminin und einladend: Rosa auf cremefarbenem Grund." },
+      { id: "v2", label: "Schwarz und Gold", description: "Schwarz mit Gold: edel und exklusiv." },
+      { id: "v3", label: "Hell und aufgeräumt", description: "Sauber, hell und modern, mit Bewertungen und vollständiger Preisliste.", empfohlen: true },
     ],
   },
 };
+
+/** Bild eines Entwurfs, so wie es in der Übersicht steht */
+export const musterBild = (kunde: string, id: string) => `/images/muster/${kunde}-${id}.webp`;

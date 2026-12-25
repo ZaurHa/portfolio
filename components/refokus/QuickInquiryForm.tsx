@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useFelderBehalten } from "../../lib/felder-behalten";
+import Link from "../Link";
+import OhneSkriptMeldung from "../OhneSkriptMeldung";
 
 export default function QuickInquiryForm({
   lang,
@@ -21,21 +23,38 @@ export default function QuickInquiryForm({
   const [pkg, setPkg] = useState("standard");
   const [message, setMessage] = useState(defaultTopic ? `${defaultTopic}\n` : "");
   const [website, setWebsite] = useState("");
-  const [startedAt, setStartedAt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ kind: "idle" | "ok" | "err"; text: string }>({ kind: "idle", text: "" });
   const lockRef = useRef(false);
+  const openedAt = useRef(0); // seit wann die Seite offen ist, gemessen ohne die Uhr des Besuchers
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const knopf = useRef<HTMLButtonElement>(null);
+
+  const telefon = useRef<HTMLInputElement>(null);
+  const [kontaktFehlt, setKontaktFehlt] = useState(false);
+
+  useFelderBehalten(formRef);
 
   useEffect(() => {
-    setStartedAt(Date.now());
+    // Was jemand tippt, bevor das Programm der Seite geladen ist, bleibt stehen
+    if (!formRef.current) return;
+    const schon = new FormData(formRef.current);
+    const hol = (feld: string) => String(schon.get(feld) ?? "");
+    setName((a) => a || hol("name"));
+    setPhone((a) => a || hol("phone"));
+    setEmail((a) => a || hol("email"));
+    setSource((a) => a || hol("source"));
+    setMessage((a) => a || hol("message"));
+    const paket = hol("package");
+    if (paket) setPkg(paket);
   }, []);
 
   const t =
     lang === "ru"
       ? {
-          eyebrow: "Прямая связь /",
           titleLead: headingLead ?? "Обсудим ваш сайт",
-          titleEm: headingEm ?? "на русском языке",
+          titleEm: headingEm ?? "по-русски",
           desc: "Работаю онлайн по всей Германии. Отвечаю лично в WhatsApp, по телефону или почте без посредников. Первая консультация бесплатна.",
           nameLbl: "Имя и компания *",
           namePh: "Ваше имя, фирма",
@@ -50,29 +69,28 @@ export default function QuickInquiryForm({
           srcOptions: ["ChatGPT / ИИ-поиск", "Поиск Google", "Google Карты", "Рекомендация", "Telegram / Instagram", "Другое"],
           pkgLbl: "Что интересует",
           pkgOptions: [
-            ["standard", "Сайт компании под ключ (от 1.500 €)"],
-            ["multi", "Мультиязычный / крупный B2B-сайт (от 2.500 €)"],
-            ["betreuung", "SEO, профиль в Google или сопровождение"],
+            ["standard", "Сайт под ключ за 1.500\u00a0€"],
+            ["multi", "Больше 10 страниц или несколько языков (цена после разговора)"],
+            ["betreuung", "Сопровождение, SEO или профиль в Google"],
             ["unklar", "Нужна консультация"],
           ],
           msgLbl: "Коротко о задаче *",
           msgPh: "Сфера, город в Германии, нужные языки, есть ли уже сайт или домен",
-          privacy: "Отправляя форму, вы соглашаетесь на обработку данных для ответа. Подробнее:",
-          privacyLink: "Datenschutz (DE)",
+          privacy: "Ваши данные я использую только для ответа. Подробнее в",
+          privacyLink: "политике конфиденциальности",
           submit: "Отправить заявку",
           sending: "Отправляю…",
-          ok: "Заявка отправлена. Я свяжусь с вами в течение 24 часов.",
+          ok: "Заявка отправлена. Обычно я отвечаю в течение 24 часов.",
           err: "Не удалось отправить. Напишите напрямую в WhatsApp +49 172 8471641 или на zaur@brandwerkx.de.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Здравствуйте, Заур! Хочу обсудить сайт для бизнеса в Германии.")}`,
-          waText: "WhatsApp: написать сразу →",
+          waText: "WhatsApp: написать сразу",
           telText: "Телефон: +49 172 8471641",
         }
       : lang === "en"
       ? {
-          eyebrow: "Direct contact /",
-          titleLead: headingLead ?? "Let us talk about your",
+          titleLead: headingLead ?? "Let’s talk about your",
           titleEm: headingEm ?? "new website",
-          desc: "No call centre, no handover to junior staff. You talk directly with Zaur Hatuev in German, Russian or English.",
+          desc: "No call center, no getting passed around. You talk directly with Zaur Hatuev in German, Russian or English.",
           nameLbl: "Name & business *",
           namePh: "Your name, company",
           phoneLbl: "WhatsApp / Phone",
@@ -86,28 +104,27 @@ export default function QuickInquiryForm({
           srcOptions: ["Google Search", "ChatGPT / AI Search", "Google Maps", "Recommendation", "Telegram / Social", "Other"],
           pkgLbl: "Project scope",
           pkgOptions: [
-            ["standard", "Company website (from €1,500 fixed)"],
-            ["multi", "Multilingual / B2B platform"],
+            ["standard", "Company website (€1,500 fixed)"],
+            ["multi", "Larger or multilingual (fixed price after our call)"],
             ["betreuung", "SEO, Google Profile or ongoing care"],
             ["unklar", "Not sure yet"],
           ],
-          msgLbl: "Briefly about your project *",
+          msgLbl: "A few words about your project *",
           msgPh: "Industry, region, languages, current website if any",
-          privacy: "By submitting, your data is used solely to reply to your inquiry. Details:",
+          privacy: "I use your details only to reply to you. More in the",
           privacyLink: "Privacy Policy",
-          submit: "Send inquiry",
+          submit: "Send an inquiry",
           sending: "Sending…",
-          ok: "Message received. I will get back to you within 24 hours.",
-          err: "Could not send. Please message WhatsApp +49 172 8471641 or zaur@brandwerkx.de directly.",
+          ok: "Message received. I usually get back to you within 24 hours.",
+          err: "That didn’t work. Please message me on WhatsApp at +49 172 8471641 or write to zaur@brandwerkx.de.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Hi Zaur, I would like to discuss a website project.")}`,
-          waText: "WhatsApp: message directly →",
+          waText: "WhatsApp: message directly",
           telText: "Phone: +49 172 8471641",
         }
       : {
-          eyebrow: "Direkter Kontakt /",
           titleLead: headingLead ?? "Sprechen wir über deine",
           titleEm: headingEm ?? "neue Website",
-          desc: "Kein Callcenter, kein Weiterreichen. Du erreichst mich direkt per Formular, Telefon oder WhatsApp auf Deutsch und Russisch.",
+          desc: "Du erreichst mich direkt, per Formular, Telefon oder WhatsApp, auf Deutsch, Russisch oder Englisch. Das Gespräch kostet nichts.",
           nameLbl: "Name & Betrieb *",
           namePh: "Dein Name, Firma",
           phoneLbl: "WhatsApp / Telefon",
@@ -121,37 +138,68 @@ export default function QuickInquiryForm({
           srcOptions: ["Google-Suche", "ChatGPT / KI-Suche", "Google Maps", "Empfehlung", "Telegram / Instagram", "Weiß nicht mehr"],
           pkgLbl: "Umfang",
           pkgOptions: [
-            ["standard", "Unternehmens-Website (ab 1.500 € pauschal)"],
-            ["multi", "Mehrsprachige / B2B-Website"],
+            ["standard", "Unternehmens-Website (1.500\u00a0€ pauschal)"],
+            ["multi", "Größer oder mehrsprachig (Festpreis nach dem Gespräch)"],
             ["betreuung", "SEO, Google-Profil oder Betreuung"],
             ["unklar", "Noch offen / Erstgespräch"],
           ],
           msgLbl: "Kurz zum Projekt *",
           msgPh: "Branche, Region, gewünschte Sprachen, bestehende Website (falls vorhanden)",
-          privacy: "Deine Angaben nutze ich nur zur Bearbeitung deiner Anfrage. Mehr in der",
+          privacy: "Deine Angaben nutze ich nur, um dir zu antworten. Mehr in der",
           privacyLink: "Datenschutzerklärung",
           submit: "Anfrage absenden",
           sending: "Wird gesendet…",
-          ok: "Anfrage angekommen. Ich melde mich innerhalb von 24 Stunden.",
+          ok: "Nachricht angekommen. Ich melde mich in der Regel innerhalb von 24 Stunden.",
           err: "Senden fehlgeschlagen. Schreib direkt per WhatsApp an 0172 8471641 oder an zaur@brandwerkx.de.",
           waHref: `https://wa.me/491728471641?text=${encodeURIComponent("Hallo Zaur, ich interessiere mich für eine Website von BrandWerkX.")}`,
-          waText: "WhatsApp: direkt schreiben →",
+          waText: "WhatsApp: direkt schreiben",
           telText: "Telefon: 0172 8471641",
         };
+
+  // ?package, ?thema, ?design, ?sent und ?error auswerten, genau wie /de/kontakt und /en/kontakt
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paket = (params.get("package") ?? "").toLowerCase();
+    if (/multi|b2b/.test(paket)) setPkg("multi");
+    else if (/seo|betreu|wart/.test(paket)) setPkg("betreuung");
+    else if (paket === "unklar") setPkg("unklar");
+    const thema = params.get("thema");
+    const design = params.get("design");
+    const wort = lang === "ru" ? ["Интересует", "Выбранный дизайн"] : lang === "en" ? ["Interested in", "Chosen design"] : ["Interesse an", "Gewähltes Design"];
+    const notiz =
+      thema && /^[\p{L}\p{N} .,&+/()-]{2,80}$/u.test(thema)
+        ? `${wort[0]}: ${thema}\n\n`
+        : design && /^[a-z0-9-]{2,60}$/i.test(design)
+        ? `${wort[1]}: ${design}\n\n`
+        : "";
+    if (notiz) setMessage((alt) => alt || notiz);
+    const gesendet = params.get("sent") === "1";
+    if (gesendet || params.get("error") === "1") {
+      setStatus(gesendet ? { kind: "ok", text: t.ok } : { kind: "err", text: t.err });
+      formRef.current?.scrollIntoView({ block: "center" });
+    }
+  }, [lang, t.ok, t.err]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone.trim() && !email.trim()) {
-      setStatus({ kind: "err", text: t.missingContact });
+      setStatus({ kind: "idle", text: "" });
+      setKontaktFehlt(true);
+      telefon.current?.focus();
       return;
     }
     if (lockRef.current) return;
     lockRef.current = true;
     setSubmitting(true);
     setStatus({ kind: "idle", text: "" });
+    // Hängt das Netz, gibt es nach 20 Sekunden eine Antwort und den Knopf zurück
+    const abbruch = new AbortController();
+    const frist = setTimeout(() => abbruch.abort(), 20000);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
+        keepalive: true,
+        signal: abbruch.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
@@ -161,7 +209,7 @@ export default function QuickInquiryForm({
           package: pkg,
           message,
           website,
-          startedAt,
+          dauer: Math.round(performance.now() - openedAt.current),
           lang,
         }),
       });
@@ -173,75 +221,60 @@ export default function QuickInquiryForm({
         setEmail("");
         setSource("");
         setMessage("");
-        setStartedAt(Date.now());
+        openedAt.current = performance.now();
       } else {
         setStatus({ kind: "err", text: data.error || t.err });
       }
     } catch {
       setStatus({ kind: "err", text: t.err });
     } finally {
+      clearTimeout(frist);
       lockRef.current = false;
       setSubmitting(false);
+      // Der gesperrte Knopf hat den Fokus verloren: Tastatur und Vorleser bekommen ihn zurück
+      setTimeout(() => { if (document.activeElement === document.body) knopf.current?.focus({ preventScroll: true }); }, 60);
     }
   };
 
+  const de = lang === "de";
   return (
-    <div className="rf-inquiry-panel" id="kontakt" data-rf-reveal>
+    <div className="rf-inquiry-panel" id="kontakt">
       <div>
-        <div className="rf-eyebrow">{t.eyebrow}</div>
-        <h2 className="rf-serif-h2" style={{ fontSize: "clamp(26px, 2.9vw, 40px)" }}>
-          {t.titleLead} <em>{t.titleEm}</em>
+        <h2>
+          {t.titleLead} {t.titleEm}
         </h2>
-        <p style={{ marginTop: 16, color: "var(--rf-gray)", fontSize: 15, lineHeight: 1.6 }}>{t.desc}</p>
-        <div
-          style={{
-            marginTop: 24,
-            fontFamily: "var(--rf-mono)",
-            fontSize: 13,
-            color: "var(--rf-white)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 8,
-          }}
-        >
-          <a href={t.waHref} target="_blank" rel="noopener noreferrer" style={{ color: "#B4AEFF" }}>
-            {t.waText}
-          </a>
-          <a href="tel:+491728471641" style={{ color: "#FFFFFF" }}>
-            {t.telText}
-          </a>
-          <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--rf-gray)" }}>
-            Telegram: @brandwerkxy
-          </a>
-          <a href="mailto:zaur@brandwerkx.de" style={{ color: "var(--rf-gray)" }}>
-            {lang === "ru" ? "Эл. почта: zaur@brandwerkx.de" : "E-Mail: zaur@brandwerkx.de"}
-          </a>
-        </div>
+        <p>{t.desc}</p>
+        <ul className="wege">
+          <li><a href={t.waHref} target="_blank" rel="noopener noreferrer">{t.waText}</a></li>
+          <li><a href="tel:+491728471641">{t.telText}</a></li>
+          <li><a href="mailto:zaur@brandwerkx.de">{lang === "ru" ? "Эл. почта" : de ? "E-Mail" : "Email"}: zaur@brandwerkx.de</a></li>
+        </ul>
+        <p className="wege-kanal">
+          {/* Öffentlicher Kanal, kein Weg für Nachrichten */}
+          <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer">{lang === "ru" ? "Telegram-канал" : de ? "Telegram-Kanal" : "Telegram channel"}</a>
+        </p>
       </div>
 
-      <form className="rf-form" method="post" action="/api/contact" onSubmit={onSubmit}>
+      <form ref={formRef} className="rf-form" method="post" action="/api/contact" onSubmit={onSubmit} onChange={() => { if (status.kind === "ok") setStatus({ kind: "idle", text: "" }); }}>
         <input type="hidden" name="lang" value={lang} />
-        <input type="hidden" name="startedAt" value={startedAt ? String(startedAt) : ""} />
-        <div aria-hidden="true" style={{ position: "absolute", left: -10000, width: 1, height: 1, overflow: "hidden" }}>
+        <div aria-hidden="true" className="leer">
           <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
         </div>
 
         <div className="rf-field">
           <label htmlFor={`rf-name-${lang}`}>{t.nameLbl}</label>
-          <input id={`rf-name-${lang}`} name="name" type="text" required minLength={2} maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} />
+          <input id={`rf-name-${lang}`} name="name" type="text" required minLength={2} maxLength={100} autoComplete="organization" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} />
         </div>
         <div className="rf-field">
           <label htmlFor={`rf-phone-${lang}`}>{t.phoneLbl}</label>
-          <input id={`rf-phone-${lang}`} name="phone" type="tel" maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.phonePh} />
+          <input id={`rf-phone-${lang}`} name="phone" type="tel" maxLength={40} autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setKontaktFehlt(false); }} placeholder={t.phonePh} ref={telefon} aria-invalid={kontaktFehlt || undefined} aria-describedby={`rf-weg-${lang}`} />
+          {kontaktFehlt && <p className="fehlt" role="alert">{t.missingContact}</p>}
         </div>
         <div className="rf-field">
           <label htmlFor={`rf-email-${lang}`}>{t.emailLbl}</label>
-          <input id={`rf-email-${lang}`} name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailPh} />
+          <input id={`rf-email-${lang}`} name="email" type="email" maxLength={254} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setKontaktFehlt(false); }} placeholder={t.emailPh} aria-invalid={kontaktFehlt || undefined} aria-describedby={`rf-weg-${lang}`} />
         </div>
-        <div className="rf-field full" style={{ fontSize: 12, color: "var(--rf-gray)", marginTop: -6 }}>
-          {t.contactHint}
-        </div>
-        <div className="rf-field full">
+        <div className="rf-field">
           <label htmlFor={`rf-src-${lang}`}>{t.srcLbl}</label>
           <select id={`rf-src-${lang}`} name="source" value={source} onChange={(e) => setSource(e.target.value)}>
             <option value="">{t.srcPlaceholder}</option>
@@ -252,6 +285,7 @@ export default function QuickInquiryForm({
             ))}
           </select>
         </div>
+        <p className="hinweis" id={`rf-weg-${lang}`}>{t.contactHint}</p>
         <div className="rf-field full">
           <label htmlFor={`rf-pkg-${lang}`}>{t.pkgLbl}</label>
           <select id={`rf-pkg-${lang}`} name="package" value={pkg} onChange={(e) => setPkg(e.target.value)}>
@@ -264,51 +298,25 @@ export default function QuickInquiryForm({
         </div>
         <div className="rf-field full">
           <label htmlFor={`rf-msg-${lang}`}>{t.msgLbl}</label>
-          <textarea id={`rf-msg-${lang}`} name="message" rows={3} required minLength={10} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.msgPh} />
+          <textarea id={`rf-msg-${lang}`} name="message" rows={4} required minLength={10} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.msgPh} />
         </div>
 
-        {status.kind === "ok" && (
-          <div className="rf-field full">
-            <div className="rf-status-ok" role="status" aria-live="polite">
-              {status.text}
-            </div>
-          </div>
-        )}
-        {status.kind === "err" && (
-          <div className="rf-field full">
-            <div className="rf-status-err" role="alert">
-              {status.text}
-            </div>
-          </div>
-        )}
-
-        <div className="rf-field full" style={{ fontSize: 12, color: "var(--rf-gray)" }}>
+        <p className="hinweis">
           {t.privacy}{" "}
-          <Link href={lang === "en" ? "/en/datenschutz" : "/de/datenschutz"} style={{ color: "#B4AEFF", textDecoration: "underline" }}>
-            {t.privacyLink}
-          </Link>
-          .
+          {/* Normaler Link: So stehen die Angaben nach „Zurück“ noch im Formular */}
+          <a href={`/${lang}/datenschutz`}>{t.privacyLink}</a>.
+        </p>
+
+        {status.kind === "idle" && <OhneSkriptMeldung lang={lang} ok={t.ok} fehler={t.err} okClass="full meldung gut" fehlerClass="full meldung fehler" />}
+        <div className="full" role="status" aria-live="polite">
+          {status.kind === "ok" && <p className="meldung gut">{status.text}</p>}
+        </div>
+        <div className="full" role="alert">
+          {status.kind === "err" && <p className="meldung fehler">{status.text}</p>}
         </div>
 
-        <div className="rf-field full" style={{ flexDirection: "row", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-          <button type="submit" disabled={submitting} className="rf-btn-primary rf-slide-btn rf-magnetic">
-            <span className="lbl">
-              <span>{submitting ? t.sending : t.submit}</span>
-            </span>
-            <span className="arr">→</span>
-          </button>
-          <a
-            href={t.waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rf-pill rf-pill-outline rf-magnetic"
-            style={{ height: 44, padding: "0 20px", display: "inline-flex" }}
-          >
-            WhatsApp
-          </a>
-          <a href="tel:+491728471641" className="rf-pill rf-pill-outline rf-magnetic" style={{ height: 44, padding: "0 20px", display: "inline-flex" }}>
-            {lang === "ru" ? "+49 172 8471641" : "0172 8471641"}
-          </a>
+        <div className="full">
+          <button ref={knopf} type="submit" disabled={submitting} className="v3-btn v3-btn-accent">{submitting ? t.sending : t.submit}</button>
         </div>
       </form>
     </div>

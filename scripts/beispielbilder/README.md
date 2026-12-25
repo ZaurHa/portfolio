@@ -6,6 +6,6 @@ Belege, Lieferanten oder Beträge, auch nicht als Bildschirmfoto für eine KI.
 
 ```bash
 node scripts/beispielbilder/shot.mjs
-cwebp -q 82 /tmp/beispielbilder/vorfrist.png -o public/images/vorfrist-preview.webp
-cwebp -q 82 /tmp/beispielbilder/ki-assistent.png -o public/images/ki-assistent-preview.webp
+cwebp -q 82 /tmp/beispielbilder/vorfrist.png -o public/images/vorfrist-preview-2026-12.webp
+cwebp -q 82 /tmp/beispielbilder/ki-assistent.png -o public/images/ki-assistent-preview-2026-12.webp
 ```

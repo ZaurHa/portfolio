@@ -1,18 +1,20 @@
 # BrandWerkX
 
-> BrandWerkX ist das Webdesign-Studio von Zaur Hatuev aus Geretsried bei München (Bayern) für Bau- und Handwerksbetriebe, Logistik, Umzugsunternehmen und lokale Studios in ganz Deutschland. Individuelle Websites ohne Baukasten ab 1.500 € pauschal (Endpreis nach § 19 UStG), gebaut für Google, Google Maps und ChatGPT. Arbeitssprachen: Deutsch, Russisch und Englisch.
+> BrandWerkX ist das Webdesign-Studio von Zaur Hatuev aus Geretsried bei München (Bayern) für Bau- und Handwerksbetriebe, Logistik, Umzugsunternehmen und lokale Studios in ganz Deutschland. Individuelle Websites ohne Baukasten für 1.500 € pauschal (5 bis 10 Seiten, Endpreis nach § 19 UStG), gebaut für Google, Google Maps und ChatGPT. Arbeitssprachen: Deutsch, Russisch und Englisch.
 
 ## Kernfakten
 - Anbieter: Zaur Hatuev, Inhaber von BrandWerkX, Steiner Ring 64, 82538 Geretsried
-- Leistungen: Individuelles Webdesign und Webentwicklung (Next.js, Astro, React, TypeScript), mehrsprachige Websites (Deutsch, Russisch, Englisch, Ukrainisch), SEO- und GEO-Optimierung (Google, Bing, ChatGPT), Google-Unternehmensprofil, KI-Telefonassistenten, KI-Chatbots, Recruiting-Seiten, Web-Apps und Büro-Automatisierung
-- Preise (Kleinunternehmer nach § 19 UStG, keine Umsatzsteuer): Standard-Unternehmens-Website ab 1.500 € pauschal (inkl. 1 Monat Änderungen und 30-Tage-Search-Console-Update), größere B2B- oder mehrsprachige Websites nach Erstgespräch zum Festpreis, laufende Betreuung & SEO optional ab 69 € pro Monat
-- Eigentum: Domain und Hosting liegen immer direkt im Konto des Kunden (ohne Baukasten-Abo)
-- Kontakt: Telefon und WhatsApp +49 172 8471641 (0172 8471641), E-Mail zaur@brandwerkx.de, Telegram @brandwerkxy, Antwort meist innerhalb von 24 Stunden
+- Leistungen: Individuelles Webdesign und Webentwicklung (Next.js, Astro, React, TypeScript), mehrsprachige Websites (Deutsch, Russisch, Englisch, weitere Sprachen auf Anfrage), SEO- und GEO-Optimierung (Google, Bing, ChatGPT), Google-Unternehmensprofil, KI-Telefonassistenten, KI-Chatbots, Recruiting-Seiten, Web-Apps und Büro-Automatisierung
+- Preise (Kleinunternehmer nach § 19 UStG, keine Umsatzsteuer): Unternehmens-Website mit 5 bis 10 Seiten 1.500 € pauschal (Texte in einer Sprache, Anfrageformular, Google-Unternehmensprofil, Einrichtung der Internetadresse, 1 Monat Änderungen, Anpassung der Texte nach 30 Tagen), mehr als 10 Seiten oder mehrere Sprachen Festpreis nach dem Gespräch, Betreuung freiwillig 69 € im Monat, jederzeit kündbar, SEO-Ausbau mit laufend neuen Texten ab 99 € im Monat
+- Arbeitsweise: Zaur Hatuev ist Webdesigner und arbeitet allein. Er übernimmt, was sonst eine Webagentur oder Internetagentur für eine Firmenwebsite macht: Design, Texte, Technik und die Grundlage für Google. Ein fester Ansprechpartner vom ersten Gespräch bis zur Betreuung, Festpreis schriftlich vor dem Start
+- Region: Sitz in Geretsried im Isartal, Landkreis Bad Tölz-Wolfratshausen. Auf Wunsch persönliche Treffen in München und im Bayerischen Oberland, auch in Wolfratshausen und Bad Tölz, sonst per Telefon, Video und WhatsApp in ganz Deutschland
+- Eigentum: Domain und Hosting laufen auf den Namen des Kunden (ohne Baukasten-Abo)
+- Kontakt: Telefon und WhatsApp +49 172 8471641 (0172 8471641), E-Mail zaur@brandwerkx.de, Antwort meist innerhalb von 24 Stunden
 
 ## Deutsch: Hauptseiten
-- [Startseite](https://brandwerkx.de/de): Studio-Überblick, Showreel, Referenzen, Google- und ChatGPT-Sichtbarkeit
-- [Projekte & Referenzen](https://brandwerkx.de/de/projekte): Bau & Innenausbau (TanKarDar UG), Logistik (MRG Trans & Logistik, IP Logistik, MH Logistik, Olymp Dienstleistung), Umzug (Flott Umzug & Transport, SM Team Umzug), Werkstatt (SM Team DPF & Kat Service), Beauty & Massage (Zaira Beauty Face, Jira's Thaimassage) sowie eigene Apps Serlo, Mogashal und Berkat
-- [Leistungen & Preise](https://brandwerkx.de/de/leistungen): Rahmen, Vergleich, Extras und Ablauf
+- [Startseite](https://brandwerkx.de/de): Webdesign aus Geretsried für Betriebe in München, im Oberland und in ganz Deutschland. Website mit 5 bis 10 Seiten für 1.500 € pauschal, Beispiele aus Handwerk, DPF-Reinigung, Kosmetik, Umzug und Logistik, dazu Ablauf, häufige Fragen und Kontakt
+- [Projekte & Referenzen](https://brandwerkx.de/de/projekte): Bau & Innenausbau (TanKarDar UG), Logistik (MRG Trans & Logistik, IP Logistik, MH Logistik, Olymp Dienstleistung), Umzug (Flott Umzug & Transport, SM Team Umzug), DPF- und Katalysator-Reinigung (SM Team DPF & Kat Service), Kosmetik (Zaira Beauty Face) sowie eigene Apps Serlo, Mogashal und Berkat
+- [Leistungen & Preise](https://brandwerkx.de/de/leistungen): Preise, Vergleich, Extras, Ablauf und häufige Fragen
 - [Über mich](https://brandwerkx.de/de/ueber-mich): Zaur Hatuev, Arbeitsweise und eigene Projekte
 - [Kontakt](https://brandwerkx.de/de/kontakt): Kostenlose Ersteinschätzung anfragen
 
@@ -22,28 +24,40 @@
 - [Website für Logistik & Transport](https://brandwerkx.de/de/webdesign/logistik-und-transport)
 - [Website für Umzugsunternehmen](https://brandwerkx.de/de/webdesign/umzugsunternehmen)
 - [Website für Kosmetikstudios](https://brandwerkx.de/de/webdesign/kosmetikstudio)
-- [Webdesign Geretsried](https://brandwerkx.de/de/webdesign/geretsried)
-- [Webdesign Wolfratshausen & Bad Tölz (Oberland)](https://brandwerkx.de/de/webdesign/oberland)
+- [Webdesign Geretsried](https://brandwerkx.de/de/webdesign/geretsried): Website, SEO und Online-Marketing für Betriebe in Geretsried, dazu was im Festpreis drin ist und womit man anfängt
+- [Webdesign Wolfratshausen & Bad Tölz (Oberland)](https://brandwerkx.de/de/webdesign/oberland): Websites und SEO für Betriebe in Wolfratshausen, Bad Tölz und im Oberland, mit eigenem Abschnitt für beide Städte
 - [Webdesign München](https://brandwerkx.de/de/webdesign/muenchen)
 - [Website erstellen lassen](https://brandwerkx.de/de/webdesign/website-erstellen-lassen)
-- [Was kostet eine Website?](https://brandwerkx.de/de/webdesign/website-kosten)
+- [Was kostet eine Website?](https://brandwerkx.de/de/webdesign/website-kosten): einmalig 1.500 € pauschal für 5 bis 10 Seiten, danach normalerweise nur die Internetadresse für meist 10 bis 15 € im Jahr, Betreuung freiwillig für 69 € im Monat, dazu drei Beispiele zum Nachrechnen
 - [SEO & ChatGPT-Optimierung](https://brandwerkx.de/de/webdesign/seo-optimierung)
 - [Landingpage erstellen lassen](https://brandwerkx.de/de/webdesign/landingpage-erstellen)
 
 ## Русский: Разработка сайтов в Германии (7 страниц)
-- [Разработка сайтов в Германии на русском и немецком](https://brandwerkx.de/ru): главная страница для русскоязычных предпринимателей в Германии, ЕС и Израиле (сайты от 1.500 €, Impressum, DSGVO, Google Профиль, ИИ-ассистенты и Telegram-боты)
-- [Проекты и кейсы в Германии](https://brandwerkx.de/ru/proekty): реальные сайты с видео (TanKarDar, MRG, IP Logistik, MH Logistik, Flott Umzug, SM Team, Zaira, Jira's)
-- [Сайт для строительной фирмы в Германии](https://brandwerkx.de/ru/sajt-dlya-stroitelnoj-firmy): гипсокартон, ремонт, отделка, немецкий и русский язык
-- [Сайт для логистики, складов и переездов в Германии](https://brandwerkx.de/ru/sajt-dlya-logistiki-i-perevozok): B2B Werkvertrag и мувинговые компании
-- [Сайт для салона красоты и массажа в Германии](https://brandwerkx.de/ru/sajt-dlya-salona-krasoty): живые видео, прайс и запись в WhatsApp
-- [Сколько стоит сайт в Германии: цены, Impressum и DSGVO](https://brandwerkx.de/ru/ceny-i-pravila-v-germanii): бюджет от 1.500 € (§ 19 UStG), локальные шрифты и правила
+- [Разработка сайтов в Германии на русском и немецком](https://brandwerkx.de/ru): главная страница для русскоязычных предпринимателей в Германии, ЕС и Израиле (веб-дизайн и веб-разработка под ключ, сайт до 10 страниц 1.500 €, продвижение от 99 € в месяц, Impressum, DSGVO, профиль в Google, ИИ-ассистенты и Telegram-боты)
+- [Проекты и кейсы в Германии](https://brandwerkx.de/ru/proekty): реальные сайты с видео (TanKarDar, MRG, IP Logistik, MH Logistik, Olymp, Flott Umzug, SM Team, Zaira Beauty Face)
+- [Сайт для строительной фирмы в Германии](https://brandwerkx.de/ru/sajt-dlya-stroitelnoj-firmy): гипсокартон, ремонт, отделка, застройщики (Bauträger), немецкий и русский язык
+- [Сайт для логистики, складов и переездов в Германии](https://brandwerkx.de/ru/sajt-dlya-logistiki-i-perevozok): B2B Werkvertrag и фирмы по переездам
+- [Сайт для салона красоты и массажа в Германии](https://brandwerkx.de/ru/sajt-dlya-salona-krasoty): живые видео, прайс, запись в WhatsApp и SEO, подходит и парикмахерским, и мастерам маникюра
+- [Сколько стоит сайт в Германии: цены, Impressum и DSGVO](https://brandwerkx.de/ru/ceny-i-pravila-v-germanii): 1.500 € за сайт до 10 страниц (§ 19 UStG), больше страниц или языков: фиксированная цена после разговора, локальные шрифты и правила, стоимость продвижения и что не входит в цену
 - [Контакт и заявка на русском](https://brandwerkx.de/ru/kontakt): прямая связь с Зауром Хатуевым в WhatsApp и через форму
 
 ## KI-Lösungen & Automatisierung
-- [Übersicht KI & Automatisierung (DE)](https://brandwerkx.de/de/loesungen)
-- [AI & Automation Overview (EN)](https://brandwerkx.de/en/solutions)
+- [Übersicht KI & Automatisierung](https://brandwerkx.de/de/loesungen)
+- [KI-Telefonassistent](https://brandwerkx.de/de/loesungen/ki-telefonassistent): ab 490 €, Betrieb und Betreuung ab 99 € im Monat
+- [KI-Chatbot für die Website](https://brandwerkx.de/de/loesungen/ki-chatbot): ab 500 €, Betrieb und Pflege ab 29 € im Monat
+- [Mitarbeiter finden: Recruiting-Paket](https://brandwerkx.de/de/loesungen/mitarbeiter-finden): Karriereseite mit Kurzbewerbung ab 990 €, Pflege der Stellen ab 49 € im Monat
+- [Web-App entwickeln lassen](https://brandwerkx.de/de/loesungen/web-app-entwickeln-lassen): Festpreis nach dem Erstgespräch, Zuschuss über den Digitalbonus Bayern möglich
+- [Büro-Automatisierung](https://brandwerkx.de/de/loesungen/buero-automatisierung): Festpreis nach dem Erstgespräch
+- [E-Rechnung einrichten](https://brandwerkx.de/de/loesungen/e-rechnung-einrichten): ab 300 € pauschal
+- [Google-Unternehmensprofil und Bewertungen](https://brandwerkx.de/de/loesungen/google-unternehmensprofil): Einrichtung 149 €, Pflege ab 49 € im Monat, Bewertungs-Kit ab 99 €
+- [Website-Wartung und Betreuung](https://brandwerkx.de/de/loesungen/website-wartung): 69 € im Monat, jederzeit kündbar, SEO-Ausbau ab 99 € im Monat
+- [IT-Sicherheit für kleine Firmen](https://brandwerkx.de/de/loesungen/it-sicherheit-kleine-firmen): Festpreis nach dem Erstgespräch
+- [KI-Schulung für Teams](https://brandwerkx.de/de/loesungen/ki-schulung): ab 490 € pauschal je Betrieb
 
 ## English
-- [Home](https://brandwerkx.de/en): bespoke web design studio from Geretsried near Munich, websites from €1,500
+- [Home](https://brandwerkx.de/en): custom web design from Geretsried near Munich, websites with 5 to 10 pages for €1,500 fixed, larger or multilingual sites at a fixed price after a call
 - [Projects](https://brandwerkx.de/en/projekte)
 - [Services & Pricing](https://brandwerkx.de/en/leistungen)
+- [AI & automation overview](https://brandwerkx.de/en/solutions)
+- [Multilingual websites](https://brandwerkx.de/en/solutions/multilingual-websites): fixed price after a free call
+- [Contact](https://brandwerkx.de/en/kontakt)

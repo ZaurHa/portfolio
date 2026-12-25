@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Buehne „Der Weg deines Kunden“, Russisch. {{…}} setzt buehnen/bauen.mjs ein, siehe buehnen/LIESMICH.md -->
+<!-- fussnote: Карта ©&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a> (ODbL). Высоты: Mapzen, EU-DEM, на основе данных Copernicus, при финансировании Европейского союза. Пейзаж смоделирован, сайты на щите настоящие. -->
+<!-- teilen: Заснеженный Герецрид с высоты, на крыше стоит эскиз сайта -->
+<html class="ohne3d" lang="ru" data-strasse="offen" data-teil="start">
+<head>
+{{kopf}}
+<meta name="theme-color" content="#c3d3e8">
+<link rel="preload" href="{{d:schriften/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{d:weg/start-breit-ru.webp}}" media="(min-aspect-ratio:19/20)" fetchpriority="high"><link rel="preload" as="image" href="{{d:weg/start-handy-ru.webp}}" media="(max-aspect-ratio:19/20)" fetchpriority="high">
+{{stil}}
+<script>document.documentElement.className='js';try{if(/^#(laden|skizze)=\s*[^|\s]/.test(decodeURIComponent(location.hash)))document.documentElement.dataset.strasse='gebaut'}catch(e){}addEventListener('submit',function(e){if(e.target.id!=='los')return;e.preventDefault();if(!window.laedt)window.frueh=1;document.querySelector('#los button').textContent='Едет снегоуборщик'},true)</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">К содержанию</a>
+<div id="buehne" aria-hidden="true"><picture><source media="(min-aspect-ratio:19/20)" srcset="{{d:weg/start-breit-ru.webp}}"><img src="{{d:weg/start-handy-ru.webp}}" alt="" fetchpriority="high"></picture><canvas id="oben"></canvas></div>
+<header class="kopf"><a class="logo" href="#start" aria-label="BrandWerkX, в начало"><img src="{{d:weg/logo.webp}}" width="1298" height="247" alt="BrandWerkX"></a>
+  <nav aria-label="Главное меню"><a href="#kunden">Проекты</a><a href="#angebot">Цены</a><a href="#schritte">Этапы</a><a href="#fragen">Вопросы</a><a href="#kontakt">Контакты</a></nav>
+  <span class="rechts"><span class="sprachen"><a href="/de" lang="de" hreflang="de" aria-label="DE, auf Deutsch" data-sprache>DE</a><b>RU</b><a href="/en" lang="en" hreflang="en" aria-label="EN, in English" data-sprache>EN</a></span><a class="tel" href="tel:+491728471641">+49 172 8471641</a><a class="wa oben" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="menueknopf" aria-haspopup="dialog">Меню</button></span></header>
+<main id="inhalt">
+<section id="start" data-blick="start" data-jetzt><div class="fest">
+  <div class="titel"><p class="oberzeile">Сайты для бизнеса в&nbsp;Германии</p><p class="spruch" id="spruch">Вы мастер, но&nbsp;вас&nbsp;не&nbsp;находят</p>
+    <div class="ich vorher"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Заур Хатуев"><p>Ваш сайт и&nbsp;есть дорога к&nbsp;вам. Я&nbsp;Заур и&nbsp;делаю его сам, за&nbsp;1.500&nbsp;€ вместе с&nbsp;текстами.</p></div></div>
+  <form id="los" class="leiste vorher" method="dialog" autocomplete="off"><label for="name">Как называется ваш бизнес? <span class="dann">Сразу увидите первый эскиз сайта.</span></label>
+    <input id="name" name="name" type="text" maxlength="90" placeholder="Салон Алина" enterkeyhint="go" autocapitalize="words" spellcheck="false"><button class="knopf vorher" type="submit">Расчистить дорогу</button></form>
+  <div id="besprechen" class="schild nachher"><p id="satz">Это первый эскиз вашего сайта.</p><canvas id="skizze" width="1280" height="830" role="img" aria-label="Первый эскиз вашего сайта"></canvas>
+    <p class="wer"><span id="wer">Ваш бизнес</span><button type="button" id="aendern" aria-expanded="false" aria-controls="angaben">Изменить</button></p>
+    <div class="paar" id="angaben"><label class="nam"><span>Название</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Салон Алина"></label><label class="gew"><span>Чем занимаетесь</span><select data-art></select></label><label class="ort"><span>Город</span><input data-ort type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" value="Герецрид"></label></div>
+    <a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Обсудить эскиз в&nbsp;WhatsApp</a>
+    <p class="auch"><a href="tel:+491728471641">Позвонить<span>: +49 172 8471641</span></a><button type="button" id="teilen">Поделиться эскизом</button></p></div>
+  <button id="griff" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38V12M13 22 24 11l11 11"/></svg><span>Или расчистите дорогу сами</span></button>
+  <a id="weiter" class="nachher" href="#netz"><span>Дальше<span class="rest">: как вас ищут</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
+  <button id="kurz" type="button">Пропустить</button><p class="quelle vorher">Герецрид по&nbsp;реальным картам. Карта © участники OpenStreetMap</p></div></section>
+<section id="netz" data-blick="netz"><div class="fest"><article class="schild"><h2>К&nbsp;каждой важной услуге ведёт своя дорога</h2>
+  <p><span id="beispiel">Одни ищут вашу профессию, другие отдельную услугу.</span> Поэтому у&nbsp;каждой важной услуги своя страница. Так Google и&nbsp;ChatGPT понимают, что вы делаете и&nbsp;где.</p>
+  <label class="zeigen"><span>Выберите сферу</span><select data-art></select></label></article></div></section>
+<section id="kunden" data-blick="kunden"><div class="fest"><article id="tafel"><h2><span>Восемь фирм<span class="rest">, для которых я&nbsp;сделал сайты</span></span><span id="nr" aria-hidden="true">1 из 8</span></h2>
+  <ol>
+    <li data-bild="zaira" data-jetzt><h3>Zaira Beauty</h3><p class="ort">Салон красоты в&nbsp;Герецриде</p><p>Новый логотип. Процедуры указаны вместе с&nbsp;ценами.</p><img class="flach" src="{{d:weg/tafeln/zaira.webp}}" width="1280" height="800" alt="Главная страница сайта Zaira Beauty" loading="lazy"><a class="zeile" href="https://zairabeauty.de" target="_blank" rel="noopener">zairabeauty.de</a></li>
+    <li data-bild="dpfkat"><h3>DPF &amp; Kat</h3><p class="ort">Чистка сажевых фильтров в&nbsp;Герецриде</p><p>Фиксированная цена 250&nbsp;€ видна сразу. И&nbsp;свои видео из&nbsp;мастерской.</p><img class="flach" src="{{d:weg/tafeln/dpfkat.webp}}" width="1280" height="800" alt="Главная страница сайта DPF &amp; Kat" loading="lazy"><a class="zeile" href="https://www.dpfkat.de" target="_blank" rel="noopener">dpfkat.de</a></li>
+    <li data-bild="tankardar"><h3>TanKarDar</h3><p class="ort">Внутренняя отделка в&nbsp;Борнхайме</p><p>Больше 50&nbsp;страниц на&nbsp;четырёх языках.</p><img class="flach" src="{{d:weg/tafeln/tankardar.webp}}" width="1280" height="800" alt="Главная страница сайта TanKarDar" loading="lazy"><a class="zeile" href="https://tkd-renovieren.de" target="_blank" rel="noopener">tkd-renovieren.de</a></li>
+    <li data-bild="flott"><h3>Flott Umzug</h3><p class="ort">Переезды и&nbsp;вывоз вещей в&nbsp;Билефельде</p><p>Новый логотип и&nbsp;заявка в&nbsp;четыре шага.</p><img class="flach" src="{{d:weg/tafeln/flott.webp}}" width="1280" height="800" alt="Главная страница сайта Flott Umzug" loading="lazy"><a class="zeile" href="https://umzug-flott.de" target="_blank" rel="noopener">umzug-flott.de</a></li>
+    <li data-bild="iplogistik"><h3>IP Logistik</h3><p class="ort">Складские работы по&nbsp;Werkvertrag, район Гютерсло</p><p>Фирмы сразу оставляют заявку на&nbsp;работы. Подтверждение TÜV видно с&nbsp;первого экрана.</p><img class="flach" src="{{d:weg/tafeln/iplogistik.webp}}" width="1280" height="800" alt="Главная страница сайта IP Logistik" loading="lazy"><a class="zeile" href="https://ip-logistikgmbh.de" target="_blank" rel="noopener">ip-logistikgmbh.de</a></li>
+    <li data-bild="mhlogistik"><h3>MH Logistik</h3><p class="ort">Персонал для склада и&nbsp;логистики в&nbsp;Херфорде</p><p>Фирмы сразу запрашивают персонал и&nbsp;рассчитывают стоимость.</p><img class="flach" src="{{d:weg/tafeln/mhlogistik.webp}}" width="1280" height="800" alt="Главная страница сайта MH Logistik" loading="lazy"><a class="zeile" href="https://mh-logistikgmbh.de" target="_blank" rel="noopener">mh-logistikgmbh.de</a></li>
+    <li data-bild="mrg"><h3>MRG</h3><p class="ort">Складские работы по&nbsp;Werkvertrag в&nbsp;Гамбурге</p><p>Фирмы сразу оставляют заявку. Телефон в&nbsp;самом верху.</p><img class="flach" src="{{d:weg/tafeln/mrg.webp}}" width="1280" height="800" alt="Главная страница сайта MRG" loading="lazy"><a class="zeile" href="https://mrg-logistik.de" target="_blank" rel="noopener">mrg-logistik.de</a></li>
+    <li data-bild="olymp"><h3>Olymp</h3><p class="ort">Складские работы по&nbsp;Werkvertrag в&nbsp;Гамбурге</p><p>Самый новый сайт. В&nbsp;сети с&nbsp;декабря 2026&nbsp;года.</p><img class="flach" src="{{d:weg/tafeln/olymp.webp}}" width="1280" height="800" alt="Главная страница сайта Olymp" loading="lazy"><a class="zeile" href="https://olymp-dienstleistung.de" target="_blank" rel="noopener">olymp-dienstleistung.de</a></li>
+  </ol></article><a id="tafelbild" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" href="https://zairabeauty.de"></a>
+  <div id="waehler" role="group" aria-label="Выбрать фирму"><button type="button" class="schritt" data-schritt="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span>Назад</span></button><div id="namen"></div><button type="button" class="schritt" data-schritt="1"><span>Дальше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button></div></div></section>
+<section id="preis" data-blick="preis"><div class="fest"><article class="schild"><h2>1.500&nbsp;€ один раз, без абонентской платы</h2>
+  <p>Это цена за&nbsp;сайт от&nbsp;5 до&nbsp;10&nbsp;страниц на&nbsp;одном языке. Что входит, написано дальше на&nbsp;щитах.</p><p>Сопровождение по&nbsp;желанию, 69&nbsp;€ в&nbsp;месяц.</p>
+  <p class="sterne"><a href="https://maps.google.com/?cid=4512427930786508724" target="_blank" rel="noopener">5,0 из&nbsp;5 в&nbsp;Google, 9&nbsp;отзывов</a><small>Источник: Google, 16.12.2026. Изменить или удалить отзывы там я&nbsp;не&nbsp;могу и&nbsp;не&nbsp;проверяю отдельно, кто из&nbsp;авторов был клиентом.</small></p></article></div></section>
+<section id="fahrt" data-blick="fahrt"><div class="fest"><h2 class="amweg">Что входит в&nbsp;цену</h2>
+  <ul id="drin" class="nur-ton"><li><b>Тексты</b> <span>беру на себя</span></li><li><b>Домен</b> <span>оформлю на ваше имя</span></li><li><b>Форма заявки</b> <span>клиенты пишут вам напрямую</span></li><li><b>Профиль в Google</b> <span>ваша фирма на картах Google</span></li><li><b>Месяц правок</b> <span>в текстах и фотографиях</span></li><li><b>Через 30 дней</b> <span>дорабатываю тексты</span></li></ul></div></section>
+<section id="kontakt" data-blick="kontakt"><div class="fest"><article class="schild werkstatt"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Заур Хатуев, веб-дизайнер из Герецрида" loading="lazy">
+  <div><h2>Сделать вам сайт?</h2><p>Я&nbsp;Заур Хатуев. Вы говорите с&nbsp;тем, кто сам делает ваш сайт, на&nbsp;русском, немецком или английском.</p></div>
+  <label class="nochmal"><span>Как называется ваш бизнес? Сразу увидите первый эскиз.</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Салон Алина"></label>
+  <p class="wege"><a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a><a class="zeile" href="tel:+491728471641">+49 172 8471641</a><a class="zeile" href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></p></article></div></section>
+<section id="ende">
+  {{kern:studio}}
+  {{kern:stimmen}}
+  <span id="preise"></span><span id="ablauf"></span>
+  {{kern:angebot}}
+  {{kern:vergleich}}
+  {{kern:fragen}}
+  {{kern:seiten}}
+  {{kern:formular}}
+  {{kern:gesichter}}</section>
+</main>
+{{kern:fuss}}
+<nav class="daumen" aria-label="Контакты"><a href="tel:+491728471641">Позвонить</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><a href="#angebot">1.500&nbsp;€</a></nav>
+<dialog id="menue" aria-label="Меню"><nav><a href="#kunden">Проекты</a><a href="#angebot">Цены</a><a href="#schritte">Этапы</a><a href="#fragen">Вопросы</a><a href="#kontakt">Контакты</a></nav>{{kern:menue}}<p><a href="tel:+491728471641">+49 172 8471641</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="/de" lang="de" hreflang="de" data-sprache>Deutsch</a><b>Русский</b><a href="/en" lang="en" hreflang="en" data-sprache>English</a></p><p class="unten"><button type="button" class="zu">Закрыть</button><button type="button" data-ruhe>Без анимации</button></p></dialog>
+<p id="ansage" class="nur-ton" aria-live="polite"></p><p id="hinweis" role="status"></p>
+{{js}}
+</body>
+</html>

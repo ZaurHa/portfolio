@@ -13,10 +13,32 @@
 /webdesign               /de/webdesign              301
 /webdesign/*             /de/webdesign/:splat       301
 /de/seite-nicht-gefunden /de                        301
+/en/seite-nicht-gefunden /en                        301
 /loesungen               /de/loesungen              301
 /loesungen/*             /de/loesungen/:splat       301
 /solutions               /en/solutions              301
 /solutions/*             /en/solutions/:splat       301
 /de/ki-chancen           /de/loesungen              301
 /de/ki-chancen/*         /de/loesungen              301
+/de/muster               /muster                    301
+/de/muster/*             /muster/:splat             301
+/en/muster               /muster                    301
+/en/muster/*             /muster/:splat             301
 /bewerten                https://g.page/r/CbSvFJFLXZ8-EBM/review  302
+
+# Bilder, die am 24.12.2026 neu gemacht wurden: neuer Name, damit kein Zwischenspeicher das alte zeigt
+/images/beauty-praxis-mockup.webp /images/beauty-praxis-mockup-2026-12.webp 301
+/images/dpfkat-preview.webp /images/dpfkat-preview-2026-12.webp 301
+/images/flott-umzug-preview.webp /images/flott-umzug-preview-2026-12.webp 301
+/images/ip-logistik-preview.webp /images/ip-logistik-preview-2026-12.webp 301
+/images/ki-assistent-preview.webp /images/ki-assistent-preview-2026-12.webp 301
+/images/ki-chancen-preview.webp /images/ki-chancen-preview-2026-12.webp 301
+/images/klempner-preview.webp /images/klempner-entwurf-2026-12.webp 301
+/images/mh-logistik-preview.webp /images/mh-logistik-preview-2026-12.webp 301
+/images/mrg-tlogistik-preview.webp /images/mrg-tlogistik-preview-2026-12.webp 301
+/images/sm-umzug-preview.webp /images/sm-umzug-preview-2026-12.webp 301
+/images/tankardar-preview.webp /images/tankardar-preview-2026-12.webp 301
+/images/vorfrist-preview.webp /images/vorfrist-preview-2026-12.webp 301
+/images/olymp-preview.webp /images/olymp-live.webp 301
+/images/bx-hero-3d.jpg /images/teilen.jpg 301
+/og.jpg /images/teilen.jpg 301

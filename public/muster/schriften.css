@@ -1,0 +1,27 @@
+/* Schriften der Entwuerfe, vom eigenen Server. Lizenz: schriften/LIZENZ.txt */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/muster/schriften/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(/muster/schriften/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600 700;font-display:swap;src:url(/muster/schriften/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/muster/schriften/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(/muster/schriften/barlow-condensed-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/muster/schriften/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:italic;font-weight:200 800;font-display:swap;src:url(/muster/schriften/plus-jakarta-sans-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/muster/schriften/fraunces-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/muster/schriften/fraunces-latin-opsz-italic.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/muster/schriften/playfair-display-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(/muster/schriften/playfair-display-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/muster/schriften/source-sans-3-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:200 900;font-display:swap;src:url(/muster/schriften/source-sans-3-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/muster/schriften/space-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/muster/schriften/space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/muster/schriften/space-mono-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(/muster/schriften/oswald-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(/muster/schriften/roboto-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:100 900;font-display:swap;src:url(/muster/schriften/roboto-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400;font-display:swap;src:url(/muster/schriften/libre-baskerville-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/muster/schriften/libre-baskerville-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/muster/schriften/libre-baskerville-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Mulish';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/muster/schriften/mulish-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(/muster/schriften/im-fell-english-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/muster/schriften/im-fell-english-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;font-display:swap;src:url(/muster/schriften/raleway-latin-wght-normal.woff2) format('woff2')}

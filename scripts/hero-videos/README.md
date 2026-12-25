@@ -20,7 +20,6 @@ node scripts/hero-videos/record.mjs dpfkat https://www.dpfkat.de 12
 SCROLL=1600 SCROLL_AT=1.6 SCROLL_DUR=7 node scripts/hero-videos/record.mjs sm https://smdienstleistung.de 11.5
 # Flott: steht nach der Einfahrt still, deshalb runter und wieder hoch scrollen (Schleife beginnt und endet oben)
 SCROLL=900 SCROLL_AT=2.2 SCROLL_DUR=3.5 SCROLL_BACK=1.2 node scripts/hero-videos/record.mjs flott https://umzug-flott.de/ 12.5
-node scripts/hero-videos/record.mjs mobilwerk https://mobilwerk.vercel.app 12
 SCROLL=900 SCROLL_AT=2.2 SCROLL_DUR=3.5 SCROLL_BACK=1.2 node scripts/hero-videos/record.mjs mogashal https://mogashal.com/ 12.5
 # Handy-Format für den Handy-Bildschirm der 3D-Bühne im Hero (390 × 844)
 SCROLL=1400 SCROLL_AT=2.0 SCROLL_DUR=5 SCROLL_BACK=1.2 node scripts/hero-videos/record.mjs zaira-mobil https://zairabeauty.de 12.5 390 844
@@ -43,7 +42,6 @@ python3 scripts/hero-videos/encode.py '[
  {"name":"sm","out":"public/videos/sm-umzug-hero.mp4","S":1.0,"L":6.8,"C":0.8,"w":960,"h":600,"crf":28},
  {"name":"flott","out":"public/videos/flott-umzug-hero.mp4","S":1.6,"L":9.0,"C":0.8,"w":960,"h":600,"crf":28},
  {"name":"ki-chancen","out":"public/videos/ki-chancen-hero.mp4","S":1.6,"L":9.0,"C":0.8,"w":960,"h":600,"crf":28},
- {"name":"mobilwerk","out":"public/videos/mobilwerk-hero.mp4","S":1.6,"L":8.0,"C":0.8,"w":960,"h":600,"crf":28},
  {"name":"mogashal","out":"public/videos/mogashal-hero.mp4","S":1.6,"L":9.0,"C":0.8,"w":960,"h":600,"crf":28},
  {"name":"serlo","out":"public/videos/serlo-hero-2026.mp4","S":2.8,"L":12.5,"C":0.8,"w":960,"h":600,"crf":28}
 ]'
@@ -65,7 +63,7 @@ Die große Kachel (Zaira) bekommt 1280 × 800, alle anderen 960 × 600. Ziel: un
 
 Berkat ist eine App, keine Website. Aufgenommen im Simulator (iPhone 17 Pro) als Gast, nur Testware im Bild:
 Startseite → Artikel „Quran mit Übersetzung“ → zurück → Kategorien → Startseite.
-Vorher jedes Bild ansehen: keine Fotos von Frauen (Berkat-Regel), keine fremden Marken (Chanel-Parfüm und Nike-Schuh in der Testware meiden), keine Namen echter Nutzer.
+Vorher jedes Bild ansehen: keine fremden Marken, keine Namen echter Nutzer.
 
 ```bash
 xcrun simctl io booted recordVideo --codec=h264 --force /tmp/berkat-rec.mp4   # Strg+C beendet

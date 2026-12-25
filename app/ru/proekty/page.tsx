@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "../../../components/Link";
 import type { Metadata } from "next";
 import { pageMetadata, SITE_URL } from "../../../lib/seo";
+import { ruFest } from "../../../lib/typo";
 import PageHero from "../../../components/v3/PageHero";
 import ClosingCta from "../../../components/v3/ClosingCta";
 import TileVideo from "../../../components/v3/TileVideo";
@@ -11,96 +12,87 @@ export const metadata: Metadata = pageMetadata({
   path: "/proekty",
   title: "Реальные проекты и кейсы сайтов в Германии",
   description:
-    "Портфолио BrandWerkX в Германии: сайты для стройки (TanKarDar), логистики (MRG, IP Logistik, MH Logistik, Olymp), переездов (Flott, SM Team), автосервиса и салонов красоты.",
+    "Портфолио BrandWerkX в Германии: сайты для стройки (TanKarDar), логистики (MRG, IP Logistik, MH Logistik, Olymp), переездов (Flott, SM Team), чистки сажевых фильтров и салонов красоты.",
   languages: { de: "/de/projekte", en: "/en/projekte", ru: "/ru/proekty", "x-default": "/de/projekte" },
 });
 
 const PROJECTS = [
   {
     title: "TanKarDar UG",
-    meta: "Стройка и ремонт · 4 языка (DE/RU/UK/HU) · 60 страниц · Борнхайм",
-    desc: "Четырёхъязычный сайт для компании по гипсокартону, дверям и внутренней отделке в регионе Бонна и Кёльна: отдельные страницы услуг и городов, уровни шпаклёвки от Q2 до Q4, страница для управляющих компаний и быстрый WhatsApp.",
-    poster: "/images/tankardar-preview.webp",
+    meta: "Стройка и ремонт\u00a0· 4 языка (DE/RU/UK/HU)\u00a0· более 50 страниц\u00a0· Борнхайм",
+    desc: "Четырёхъязычный сайт для компании по гипсокартону, дверям и внутренней отделке в регионе Бонна и Кёльна: отдельные страницы услуг и городов, уровни шпаклёвки от Q2 до Q4, страница для управляющих компаний и быстрая заявка в WhatsApp.",
+    poster: "/images/tankardar-preview-2026-12.webp",
     video: "/videos/tankardar-hero.mp4",
     href: "https://tkd-renovieren.de",
   },
   {
     title: "MRG Trans & Logistik",
-    meta: "B2B-логистика · 50+ страниц · Гамбург",
-    desc: "Крупная B2B-платформа складской логистики по Werkvertrag с узкими страницами услуг, структурой для Google и ChatGPT и тёмным фирменным стилем.",
-    poster: "/images/mrg-tlogistik-preview.webp",
+    meta: "B2B-логистика\u00a0· более 50 страниц\u00a0· Гамбург",
+    desc: "Большой B2B-сайт складской логистики по Werkvertrag: отдельные страницы под узкие услуги, понятная структура для Google и ChatGPT и тёмный фирменный стиль.",
+    poster: "/images/mrg-tlogistik-preview-2026-12.webp",
     video: "/videos/mrg-hero.mp4",
     href: "https://mrg-logistik.de",
   },
   {
     title: "IP Logistik GmbH",
-    meta: "Inhouse-логистика · Калькулятор контейнеров · Гютерсло",
-    desc: "Корпоративный сайт складской логистики по Werkvertrag: семь страниц услуг, интерактивный калькулятор разгрузки контейнеров и карта зоны работы.",
-    poster: "/images/ip-logistik-preview.webp",
+    meta: "Inhouse-логистика\u00a0· Werkvertrag\u00a0· Гютерсло",
+    desc: "Корпоративный сайт складской логистики по Werkvertrag: восемь страниц услуг, карта зоны работы и подтверждение TÜV (социальный аудит 2025) прямо на главной.",
+    poster: "/images/ip-logistik-preview-2026-12.webp",
     video: "/videos/ip-logistik-hero.mp4",
     href: "https://ip-logistikgmbh.de",
   },
   {
     title: "MH Logistik GmbH",
-    meta: "Подбор персонала на склад · Херфорд",
-    desc: "Обновлённый сайт для компании по предоставлению складского персонала с отдельными страницами для водителей погрузчиков, подтверждением допуска AÜG и разделом вакансий.",
-    poster: "/images/mh-logistik-preview.webp",
+    meta: "Персонал для складов\u00a0· Херфорд",
+    desc: "Обновлённый сайт для компании по предоставлению складского персонала: отдельные страницы для водителей погрузчиков, калькулятор стоимости комплектации заказов, разрешение по § 1 AÜG и раздел вакансий.",
+    poster: "/images/mh-logistik-preview-2026-12.webp",
     video: "/videos/mh-logistik-hero.mp4",
     href: "https://mh-logistikgmbh.de",
   },
   {
+    title: "Olymp Dienstleistung",
+    meta: "B2B-логистика\u00a0· 45 страниц\u00a0· Гамбург",
+    desc: "Сайт фирмы, которая берёт на себя работу на складе по Werkvertrag: отдельная страница для каждой услуги, отрасли и темы, видео на первом экране и страницы вакансий с формой отклика.",
+    poster: "/images/olymp-live.webp",
+    video: "/videos/olymp-live.mp4",
+    href: "https://olymp-dienstleistung.de",
+  },
+  {
     title: "Flott Umzug & Transport",
-    meta: "Переезды · Локальное SEO · Билефельд",
-    desc: "Быстрый мобильный сайт мувинговой компании: новый логотип, удобная форма заявки в 5 шагов и отдельные страницы для зон парковки, сборки мебели и офисных переездов.",
-    poster: "/images/flott-umzug-preview.webp",
+    meta: "Переезды\u00a0· 4 языка (DE/EN/RU/TR)\u00a0· Билефельд",
+    desc: "Быстрый сайт фирмы по переездам, удобный на телефоне: новый логотип, заявка в 4 шага и отдельные страницы для Halteverbotszone (запрет стоянки на время переезда), сборки мебели и офисных переездов.",
+    poster: "/images/flott-umzug-preview-2026-12.webp",
     video: "/videos/flott-umzug-hero.mp4",
     href: "https://umzug-flott.de",
   },
   {
-    title: "Olymp Dienstleistung",
-    meta: "B2B-логистика · 58 страниц · Гамбург · превью",
-    desc: "Новый сайт складской логистики по Werkvertrag с отдельными страницами по отраслям, видеошапкой и формой отклика на вакансии (сейчас в формате онлайн-превью перед запуском).",
-    poster: "/images/olymp-preview.webp",
-    video: "/videos/olymp-hero.mp4",
-    href: "https://olymp-vorschau.zaurhatu.workers.dev",
-    isPreview: true,
-  },
-  {
     title: "SM Team DPF & Kat Service",
-    meta: "Автосервис · Бавария · Герецрид",
-    desc: "Локальный сайт очистки сажевых фильтров с реальными кадрами установки, фиксированной ценой на первом экране и Lighthouse 4 × 100 на смартфоне.",
-    poster: "/images/dpfkat-preview.webp",
+    meta: "Чистка сажевых фильтров\u00a0· Герецрид",
+    desc: "Сайт мастерской по чистке сажевых фильтров: настоящие съёмки оборудования, фиксированная цена на первом экране и быстрая заявка в WhatsApp.",
+    poster: "/images/dpfkat-preview-2026-12.webp",
     video: "/videos/dpfkat-hero.mp4",
     href: "https://www.dpfkat.de",
   },
   {
     title: "SM Team Umzug & Transport",
-    meta: "Переезды и транспорт · Герецрид",
+    meta: "Переезды и транспорт\u00a0· Герецрид",
     desc: "Реальные фото с выездов, отзывы Google прямо на сайте и быстрый звонок в одно касание для клиентов из Мюнхенского округа и Оберланда.",
-    poster: "/images/sm-umzug-preview.webp",
+    poster: "/images/sm-umzug-preview-2026-12.webp",
     video: "/videos/sm-umzug-hero.mp4",
-    href: "https://smdienstleistung.de",
+    href: "https://www.smdienstleistung.de",
   },
   {
+    id: "zaira",
     title: "Zaira Beauty Face",
-    meta: "Салон красоты · Ребрендинг + видео · Герецрид",
-    desc: "Фирменный стиль и живой сайт косметологического салона с короткими видеосценами, страницами процедур и удобной записью с телефона.",
-    poster: "/images/beauty-praxis-mockup.webp",
+    meta: "Салон красоты\u00a0· Новый стиль и видео\u00a0· Герецрид",
+    desc: "Фирменный стиль и живой сайт салона красоты с короткими видео, понятным описанием процедур и удобной записью с телефона.",
+    poster: "/images/beauty-praxis-mockup-2026-12.webp",
     video: "/videos/zaira-hero.mp4",
     href: "https://zairabeauty.de",
   },
   {
-    title: "Jira's Thaimassage",
-    meta: "Массажная студия · 7 SEO-страниц · Герецрид · превью",
-    desc: "Атмосферный сайт студии с зацикленными видео и семью целевыми страницами под локальные запросы в регионе (сейчас в формате онлайн-превью).",
-    poster: "/images/jiras-preview.webp",
-    video: "/videos/jiras-hero.mp4",
-    href: "https://jiras-vorschau-k7m3x.zaurhatu.workers.dev",
-    isPreview: true,
-  },
-  {
     title: "Mogashal (собственная платформа)",
-    meta: "Медицинская сеть · DE / RU / EN",
+    meta: "Медицинская сеть\u00a0· DE / RU / EN",
     desc: "Собственная трёхъязычная платформа для проверенных врачей с профессиональными группами, библиотекой знаний и видеозвонками.",
     poster: "/images/mogashal-preview.webp",
     video: "/videos/mogashal-hero.mp4",
@@ -108,8 +100,8 @@ const PROJECTS = [
   },
   {
     title: "Serlo (iOS и Web-приложение)",
-    meta: "Собственный продукт · App Store",
-    desc: "Социальное приложение с видеолентой, прямыми эфирами и встроенным магазином, разработанное полностью самостоятельно.",
+    meta: "Собственный продукт\u00a0· App Store",
+    desc: "Соцсеть с видеолентой, прямыми эфирами и встроенным магазином. Разработал полностью сам.",
     poster: "/images/serlo-preview-2026.webp",
     video: "/videos/serlo-hero-2026.mp4",
     href: "https://serlo.ch",
@@ -149,13 +141,13 @@ export default function RuProektyPage() {
 
       <PageHero
         meta="Портфолио BrandWerkX · Германия"
-        metaRight={<b>12 проектов (сайты, превью и платформы)</b>}
-        title={<span className="l v3-h1-long">Реальные сайты, онлайн-превью и собственные платформы</span>}
-        lead="Восемь запущенных клиентских сайтов в Германии, два проекта на этапе онлайн-превью и два собственных цифровых продукта (трёхъязычная медицинская платформа и iOS/Web-приложение). Каждая работа создана индивидуально без шаблонных конструкторов."
+        metaRight={<b>11 проектов: 9 сайтов клиентов и 2 своих</b>}
+        title={<span className="l v3-h1-long">{ruFest("Реальные сайты для фирм в Германии и собственные платформы")}</span>}
+        lead="Девять сайтов клиентов в Германии, все в интернете, и два собственных продукта: трёхъязычная медицинская платформа и приложение для iPhone и браузера. Каждая работа сделана индивидуально, без конструкторов."
         actions={
           <>
             <Link href="/ru/kontakt" className="v3-btn v3-btn-accent">
-              Обсудить ваш проект <span className="arr" aria-hidden="true">→</span>
+              Обсудить ваш проект
             </Link>
             <a
               href={`https://wa.me/491728471641?text=${encodeURIComponent("Здравствуйте, Заур! Пишу после просмотра ваших проектов, хочу обсудить сайт.")}`}
@@ -171,8 +163,8 @@ export default function RuProektyPage() {
           </>
         }
         facts={[
-          { label: "Сферы", value: "Стройка · Логистика · Переезды · Автосервис · Красота" },
-          { label: "Языки", value: "DE · RU · EN · UK · HU" },
+          { label: "Сферы", value: "Стройка\u00a0· Логистика\u00a0· Переезды\u00a0· Чистка фильтров\u00a0· Красота" },
+          { label: "Языки", value: "DE\u00a0· RU\u00a0· EN\u00a0· UK\u00a0· HU\u00a0· TR" },
           { label: "Подход", value: "Индивидуальный дизайн и быстрый код" },
         ]}
       />
@@ -180,18 +172,18 @@ export default function RuProektyPage() {
       <section className="v3-sec" id="ru-projektliste" aria-labelledby="h-ru-proj-list" data-tile-videos>
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">12 кейсов</span>
-            <h2 id="h-ru-proj-list">Клиентские сайты, превью и собственные продукты</h2>
+            <h2 id="h-ru-proj-list">{ruFest("Сайты клиентов и собственные продукты")}</h2>
+            <p>{ruFest("Что входит в сайт под ключ и как проходит работа, написано на странице")} «<Link href="/ru">Разработка сайтов в Германии</Link>».</p>
           </div>
           <div className="v3-list-tools">
-            <TileVideoToggle target="ru-projektliste" pauseLabel="Пауза видео" playLabel="Включить видео" />
+            <TileVideoToggle target="ru-projektliste" pauseLabel="Остановить видео" playLabel="Включить видео" />
           </div>
           <div className="rf-proof-cards">
-            {PROJECTS.map((p) => (
-              <article className="rf-proof-card" key={p.title}>
+            {ruFest(PROJECTS).map((p) => (
+              <article className="rf-proof-card" id={p.id} key={p.title}>
                 <div className="rf-proof-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.poster} alt={p.title} />
+                  <img src={p.poster} alt={p.title} loading="lazy" decoding="async" />
                   <TileVideo src={p.video} />
                 </div>
                 <div className="rf-proof-card-body">
@@ -204,9 +196,9 @@ export default function RuProektyPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="v3-link"
-                      style={{ marginTop: 10 }}
+                     
                     >
-                      {"isPreview" in p && p.isPreview ? "Открыть превью ↗" : "Открыть сайт ↗"}
+                      Открыть сайт
                     </a>
                   )}
                 </div>
@@ -216,7 +208,7 @@ export default function RuProektyPage() {
         </div>
       </section>
 
-      <ClosingCta lang="ru" ask="Хотите сайт такого же уровня для вашей фирмы?" />
+      <ClosingCta lang="ru" ask="Хотите такой же сайт для своей фирмы?" />
     </div>
   );
 }

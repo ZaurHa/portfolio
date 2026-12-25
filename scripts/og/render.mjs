@@ -1,10 +1,10 @@
-// Vorschaubild für WhatsApp, LinkedIn & Co. (public/og.jpg, 1200 × 630) aus scripts/og/og.html erzeugen.
+// Vorschaubild für WhatsApp, LinkedIn & Co. (public/images/teilen.jpg, 1200 × 630) aus scripts/og/og.html erzeugen.
 // Vorher: npm run build && python3 -m http.server 4324 --bind 127.0.0.1 --directory out
 // Aufruf: node scripts/og/render.mjs, danach: python3 scripts/og/jpg.py
 // Schriften und Farben kommen aus dem gebauten Export, das Gerätebild ist das Standbild der 3D-Bühne.
 import fs from "node:fs";
 import { createRequire } from "node:module";
-const require = createRequire(process.env.PLAYWRIGHT_FROM || "/Users/zaurhatuev/Projekte/MH Logistik Seite/website/package.json");
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url) /* PLAYWRIGHT_FROM: package.json eines Projekts mit playwright-core */;
 const { chromium } = require("playwright-core");
 const basis = process.env.BASIS || "http://127.0.0.1:4324";
 

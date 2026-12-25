@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex, nofollow"/>
 <title>Kosmetikstudio München | Bella Beauté | Modern Pink</title>
-<meta name="description" content="Kosmetikstudio München ✓ Wimpern, Gesichtspflege & Permanent Make-up. Online buchen. ☎ 089 / 123 456 789"/>
-<link rel="preconnect" href="https://fonts.bunny.net"/>
-<link href="https://fonts.bunny.net/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<meta name="description" content="Kosmetikstudio München ✓ Wimpern, Gesichtspflege & Permanent-Make-up. Online buchen. ☎ 089 99998-123"/>
+<link rel="stylesheet" href="/muster/schriften.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;-webkit-overflow-scrolling:touch}
-html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;overflow-x:clip;-webkit-overflow-scrolling:touch}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1A1018;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
@@ -25,7 +24,7 @@ nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #F
 .nav-cta:hover{background:#AE5278}
 
 /* HERO — big visual, left-heavy */
-#hero{min-height:92vh;display:grid;grid-template-columns:6fr 4fr;align-items:stretch}
+#hero{min-height:calc(92vh - var(--hinweis));display:grid;grid-template-columns:6fr 4fr;align-items:stretch}
 .hero-left{background:#FDF4F8;padding:80px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
 .hero-left::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(196,104,142,.08),transparent);pointer-events:none}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C4688E;background:rgba(196,104,142,.08);padding:5px 14px;border-radius:99px;margin-bottom:28px;width:fit-content}
@@ -47,7 +46,7 @@ h1 em{font-style:italic;font-weight:400;color:#C4688E}
 .hr-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:20px}
 .featured-service{font-family:'Fraunces',serif;font-size:2.2rem;font-style:italic;font-weight:400;color:#fff;line-height:1.15;margin-bottom:12px}
 .featured-desc{font-size:13px;color:rgba(255,255,255,.65);font-weight:300;line-height:1.7}
-.featured-price{margin-top:16px;display:inline-block;background:rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:99px}
+.featured-price{margin-top:16px;display:inline-block;background:rgba(0,0,0,.2);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:99px}
 .hr-bottom{border-top:1px solid rgba(255,255,255,.12)}
 .quick-links{list-style:none}
 .ql-item{display:flex;justify-content:space-between;align-items:center;padding:14px 36px;border-bottom:1px solid rgba(255,255,255,.08);transition:background .15s;cursor:default}
@@ -125,7 +124,6 @@ footer a:hover{color:#C4688E}
   .frow{grid-template-columns:1fr}.r-inner{padding:0 24px}footer{padding:24px}
 }
 @media(max-width:480px){
-  body{overflow-x:hidden}
   nav{padding:0 14px}
   .hero-left{padding:36px 16px}
   h1{font-size:clamp(2.5rem,11vw,4rem)}
@@ -145,9 +143,47 @@ footer a:hover{color:#C4688E}
   .frow{grid-template-columns:1fr}
   footer{padding:16px}
 }
+/* Hinweis: Muster mit erfundener Firma. Steht im Fluss über dem Kopf, der erste Schirm rechnet seine Höhe ab */
+:root{--hinweis:36px}
+.muster-hinweis{display:flex;justify-content:space-between;gap:24px;padding:8px 40px;background:#FDF4F8;color:#6b5262;font-size:13px;line-height:20px}
+.muster-hinweis a{color:#9b5270;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.muster-hinweis a+a{margin-left:14px}
+@media(max-width:820px){:root{--hinweis:76px}.muster-hinweis{display:block;padding:8px 16px}.muster-hinweis span+span{white-space:nowrap}}
+.muster-antwort{display:block;text-align:center;color:#9b5270;font-size:14px;font-weight:600;line-height:1.5}
+.muster-antwort:not(:empty){padding-top:12px}
+/* Ende Hinweis */
+/* lesbar: Farben und Groessen nach WCAG AA */
+body:not(#_) .logo em{color:#a75879}
+body:not(#_) .nav-links a:not(:hover){color:#836d7a}
+body:not(#_) a.nav-cta:not(:hover){background-color:#a9597a}
+body:not(#_) div.hero-eyebrow{color:#9b5270;font-size:13px}
+body:not(#_) a.btn-main:not(:hover){background-color:#a9597a}
+body:not(#_) span.ht-item{color:#7e6976}
+body:not(#_) div.hr-label{color:#ffffff;font-size:13px}
+body:not(#_) div.hero-right{background-color:#a9597a}
+body:not(#_) div.featured-desc{color:#ffffff}
+body:not(#_) span.ql-name{color:#ffffff}
+body:not(#_) span.ql-price{color:#ffffff;font-size:13px}
+body:not(#_) div.bc-tag{color:#a15574;font-size:13px}
+body:not(#_) div.bp-time{color:#7a6672;font-size:13px}
+body:not(#_) div.r-eyebrow{font-size:13px}
+body:not(#_) .r-author span{color:#8a8388;font-size:13px}
+body:not(#_) span.bkld-label{color:#836d7a}
+body:not(#_) .fg label{color:#7e6976;font-size:13px}
+body:not(#_) button.fsub:not(:hover){background-color:#a9597a}
+body:not(#_) footer span{color:#8b8186;font-size:13px}
+body:not(#_) footer a:not(:hover){color:#8b8186;font-size:13px}
+body:not(#_) .bc-title em{color:#a75879}
+/* Ende lesbar */
 </style>
 </head>
 <body>
+
+<!-- Hinweis: Muster mit erfundener Firma -->
+<div class="muster-hinweis" role="note">
+  <span>Design-Muster von BrandWerkX. Firma, Bewertungen, Siegel und Preise sind erfunden.</span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> <a href="/de/datenschutz" target="_top">Datenschutz</a></span>
+</div>
 
 <nav>
   <div class="logo">Bella <em>Beauté</em></div>
@@ -163,15 +199,14 @@ footer a:hover{color:#C4688E}
   <div class="hero-left">
     <div class="hero-eyebrow">✦ Kosmetikstudio München</div>
     <h1>Für Haut,<br/>die <em>leuchtet</em></h1>
-    <p class="hero-p">Wimpern, Gesichtspflege, Permanent Make-up und mehr, mit Bio-Produkten und 8 Jahren Erfahrung in München.</p>
+    <p class="hero-p">Wimpern, Gesichtspflege, Permanent-Make-up und mehr, mit Bio-Produkten und 8 Jahren Erfahrung in München.</p>
     <div class="hero-btns">
       <a href="#booking" class="btn-main">Termin buchen →</a>
       <a href="#behandlungen" class="btn-sec">Behandlungen</a>
     </div>
     <div class="hero-trust">
-      <span class="ht-item"><strong>4,9 / 5</strong> Google</span>
-      <span class="ht-item"><strong>220+</strong> Bewertungen</span>
-      <span class="ht-item"><strong>Bio</strong>-Produkte</span>
+      <span class="ht-item"><strong>Beispiel:</strong> 4,9 von 5</span>
+      <span class="ht-item"><strong>Bio-Produkte</strong></span>
     </div>
   </div>
   <div class="hero-right">
@@ -186,8 +221,8 @@ footer a:hover{color:#C4688E}
     <div class="hr-bottom">
       <ul class="quick-links">
         <li class="ql-item"><span class="ql-name">Gesichtsbehandlung</span><span class="ql-price">ab 65 €</span></li>
-        <li class="ql-item"><span class="ql-name">Permanent Make-up</span><span class="ql-price">ab 249 €</span></li>
-        <li class="ql-item"><span class="ql-name">Anti-Aging Kur</span><span class="ql-price">ab 110 €</span></li>
+        <li class="ql-item"><span class="ql-name">Permanent-Make-up</span><span class="ql-price">ab 249 €</span></li>
+        <li class="ql-item"><span class="ql-name">Anti-Aging-Kur</span><span class="ql-price">ab 110 €</span></li>
         <li class="ql-item"><span class="ql-name">Maniküre & Nail Art</span><span class="ql-price">ab 39 €</span></li>
       </ul>
     </div>
@@ -196,7 +231,7 @@ footer a:hover{color:#C4688E}
 
 <div class="social-proof">
   <div class="sp-inner">
-    <div class="sp-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Zertifizierte Kosmetikerin</span></div>
+    <div class="sp-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Platz für deine Nachweise</span></div>
     <div class="sp-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>100% <strong>Bio-Produkte</strong></span></div>
     <div class="sp-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>8 Jahre</strong> Erfahrung</span></div>
     <div class="sp-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Termine <strong>Mo bis Sa</strong></span></div>
@@ -222,7 +257,7 @@ footer a:hover{color:#C4688E}
   </div>
   <div class="beh-strip">
     <div class="beh-content">
-      <div class="bc-tag">Permanent Make-up</div>
+      <div class="bc-tag">Permanent-Make-up</div>
       <h2 class="bc-title">Micro&shy;blading &amp; <em>PMU</em></h2>
       <p class="bc-desc">Powder Brow, Microblading, Lidstrich: dauerhaft schöne Konturen, die jeden Morgen Zeit sparen.</p>
     </div>
@@ -241,13 +276,13 @@ footer a:hover{color:#C4688E}
 <section id="reviews">
   <div class="r-inner">
     <div class="r-header">
-      <div class="r-eyebrow">Kundenstimmen</div>
+      <div class="r-eyebrow">Beispiel-Bewertungen</div>
       <div class="r-title">Was unsere Kunden sagen.</div>
     </div>
     <div class="reviews-grid">
-      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Ich komme seit 3 Jahren regelmäßig. Meine Haut hat sich komplett verändert. Maria nimmt sich immer die Zeit und erklärt alles sehr verständlich."</p><div class="r-author"><strong>Lisa M.</strong><span>Google Bewertung · Stammkundin</span></div></div>
-      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Die Wimpernverlängerung ist absolut perfekt geworden. Sehr natürlich, hält super lange. Werde definitiv wiederkommen!"</p><div class="r-author"><strong>Sarah K.</strong><span>Google Bewertung</span></div></div>
-      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Permanent Make-up Microblading: das beste Ergebnis was ich je gesehen habe. Sehr professionell. Absolute Empfehlung!"</p><div class="r-author"><strong>Anna W.</strong><span>Google Bewertung</span></div></div>
+      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Ich komme seit 3 Jahren regelmäßig. Meine Haut hat sich komplett verändert. Maria nimmt sich immer die Zeit und erklärt alles sehr verständlich.“</p><div class="r-author"><strong>Lisa M.</strong><span>Beispiel · Stammkundin</span></div></div>
+      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Die Wimpernverlängerung ist absolut perfekt geworden. Sehr natürlich, hält super lange. Werde definitiv wiederkommen!“</p><div class="r-author"><strong>Sarah K.</strong><span>Beispiel</span></div></div>
+      <div class="review"><div class="r-stars">★★★★★</div><p class="r-text">„Permanent-Make-up Microblading: das beste Ergebnis, das ich je gesehen habe. Sehr professionell. Absolute Empfehlung!“</p><div class="r-author"><strong>Anna W.</strong><span>Beispiel</span></div></div>
     </div>
   </div>
 </section>
@@ -260,7 +295,7 @@ footer a:hover{color:#C4688E}
       <div class="bkl-details">
         <div class="bkld-row"><span class="bkld-label">Mo bis Fr</span><span class="bkld-value">9:00 bis 19:00 Uhr</span></div>
         <div class="bkld-row"><span class="bkld-label">Samstag</span><span class="bkld-value">9:00 bis 16:00 Uhr</span></div>
-        <div class="bkld-row"><span class="bkld-label">Telefon</span><span class="bkld-value">089 / 123 456 789</span></div>
+        <div class="bkld-row"><span class="bkld-label">Telefon</span><span class="bkld-value">089 99998-123</span></div>
         <div class="bkld-row"><span class="bkld-label">Adresse</span><span class="bkld-value">Musterstraße 12, München</span></div>
       </div>
     </div>
@@ -270,7 +305,7 @@ footer a:hover{color:#C4688E}
         <div class="fg"><label>Telefon</label><input type="tel" placeholder="089 / ..."/></div>
       </div>
       <div class="fg"><label>Behandlung</label>
-        <select><option>Gesichtsbehandlung</option><option>Wimpernverlängerung</option><option>Permanent Make-up</option><option>Anti-Aging Kur</option><option>Maniküre & Nail Art</option><option>Microdermabrasion</option></select>
+        <select><option>Gesichtsbehandlung</option><option>Wimpernverlängerung</option><option>Permanent-Make-up</option><option>Anti-Aging-Kur</option><option>Maniküre & Nail Art</option><option>Microdermabrasion</option></select>
       </div>
       <div class="frow">
         <div class="fg"><label>Datum</label><input type="date"/></div>
@@ -278,13 +313,23 @@ footer a:hover{color:#C4688E}
       </div>
       <div class="fg"><label>Anmerkungen</label><textarea placeholder="Besondere Wünsche oder Hautanliegen..."></textarea></div>
       <button type="submit" class="fsub">Termin anfragen →</button>
+      <output class="muster-antwort"></output>
     </form>
   </div>
 </section>
 
 <footer>
   <span>© 2025 Bella Beauté Kosmetikstudio München</span>
-  <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · Website von <a href="https://brandwerkx.de">BrandWerkX</a></span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> · <a href="/de/datenschutz" target="_top">Datenschutz</a> · Website von <a href="https://brandwerkx.de" target="_top">BrandWerkX</a></span>
 </footer>
+<script>
+// Muster: Das Formular sendet nichts und sagt das auch
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var antwort = this.querySelector('.muster-antwort');
+  antwort.textContent = 'Das ist ein Muster, es wurde nichts gesendet.';
+  antwort.scrollIntoView({ block: 'nearest' });
+});
+</script>
 </body>
 </html>

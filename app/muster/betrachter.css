@@ -1,0 +1,77 @@
+/* Betrachter der Design-Muster (/muster/<kunde>): links die Liste, rechts der Entwurf, unten Preis und Anfrage.
+   Auf schmalen Schirmen liegt die Liste als Reihe über dem Entwurf. Farben, Schrift und Knöpfe: ../refokus.css. */
+body:has(.mb) { padding: 0; overflow: hidden; }
+.rf-body .mb {
+  height: 100vh; height: 100dvh; padding: 0; display: grid;
+  grid-template: var(--kopf) minmax(0, 1fr) auto / clamp(290px, 23vw, 430px) minmax(0, 1fr);
+  background: var(--nacht); font-size: 17px; line-height: 1.36;
+}
+.mb-gross .mb-liste { display: none; }
+.mb-gross .mb-bild { grid-column: 1/-1; }
+
+.mb-kopf { grid-column: 1/-1; display: flex; align-items: center; gap: 30px; padding: 0 var(--rand); font-weight: 650; }
+.mb-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.mb-link:hover { text-decoration-thickness: 4px; }
+.mb-wahl { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.mb-wahl > span { min-width: 4.2em; text-align: center; }
+.mb-wahl .mb-link { margin-left: 20px; }
+.mb-wahl button:not(.mb-link) { display: grid; place-items: center; width: 44px; height: 44px; }
+.mb-wahl svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 4; }
+.mb-wahl button:disabled { opacity: 0.35; }
+
+.mb-liste { overflow-y: auto; }
+.mb-liste h1 { font-size: clamp(32px, 2.6vw, 44px); padding: 14px 24px 22px var(--rand); }
+.mb-liste button { display: block; width: 100%; text-align: left; padding: 15px 24px 19px var(--rand); border-top: 2px solid var(--nacht-2); }
+.mb-liste button:hover { background: var(--nacht-2); }
+.mb-liste b { display: block; font: 850 27px/1 var(--schild); }
+.mb-liste button span { display: block; margin-top: 7px; color: var(--leise); }
+.mb-liste .mb-rat { font-weight: 700; color: var(--tinte); }
+.mb-liste button[aria-current] { background: var(--hell); color: var(--schwarz); --tinte: var(--schwarz); --leise: #55514a; }
+.mb-liste button:focus-visible { outline-offset: -5px; }
+.mb-liste button[aria-current]:focus-visible { outline-color: var(--schwarz); }
+.mb-liste > p { padding: 18px 24px 24px var(--rand); border-top: 2px solid var(--nacht-2); color: var(--leise); }
+
+.mb-bild { position: relative; background: var(--hell); color: var(--schwarz); }
+.mb-bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.mb-bild noscript { display: block; padding: 28px; }
+.mb-bild noscript a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.mb-warten { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; background: var(--hell); font-weight: 650; }
+
+.mb-fuss { grid-column: 1/-1; display: flex; align-items: center; gap: 12px 30px; padding: 12px var(--rand) calc(12px + env(safe-area-inset-bottom)); }
+.mb-fuss p { margin-right: auto; line-height: 1.25; }
+.mb-fuss p b { font: 850 30px/1 var(--schild); margin-right: 10px; }
+.mb-fuss p span { color: var(--leise); }
+.mb-fuss .v3-btn-accent { min-height: 50px; }
+.mb-fuss .v3-btn b { font-weight: inherit; }
+.mb-kurz { display: none; }
+
+@media (max-width: 900px) {
+  .rf-body .mb { grid-template: var(--kopf) auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .mb-kopf { justify-content: space-between; }
+  .mb-wahl { display: none; }
+  .mb-liste { overflow: auto hidden; display: flex; gap: 8px; padding: 4px var(--rand) 12px; scrollbar-width: none; }
+  .mb-liste h1, .mb-liste > p { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+  .mb-liste button span { display: none; }
+  .mb-liste button { flex: none; width: auto; min-height: 46px; padding: 0 16px; border: 0; border-radius: 5px; background: var(--nacht-2); }
+  .mb-liste b { font-size: 24px; }
+  /* Der Hinweis aus der Liste in kurz: eigene Zeile unter dem Entwurf, so verdeckt er nichts */
+  .mb-fuss { display: grid; grid-template-columns: 1fr auto auto; row-gap: 6px; padding-top: 8px; }
+  .mb-fuss::before { content: "Firma und Bewertungen erfunden"; grid-column: 1/-1; color: var(--leise); font-size: 15px; line-height: 1.25; }
+}
+@media (max-width: 560px) {
+  .mb-fuss { column-gap: 18px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .mb-fuss p b { display: block; margin: 0 0 3px; font-size: 25px; white-space: nowrap; }
+  .mb-fuss p span { font-size: 15px; }
+  .mb-fuss .v3-btn span { display: none; }
+  .mb-fuss .v3-btn-accent { padding: 0 16px; }
+  .mb-lang { display: none; }
+  .mb-kurz { display: inline; }
+}
+/* Sehr schmale Handys: sonst ragt „Anfragen“ rechts hinaus */
+@media (max-width: 350px) {
+  .mb-fuss { column-gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .mb-fuss p b { font-size: 21px; }
+  .mb-fuss p span { font-size: 13px; }
+  .mb-fuss .v3-btn-accent { padding: 0 12px; }
+}
+@media (max-height: 520px) { .mb-liste button { padding-top: 10px; padding-bottom: 12px; } .mb-fuss { padding-top: 6px; padding-bottom: 6px; } }

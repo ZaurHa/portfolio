@@ -1,46 +1,39 @@
-# Zaur's Portfolio
+# brandwerkx.de
 
-Ein modernes, professionelles Portfolio für Webentwickler – gebaut mit Next.js, TailwindCSS und TypeScript.
+Website von BrandWerkX, dem Webstudio von Zaur Hatuev in Geretsried bei München. Deutsch, Englisch und Russisch.
 
-## Features
-- Responsive Design (Dark/Light-Mode)
-- Projektübersicht & dynamische Detailseiten
-- "Über mich"- und Kontaktseite
-- Animierte UI-Elemente
-- SEO & Social Preview (Open Graph)
-- 404-Seite
+Next.js 14 als statischer Export, gehostet auf Cloudflare Pages. Die Startseiten haben eine eigene 3D-Welt und liegen in `buehnen/`.
 
-## Tech-Stack
-- [Next.js](https://nextjs.org/)
-- [React](https://react.dev/)
-- [TailwindCSS](https://tailwindcss.com/)
-- TypeScript
+## Loslegen
 
-## Lokale Entwicklung
 ```bash
-npm install
-npm run dev
+npm ci
+npm run build      # baut alles nach out/
+npm run vorschau   # zeigt out/ unter http://localhost:4802/de
+npm run preview    # wie bei Cloudflare, mit Formular, _redirects und _headers
 ```
-Die Seite läuft dann auf [http://localhost:3000](http://localhost:3000) (oder nächster freier Port).
 
-## Deployment (Cloudflare Pages)
-Die Seite wird als statischer Export gebaut und auf Cloudflare Pages gehostet (kommerzielle Nutzung im Free-Plan erlaubt).
+## Wo steht was
 
-1. Cloudflare-Dashboard → Workers & Pages → Erstellen → Pages → Mit Git verbinden → Repo wählen
-2. Build-Befehl: `npm run build` · Ausgabeverzeichnis: `out` · Umgebungsvariable `NODE_VERSION=20`
-3. Unter Einstellungen → Variablen und Geheimnisse: `RESEND_API_KEY` (verschlüsselt) setzen
-4. Eigene Domain `brandwerkx.de` unter „Benutzerdefinierte Domains“ hinzufügen
+| Was | Wo |
+| --- | --- |
+| Startseiten `/de`, `/en`, `/ru` | `buehnen/`, Anleitung in `buehnen/LIESMICH.md` |
+| Projekte | `app/[lang]/projekte/page.tsx`, russisch `app/ru/proekty/page.tsx` |
+| Leistungen und Preise | `app/[lang]/leistungen/page.tsx`, `lib/home.ts` |
+| Seiten zu Themen, Branchen, Orten | `lib/landing.ts`, russisch `lib/ru-hub.ts` |
+| KI, Apps, Automatisierung | `lib/loesungen-de.ts`, `lib/loesungen-en.ts` |
+| Titel, Beschreibung, Vorschaubild | `lib/seo.ts` |
+| Firmendaten für Google (JSON-LD) | `lib/root.tsx` |
+| Anfrageformular | `functions/api/contact.ts` |
 
-Lokal wie live testen: `npm run build && npm run preview`
+Mehr für die Arbeit am Code: `CLAUDE.md`. Stand und Stolperfallen: `HANDOFF.md`.
 
-## Anpassung
-- **Startseite:** `lib/home.ts` · **Landingpages:** `lib/landing.ts`
-- **Projekte:** `app/[lang]/projekte/page.tsx`
-- **Design:** `app/design-v3.css`
-- **SEO:** `lib/seo.ts` (Metadaten je Seite), `lib/root.tsx` (strukturierte Daten)
+## Online bringen
+
+Ein Merge nach `main` geht sofort live. Cloudflare Pages: Befehl `npm run build`, Ordner `out`, Node 20, Geheimnis `RESEND_API_KEY`.
+
+Danach `node scripts/indexnow.mjs`: meldet alle Seiten der Sitemap bei Bing (darüber auch ChatGPT und Copilot). Nach einer kleinen Änderung reichen die geänderten Seiten, zum Beispiel `node scripts/indexnow.mjs /de/leistungen`.
 
 ## Kontakt
-Fragen oder Feedback? Einfach eine Mail an [deine@email.de](mailto:deine@email.de)
 
----
-Viel Erfolg beim Präsentieren deiner Projekte! 🚀
+zaur@brandwerkx.de · 0172 8471641

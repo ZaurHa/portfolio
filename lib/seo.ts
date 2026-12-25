@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://brandwerkx.de";
 export const SITE_NAME = "BrandWerkX";
 /** Fester Stand für die Sitemap – bei inhaltlichen Änderungen anpassen. */
-export const SITEMAP_LAST_MODIFIED = "2026-12-16";
+export const SITEMAP_LAST_MODIFIED = "2026-12-25";
 
 type Lang = "de" | "en" | "ru";
 
@@ -49,9 +49,9 @@ export function pageMetadata({
   const url = `/${locale}${path}`;
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const image = {
-    url: "/images/bx-hero-3d.jpg",
+    url: "/images/teilen.jpg",
     width: 1200,
-    height: 675,
+    height: 630,
     alt:
       locale === "ru"
         ? `${SITE_NAME}: разработка сайтов в Германии на русском и немецком`

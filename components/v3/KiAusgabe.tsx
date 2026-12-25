@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../Link";
 import PageHero from "./PageHero";
 import ClosingCta from "./ClosingCta";
 import { SITE_URL } from "../../lib/seo";
@@ -20,38 +20,32 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
     publisher: { "@type": "Organization", name: "BrandWerkX", url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}${url}`,
   };
-  // Abschnittsnummern lückenlos, auch wenn „Aussortiert“ oder „Archiv“ fehlen
-  let zaehler = a.chancen.length;
-  const nrAussortiert = a.aussortiert.length > 0 ? n(++zaehler) : "";
-  const nrPruefung = n(++zaehler);
-  const nrArchiv = archiv.length > 0 ? n(++zaehler) : "";
-  const nrUmsetzen = n(++zaehler);
 
   return (
     <div className="v3">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         meta={`KI-Chancen · Ausgabe ${a.nr}/${a.jahr}`}
-        metaRight={<b>{a.datum} · jeden Sonntag neu</b>}
+        metaRight={<b>Stand {a.datum}</b>}
         title={<><span className="l">Mit KI</span><span className="l"><span className="c">Geld verdienen</span></span></>}
-        lead={<>Jede Woche prüfe ich hunderte KI-Neuheiten wie ein Unternehmer: <strong>Wer zahlt wofür, was kostet es, wann kommt der erste Euro?</strong> Hier steht nur, was zwei unabhängige Prüfungen und meine Freigabe besteht.</>}
+        lead={<>Für jede Ausgabe prüfe ich viele KI-Neuheiten wie ein Unternehmer: <strong>Wer zahlt wofür, was kostet es, wann kommt der erste Euro?</strong> Hier steht nur, was zwei KI-Prüfungen besteht und was ich danach freigebe. Ob und wie viel du damit verdienst, kann dir niemand versprechen.</>}
         actions={telegram ? (
           <>
-            <a href={telegram} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">Im Telegram-Kanal lesen <span className="arr" aria-hidden="true">→</span></a>
+            <a href={telegram} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">Im Telegram-Kanal lesen</a>
             <Link href="/de/kontakt" className="v3-btn v3-btn-ghost">Chance umsetzen lassen</Link>
           </>
         ) : (
           <>
-            <Link href="/de/kontakt" className="v3-btn v3-btn-accent">Chance umsetzen lassen <span className="arr" aria-hidden="true">→</span></Link>
+            <Link href="/de/kontakt" className="v3-btn v3-btn-accent">Chance umsetzen lassen</Link>
             <a href="#h-pruefung" className="v3-btn v3-btn-ghost">So prüfe ich</a>
           </>
         )}
       >
-        <ol className="v3-funnel v3-rise d3" aria-label="So viel wurde für diese Ausgabe geprüft">
-          <li><b data-count>{a.signale}</b><span className="v3-mono">Signale geprüft</span></li>
-          <li><b data-count>{a.kandidaten}</b><span className="v3-mono">Kandidaten</span></li>
-          <li><b data-count>{a.strategie}</b><span className="v3-mono">Beim Strategen</span></li>
-          <li className="is-win"><b data-count>{a.bestanden}</b><span className="v3-mono">Bestanden</span></li>
+        <ol className="v3-funnel" aria-label="So viel wurde für diese Ausgabe geprüft">
+          <li><b>{a.signale}</b><span className="v3-mono">Signale geprüft</span></li>
+          <li><b>{a.kandidaten}</b><span className="v3-mono">Kandidaten</span></li>
+          <li><b>{a.strategie}</b><span className="v3-mono">In der engeren Wahl</span></li>
+          <li className="is-win"><b>{a.bestanden}</b><span className="v3-mono">Bestanden</span></li>
         </ol>
       </PageHero>
 
@@ -61,7 +55,6 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
           <section key={c.titel} className="v3-sec" aria-labelledby={`h-chance-${nr}`}>
             <div className="v3-wrap">
               <div className="v3-sec-head v3-chance-head">
-                <span className="num">{nr} / {i === 0 ? "Chance der Woche" : "Chance"}</span>
                 <h2 id={`h-chance-${nr}`}>{c.titel}<br /><span className="c">{c.titelAkzent}</span></h2>
                 <p>{c.neu}</p>
               </div>
@@ -73,7 +66,7 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
                   </div>
                   <div className="v3-chance-block is-step">
                     <span className="v3-mono">Erster Schritt, noch heute</span>
-                    <p><span className="arr" aria-hidden="true">→</span> {c.schritt}</p>
+                    <p> {c.schritt}</p>
                   </div>
                   {c.umsetzung && (
                     <div className="v3-chance-block v3-chance-offer">
@@ -84,24 +77,24 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
                       )}
                       <p className="v3-chance-price">
                         <b>{c.umsetzung.preis}</b>
-                        {/\d/.test(c.umsetzung.preis) && <span className="v3-mono">Festpreis für die Einrichtung · keine USt (§ 19 UStG)</span>}
+                        {/\d/.test(c.umsetzung.preis) && <span className="v3-mono">Festpreis für die Einrichtung · keine USt (§&nbsp;19&nbsp;UStG)</span>}
                       </p>
                     </div>
                   )}
                   <div className="v3-cta-row">
                     {c.umsetzung ? (
-                      <Link href={`/de/kontakt?thema=${encodeURIComponent(c.umsetzung.titel)}`} className="v3-btn v3-btn-accent">Paket anfragen <span className="arr" aria-hidden="true">→</span></Link>
+                      <Link href={`/de/kontakt?thema=${encodeURIComponent(c.umsetzung.titel)}#h-formular`} className="v3-btn v3-btn-accent">Paket anfragen</Link>
                     ) : (
-                      <Link href="/de/kontakt" className="v3-btn v3-btn-accent">Für meinen Betrieb umsetzen <span className="arr" aria-hidden="true">→</span></Link>
+                      <Link href="/de/kontakt" className="v3-btn v3-btn-accent">Für meinen Betrieb umsetzen</Link>
                     )}
                     <a href={c.quelle.url} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-ghost">Quelle: {c.quelle.name}</a>
                   </div>
                 </div>
                 <div className="v3-ticket-zone v3-chance-ticket">
-                  <div className="v3-stamp" role="img" aria-label={`Bewertung ${c.punkte} von 10, zwei Kritiker bestanden`}>
+                  <div className="v3-stamp" role="img" aria-label={`Bewertung ${c.punkte} von 10, zwei KI-Prüfungen bestanden`}>
                     <div className="k"><span>Geprüft</span><span>KW {a.nr}</span></div>
                     <div className="p"><small>Bewertung</small><strong>{c.punkte}/10</strong></div>
-                    <div className="f">2 Kritiker bestanden</div>
+                    <div className="f">2 KI-Prüfungen bestanden</div>
                   </div>
                   <aside className="v3-ticket" aria-label={`Chance ${nr}: ${c.titel}`}>
                     <div className="t-head"><b>Chance {nr}</b><span>KW{a.nr}-{nr}</span></div>
@@ -126,7 +119,6 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
       <section className="v3-sec" aria-labelledby="h-einordnung">
         <div className="v3-wrap">
           <figure className="v3-quote v3-chance-quote">
-            <span className="qm" aria-hidden="true">“</span>
             <div>
               <span className="v3-mono v3-accent-txt" id="h-einordnung">Einordnung der Woche</span>
               <blockquote>{a.einordnung}</blockquote>
@@ -140,7 +132,6 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
         <section className="v3-sec" aria-labelledby="h-aussortiert">
           <div className="v3-wrap">
             <div className="v3-sec-head">
-              <span className="num">{nrAussortiert} / Aussortiert</span>
               <h2 id="h-aussortiert">Durchgefallen<br /><span className="o">und warum</span></h2>
               <p>Die meisten KI-Neuheiten bringen kein Geld. Diese hier haben die Prüfung diese Woche nicht bestanden.</p>
             </div>
@@ -167,14 +158,12 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
       <section className="v3-sec" aria-labelledby="h-pruefung">
         <div className="v3-wrap">
           <div className="v3-sec-head">
-            <span className="num">{nrPruefung} / So prüfe ich</span>
             <h2 id="h-pruefung">Geprüft<br /><span className="c">statt gehypt</span></h2>
-            <p>Hinter jeder Ausgabe steht ein festes Verfahren. Hunderte Signale gehen rein, wenige Chancen kommen raus.</p>
+            <p>Hinter jeder Ausgabe steht ein festes Verfahren. Viele Neuheiten gehen rein, wenige Chancen kommen raus.</p>
           </div>
           <div className="v3-rules">
-            {PRUEFUNG.map(([t, d], i) => (
+            {PRUEFUNG.map(([t, d]) => (
               <div key={t}>
-                <span className="v3-case-n">{n(i + 1)}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </div>
@@ -187,7 +176,6 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
         <section className="v3-sec" aria-labelledby="h-archiv">
           <div className="v3-wrap">
             <div className="v3-sec-head v3-sec-head-sm">
-              <span className="num">{nrArchiv} / Archiv</span>
               <h2 id="h-archiv">Frühere Ausgaben</h2>
             </div>
             <nav className="v3-links v3-links-desc" aria-label="Frühere Ausgaben">
@@ -195,7 +183,7 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
                 <Link key={x.slug} href={`/de/ki-chancen/${x.slug}`}>
                   <b>Ausgabe {x.nr}/{x.jahr} · {x.datum}</b>
                   <small>{x.chancen.map((c) => `${c.titel} ${c.titelAkzent}`).join(" · ")}</small>
-                  <span>Lesen →</span>
+                  <span>Lesen</span>
                 </Link>
               ))}
             </nav>
@@ -213,7 +201,7 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
                 <p>Auf Telegram kommen die geprüften Chancen, sobald sie freigegeben sind. Höchstens drei am Tag, kein Spam.</p>
               </div>
               <div className="v3-cta-row">
-                <a href={telegram} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">Kanal beitreten <span className="arr" aria-hidden="true">→</span></a>
+                <a href={telegram} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">Kanal beitreten</a>
                 {telegramRu && (
                   <a href={telegramRu} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-ghost" lang="ru">Канал на русском</a>
                 )}
@@ -223,7 +211,7 @@ export default function KiAusgabe({ ausgabe: a, archiv, url }: { ausgabe: Ausgab
         </section>
       )}
 
-      <ClosingCta lang="de" num={`${nrUmsetzen} / Umsetzen`} ask="Welche Chance setzen wir für dich um?" />
+      <ClosingCta lang="de" ask="Welche Chance setzen wir für dich um?" />
     </div>
   );
 }

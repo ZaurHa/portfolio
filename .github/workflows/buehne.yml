@@ -1,0 +1,44 @@
+# Startseite umschalten, auch vom Handy: github.com → Actions → „Bühne umschalten“ → Run workflow → Fassung wählen.
+# Schreibt nur den Namen in buehnen/buehne.json. Cloudflare baut die Website danach selbst neu, nach etwa zwei Minuten ist die andere Fassung online.
+name: Bühne umschalten
+run-name: "Startseite: ${{ inputs.fassung }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      fassung:
+        description: Welche Fassung soll auf der Startseite laufen?
+        type: choice
+        required: true
+        options:
+          - Licht an
+          - Der Weg deines Kunden
+          - Nach Maß
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buehne
+
+jobs:
+  umschalten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fassung eintragen
+        env:
+          FASSUNG: ${{ inputs.fassung }}
+        run: |
+          case "$FASSUNG" in
+            "Licht an") name=licht ;;
+            "Der Weg deines Kunden") name=weg ;;
+            "Nach Maß") name=mass ;;
+            *) echo "Diese Fassung gibt es nicht: $FASSUNG"; exit 1 ;;
+          esac
+          printf '{ "aktiv": "%s" }\n' "$name" > buehnen/buehne.json
+          if git diff --quiet; then echo "Diese Fassung läuft schon."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Startseite: $FASSUNG"
+          git push

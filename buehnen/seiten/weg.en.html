@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Buehne „Der Weg deines Kunden“, Englisch. {{…}} setzt buehnen/bauen.mjs ein, siehe buehnen/LIESMICH.md -->
+<!-- fussnote: Map ©&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Elevation: Mapzen, EU-DEM, produced using Copernicus data and funded by the European Union. The landscape is a model, the websites on the billboard are real. -->
+<!-- teilen: Snowy Geretsried from above, with the sketch of a website standing on a roof -->
+<html class="ohne3d" lang="en" data-strasse="offen" data-teil="start">
+<head>
+{{kopf}}
+<meta name="theme-color" content="#c3d3e8">
+<link rel="preload" href="{{d:schriften/sofia-sans-extra-condensed-latin-wght-normal.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{d:weg/start-breit-en.webp}}" media="(min-aspect-ratio:19/20)" fetchpriority="high"><link rel="preload" as="image" href="{{d:weg/start-handy-en.webp}}" media="(max-aspect-ratio:19/20)" fetchpriority="high">
+{{stil}}
+<script>document.documentElement.className='js';try{if(/^#(laden|skizze)=\s*[^|\s]/.test(decodeURIComponent(location.hash)))document.documentElement.dataset.strasse='gebaut'}catch(e){}addEventListener('submit',function(e){if(e.target.id!=='los')return;e.preventDefault();if(!window.laedt)window.frueh=1;document.querySelector('#los button').textContent='The plow is coming'},true)</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<div id="buehne" aria-hidden="true"><picture><source media="(min-aspect-ratio:19/20)" srcset="{{d:weg/start-breit-en.webp}}"><img src="{{d:weg/start-handy-en.webp}}" alt="" fetchpriority="high"></picture><canvas id="oben"></canvas></div>
+<header class="kopf"><a class="logo" href="#start" aria-label="BrandWerkX, back to top"><img src="{{d:weg/logo.webp}}" width="1298" height="247" alt="BrandWerkX"></a>
+  <nav aria-label="Main menu"><a href="#kunden">Projects</a><a href="#preise">Price</a><a href="#ablauf">Steps</a><a href="#fragen">Questions</a><a href="#kontakt">Contact</a></nav>
+  <span class="rechts"><span class="sprachen"><a href="/de" lang="de" hreflang="de" aria-label="DE, auf Deutsch" data-sprache>DE</a><a href="/ru" lang="ru" hreflang="ru" aria-label="RU, по-русски" data-sprache>RU</a><b>EN</b></span><a class="tel" href="tel:+491728471641">+49 172 8471641</a><a class="wa oben" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="menueknopf" aria-haspopup="dialog">Menu</button></span></header>
+<main id="inhalt">
+<section id="start" data-blick="start" data-jetzt><div class="fest">
+  <div class="titel"><p class="oberzeile">Web design from Geretsried near Munich</p><p class="spruch" id="spruch">Your business is good, but no one finds it</p>
+    <div class="ich vorher"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Zaur Hatuev"><p>Your website is the way to you. I’m Zaur, and I’ll build it myself for €1,500, text included.</p></div></div>
+  <form id="los" class="leiste vorher" method="dialog" autocomplete="off"><label for="name">What’s your business called? <span class="dann">Then you’ll see the first sketch of your website.</span></label>
+    <input id="name" name="name" type="text" maxlength="90" placeholder="Huber Painting" enterkeyhint="go" autocapitalize="words" spellcheck="false"><button class="knopf vorher" type="submit">Clear the way</button></form>
+  <div id="besprechen" class="schild nachher"><p id="satz">This is the first sketch of your website.</p><canvas id="skizze" width="1280" height="830" role="img" aria-label="First sketch of your website"></canvas>
+    <p class="wer"><span id="wer">Your business</span><button type="button" id="aendern" aria-expanded="false" aria-controls="angaben">Change</button></p>
+    <div class="paar" id="angaben"><label class="nam"><span>Name</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Huber Painting"></label><label class="gew"><span>Trade</span><select data-art></select></label><label class="ort"><span>Town</span><input data-ort type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" value="Geretsried"></label></div>
+    <a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Discuss the sketch on WhatsApp</a>
+    <p class="auch"><a href="tel:+491728471641">Or call<span>: +49 172 8471641</span></a><button type="button" id="teilen">Share the sketch</button></p></div>
+  <button id="griff" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38V12M13 22 24 11l11 11"/></svg><span>Or draw the way yourself</span></button>
+  <a id="weiter" class="nachher" href="#netz"><span>Next<span class="rest">: how people search</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
+  <button id="kurz" type="button">Skip</button><p class="quelle vorher">Geretsried, rebuilt from real maps. Map © OpenStreetMap contributors</p></div></section>
+<section id="netz" data-blick="netz"><div class="fest"><article class="schild"><h2>Your most important services get their own roads</h2>
+  <p><span id="beispiel">Some people search for your trade, others for one specific service.</span> That is why every important service gets its own page. It helps Google and ChatGPT understand what you do and where.</p>
+  <label class="zeigen"><span>Show me the roads for</span><select data-art></select></label></article></div></section>
+<section id="kunden" data-blick="kunden"><div class="fest"><article id="tafel"><h2><span>Eight businesses<span class="rest"> I have built for</span></span><span id="nr" aria-hidden="true">1 of 8</span></h2>
+  <ol>
+    <li data-bild="zaira" data-jetzt><h3>Zaira Beauty</h3><p class="ort">Beauty studio in Geretsried</p><p>New logo. The treatments are listed with prices.</p><img class="flach" src="{{d:weg/tafeln/zaira.webp}}" width="1280" height="800" alt="Homepage of Zaira Beauty" loading="lazy"><a class="zeile" href="https://zairabeauty.de" target="_blank" rel="noopener">zairabeauty.de</a></li>
+    <li data-bild="dpfkat"><h3>DPF &amp; Kat</h3><p class="ort">Particulate filter cleaning in Geretsried</p><p>The fixed price of €250 is right up front. Plus their own videos from the workshop.</p><img class="flach" src="{{d:weg/tafeln/dpfkat.webp}}" width="1280" height="800" alt="Homepage of DPF &amp; Kat" loading="lazy"><a class="zeile" href="https://www.dpfkat.de" target="_blank" rel="noopener">dpfkat.de</a></li>
+    <li data-bild="tankardar"><h3>TanKarDar</h3><p class="ort">Interior construction in Bornheim</p><p>More than 50 pages in four languages.</p><img class="flach" src="{{d:weg/tafeln/tankardar.webp}}" width="1280" height="800" alt="Homepage of TanKarDar" loading="lazy"><a class="zeile" href="https://tkd-renovieren.de" target="_blank" rel="noopener">tkd-renovieren.de</a></li>
+    <li data-bild="flott"><h3>Flott Umzug</h3><p class="ort">Moving and cleanouts in Bielefeld</p><p>New logo and an inquiry form that takes four steps.</p><img class="flach" src="{{d:weg/tafeln/flott.webp}}" width="1280" height="800" alt="Homepage of Flott Umzug" loading="lazy"><a class="zeile" href="https://umzug-flott.de" target="_blank" rel="noopener">umzug-flott.de</a></li>
+    <li data-bild="iplogistik"><h3>IP Logistik</h3><p class="ort">Contract warehouse work, Gütersloh area</p><p>Companies can send an inquiry here. The TÜV social audit is up front.</p><img class="flach" src="{{d:weg/tafeln/iplogistik.webp}}" width="1280" height="800" alt="Homepage of IP Logistik" loading="lazy"><a class="zeile" href="https://ip-logistikgmbh.de" target="_blank" rel="noopener">ip-logistikgmbh.de</a></li>
+    <li data-bild="mhlogistik"><h3>MH Logistik</h3><p class="ort">Warehouse and logistics staff in Herford</p><p>Companies can request staff and work out their costs right here.</p><img class="flach" src="{{d:weg/tafeln/mhlogistik.webp}}" width="1280" height="800" alt="Homepage of MH Logistik" loading="lazy"><a class="zeile" href="https://mh-logistikgmbh.de" target="_blank" rel="noopener">mh-logistikgmbh.de</a></li>
+    <li data-bild="mrg"><h3>MRG</h3><p class="ort">Contract warehouse work in Hamburg</p><p>Companies can send an inquiry here. The phone number is at the very top.</p><img class="flach" src="{{d:weg/tafeln/mrg.webp}}" width="1280" height="800" alt="Homepage of MRG" loading="lazy"><a class="zeile" href="https://mrg-logistik.de" target="_blank" rel="noopener">mrg-logistik.de</a></li>
+    <li data-bild="olymp"><h3>Olymp</h3><p class="ort">Contract warehouse work in Hamburg</p><p>The newest website. Online since December 2026.</p><img class="flach" src="{{d:weg/tafeln/olymp.webp}}" width="1280" height="800" alt="Homepage of Olymp" loading="lazy"><a class="zeile" href="https://olymp-dienstleistung.de" target="_blank" rel="noopener">olymp-dienstleistung.de</a></li>
+  </ol></article><a id="tafelbild" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" href="https://zairabeauty.de"></a>
+  <div id="waehler" role="group" aria-label="Choose a business"><button type="button" class="schritt" data-schritt="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span>Back</span></button><div id="namen"></div><button type="button" class="schritt" data-schritt="1"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button></div></div></section>
+<section id="preis" data-blick="preis"><div class="fest"><article class="schild"><h2>€1,500 once, no subscription required</h2>
+  <p>That covers 5 to 10 pages. The signs ahead show everything included.</p><p>The care plan for €69 a month is optional.</p>
+  <p class="sterne"><a href="https://maps.google.com/?cid=4512427930786508724" target="_blank" rel="noopener">5.0 out of 5 on Google, 9 reviews</a><small>Source: Google, December 16, 2026. I can’t edit or delete reviews there, and I don’t verify each one individually.</small></p></article></div></section>
+<section id="fahrt" data-blick="fahrt"><div class="fest"><h2 class="amweg">What the price includes</h2>
+  <ul id="drin" class="nur-ton"><li><b>Writing</b> <span>I take care of all the text</span></li><li><b>Web address</b> <span>set up in your name</span></li><li><b>Inquiry form</b> <span>customers write to you directly</span></li><li><b>Google profile</b> <span>your entry on Google Maps</span></li><li><b>1 month of changes</b> <span>to text and images</span></li><li><b>After 30 days</b> <span>I adjust your text</span></li></ul></div></section>
+<section id="kontakt" data-blick="kontakt"><div class="fest"><article class="schild werkstatt"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Zaur Hatuev, web designer from Geretsried" loading="lazy">
+  <div><h2>Want me to build your website?</h2><p>I’m Zaur Hatuev. You talk to the person who builds your website, in English, German or Russian.</p></div>
+  <label class="nochmal"><span>What’s your business called? Then you’ll see the first sketch.</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Huber Painting"></label>
+  <p class="wege"><a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Message me on WhatsApp</a><a class="zeile" href="tel:+491728471641">+49 172 8471641</a><a class="zeile" href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></p></article></div></section>
+<section id="ende">
+  <div class="blatt" id="ablauf"><h2>How you get your website</h2>
+    <ol><li><h3>You get in touch</h3><p>You tell me who should be calling you. We talk by phone or video, or at your place if you’re in Munich or the Bavarian Oberland. The conversation is free. After that you get a written quote with the price and a date. I only start once you say yes.</p></li><li><h3>You see three directions</h3><p>As images, for phone and computer. You pick one and I build it.</p></li><li><h3>You approve it</h3><p>Your website goes online only when you say yes.</p></li><li><h3>I adjust it</h3><p>After 30 days I look at what people search for and change your text to match.</p></li></ol></div>
+  <div class="blatt" id="preise"><h2>What it costs</h2><table>
+    <tr><th scope="row">A website for your business<span>5 to 10 pages, with separate pages for your most important services. It includes the writing, an inquiry form, a Google profile (your entry on Google Maps) and the setup of your web address. You also get one month of changes to text and images, and I adjust the text after 30 days.</span></th><td>€1,500<span>one time</span></td></tr>
+    <tr><th scope="row">More pages or several languages<span>When 10 pages are not enough, for example for many towns or a second language.</span></th><td>Fixed price<span>after we talk</span></td></tr>
+    <tr><th scope="row">Care plan, optional<span>Small changes to text and images, updates and backups, and a monthly check of your Google numbers.</span></th><td>€69<span>a month, cancel anytime</span></td></tr></table>
+    <p class="kleiner"><b>No VAT</b> is added (German small business rule, §&nbsp;19&nbsp;UStG).</p><p class="kleiner"><b>The web address and the website</b> are in your name. You pay the provider directly for the address itself, usually €10 to €15 a&nbsp;year.</p><p class="kleiner"><b>Hosting</b> normally costs nothing for websites of this size. If yours is different, I’ll tell you first.</p><p class="kleiner"><b>The legal notice and privacy policy</b> are built in. You supply the wording, from a legal text generator or a lawyer.</p><p class="kleiner"><b>Changes after the first month</b> are part of the care plan or billed separately, and I tell you the price first.</p><p class="kleiner"><b>What counts as a page?</b> A separate part of the website with its own address. A painter, for example, has a homepage, a page for exteriors, one for interiors and one for contact.</p><a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Message me on WhatsApp</a></div>
+  {{kern:studio}}
+  {{kern:stimmen}}
+  {{kern:vergleich}}
+  {{kern:fragen}}
+  {{kern:seiten}}
+  {{kern:formular}}
+  {{kern:gesichter}}</section>
+</main>
+{{kern:fuss}}
+<nav class="daumen" aria-label="Contact"><a href="tel:+491728471641">Call</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><a href="#preise">€1,500</a></nav>
+<dialog id="menue" aria-label="Menu"><nav><a href="#kunden">Projects</a><a href="#preise">Price</a><a href="#ablauf">Steps</a><a href="#fragen">Questions</a><a href="#kontakt">Contact</a></nav>{{kern:menue}}<p><a href="tel:+491728471641">+49 172 8471641</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="/de" lang="de" hreflang="de" data-sprache>Deutsch</a><a href="/ru" lang="ru" hreflang="ru" data-sprache>Русский</a><b>English</b></p><p class="unten"><button type="button" class="zu">Close</button><button type="button" data-ruhe>Pause motion</button></p></dialog>
+<p id="ansage" class="nur-ton" aria-live="polite"></p><p id="hinweis" role="status"></p>
+{{js}}
+</body>
+</html>

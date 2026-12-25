@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Buehne „Der Weg deines Kunden“, Deutsch. {{…}} setzt buehnen/bauen.mjs ein, siehe buehnen/LIESMICH.md -->
+<!-- fussnote: Karte ©&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Höhen: Mapzen, EU-DEM, erstellt mit Copernicus-Daten und gefördert von der Europäischen Union. Die Landschaft ist ein Modell, die Websites auf der Tafel sind echt. -->
+<!-- teilen: Verschneites Geretsried von oben, auf einem Dach steht die Skizze einer Website -->
+<html class="ohne3d" lang="de" data-strasse="offen" data-teil="start">
+<head>
+{{kopf}}
+<meta name="theme-color" content="#c3d3e8">
+<link rel="preload" href="{{d:schriften/sofia-sans-extra-condensed-latin-wght-normal.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{d:weg/start-breit.webp}}" media="(min-aspect-ratio:19/20)" fetchpriority="high"><link rel="preload" as="image" href="{{d:weg/start-handy.webp}}" media="(max-aspect-ratio:19/20)" fetchpriority="high">
+{{stil}}
+<script>document.documentElement.className='js';try{if(/^#(laden|skizze)=\s*[^|\s]/.test(decodeURIComponent(location.hash)))document.documentElement.dataset.strasse='gebaut'}catch(e){}addEventListener('submit',function(e){if(e.target.id!=='los')return;e.preventDefault();if(!window.laedt)window.frueh=1;document.querySelector('#los button').textContent='Der Räumer kommt'},true)</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div id="buehne" aria-hidden="true"><picture><source media="(min-aspect-ratio:19/20)" srcset="{{d:weg/start-breit.webp}}"><img src="{{d:weg/start-handy.webp}}" alt="" fetchpriority="high"></picture><canvas id="oben"></canvas></div>
+<header class="kopf"><a class="logo" href="#start" aria-label="BrandWerkX, zum Anfang"><img src="{{d:weg/logo.webp}}" width="1298" height="247" alt="BrandWerkX"></a>
+  <nav aria-label="Hauptmenü"><a href="#kunden">Projekte</a><a href="#preise">Preis</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+  <span class="rechts"><span class="sprachen"><b>DE</b><a href="/ru" lang="ru" hreflang="ru" aria-label="RU, по-русски" data-sprache>RU</a><a href="/en" lang="en" hreflang="en" aria-label="EN, in English" data-sprache>EN</a></span><a class="tel" href="tel:+491728471641">0172 8471641</a><a class="wa oben" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="menueknopf" aria-haspopup="dialog">Menü</button></span></header>
+<main id="inhalt">
+<section id="start" data-blick="start" data-jetzt><div class="fest">
+  <div class="titel"><p class="oberzeile">Webdesign aus Geretsried</p><p class="spruch" id="spruch">Dein Betrieb ist gut, nur findet ihn keiner</p>
+    <div class="ich vorher"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Zaur Hatuev"><p>Deine Website ist der Weg zu dir. Ich bin Zaur und baue sie selbst, für 1.500&nbsp;€ mit Texten.</p></div></div>
+  <form id="los" class="leiste vorher" method="dialog" autocomplete="off"><label for="name">Wie heißt dein Betrieb? <span class="dann">Danach siehst du die erste Skizze deiner Website.</span></label>
+    <input id="name" name="name" type="text" maxlength="90" placeholder="Malerei Huber" enterkeyhint="go" autocapitalize="words" spellcheck="false"><button class="knopf vorher" type="submit">Weg freiräumen</button></form>
+  <div id="besprechen" class="schild nachher"><p id="satz">Das ist die erste Skizze deiner Website.</p><canvas id="skizze" width="1280" height="830" role="img" aria-label="Erste Skizze deiner Website"></canvas>
+    <p class="wer"><span id="wer">Dein Betrieb</span><button type="button" id="aendern" aria-expanded="false" aria-controls="angaben">Ändern</button></p>
+    <div class="paar" id="angaben"><label class="nam"><span>Name</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Malerei Huber"></label><label class="gew"><span>Gewerbe</span><select data-art></select></label><label class="ort"><span>Ort</span><input data-ort type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" value="Geretsried"></label></div>
+    <a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">Skizze per WhatsApp besprechen</a>
+    <p class="auch"><a href="tel:+491728471641">Oder anrufen<span>: 0172 8471641</span></a><button type="button" id="teilen">Skizze weiterschicken</button></p></div>
+  <button id="griff" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38V12M13 22 24 11l11 11"/></svg><span>Oder zieh den Weg selbst</span></button>
+  <a id="weiter" class="nachher" href="#netz"><span>Weiter<span class="rest">: So wirst du gesucht</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
+  <button id="kurz" type="button">Überspringen</button><p class="quelle vorher">Geretsried, nachgebaut nach echten Karten. Karte © OpenStreetMap-Mitwirkende</p></div></section>
+<section id="netz" data-blick="netz"><div class="fest"><article class="schild"><h2>Deine wichtigsten Leistungen bekommen eigene Wege</h2>
+  <p><span id="beispiel">Manche suchen nach deinem Beruf, andere nach einer einzelnen Leistung.</span> Darum bekommt jede wichtige Leistung eine eigene Seite. So verstehen Google und ChatGPT, was du machst und wo.</p>
+  <label class="zeigen"><span>Zeig mir die Wege für</span><select data-art></select></label></article></div></section>
+<section id="kunden" data-blick="kunden"><div class="fest"><article id="tafel"><h2><span>Acht Betriebe<span class="rest">, für die ich gebaut habe</span></span><span id="nr" aria-hidden="true">1 von 8</span></h2>
+  <ol>
+    <li data-bild="zaira" data-jetzt><h3>Zaira Beauty</h3><p class="ort">Kosmetikstudio in Geretsried</p><p>Neues Logo. Die Behandlungen stehen mit Preisen da.</p><img class="flach" src="{{d:weg/tafeln/zaira.webp}}" width="1280" height="800" alt="Startseite von Zaira Beauty" loading="lazy"><a class="zeile" href="https://zairabeauty.de" target="_blank" rel="noopener">zairabeauty.de</a></li>
+    <li data-bild="dpfkat"><h3>DPF &amp; Kat</h3><p class="ort">Reinigung von Partikelfiltern in Geretsried</p><p>Der Festpreis von 250&nbsp;€ steht gleich vorn. Dazu eigene Videos aus der Werkstatt.</p><img class="flach" src="{{d:weg/tafeln/dpfkat.webp}}" width="1280" height="800" alt="Startseite von DPF &amp; Kat" loading="lazy"><a class="zeile" href="https://www.dpfkat.de" target="_blank" rel="noopener">dpfkat.de</a></li>
+    <li data-bild="tankardar"><h3>TanKarDar</h3><p class="ort">Innenausbau in Bornheim</p><p>Über 50 Seiten in vier Sprachen.</p><img class="flach" src="{{d:weg/tafeln/tankardar.webp}}" width="1280" height="800" alt="Startseite von TanKarDar" loading="lazy"><a class="zeile" href="https://tkd-renovieren.de" target="_blank" rel="noopener">tkd-renovieren.de</a></li>
+    <li data-bild="flott"><h3>Flott Umzug</h3><p class="ort">Umzug und Entrümpelung in Bielefeld</p><p>Neues Logo und eine Anfrage, die in vier Schritten fertig ist.</p><img class="flach" src="{{d:weg/tafeln/flott.webp}}" width="1280" height="800" alt="Startseite von Flott Umzug" loading="lazy"><a class="zeile" href="https://umzug-flott.de" target="_blank" rel="noopener">umzug-flott.de</a></li>
+    <li data-bild="iplogistik"><h3>IP Logistik</h3><p class="ort">Lagerarbeit im Werkvertrag, Kreis Gütersloh</p><p>Firmen können hier direkt einen Einsatz anfragen. Der Nachweis vom TÜV steht gleich vorn.</p><img class="flach" src="{{d:weg/tafeln/iplogistik.webp}}" width="1280" height="800" alt="Startseite von IP Logistik" loading="lazy"><a class="zeile" href="https://ip-logistikgmbh.de" target="_blank" rel="noopener">ip-logistikgmbh.de</a></li>
+    <li data-bild="mhlogistik"><h3>MH Logistik</h3><p class="ort">Personal für Lager und Logistik in Herford</p><p>Firmen können hier direkt Personal anfragen und ihre Kosten ausrechnen.</p><img class="flach" src="{{d:weg/tafeln/mhlogistik.webp}}" width="1280" height="800" alt="Startseite von MH Logistik" loading="lazy"><a class="zeile" href="https://mh-logistikgmbh.de" target="_blank" rel="noopener">mh-logistikgmbh.de</a></li>
+    <li data-bild="mrg"><h3>MRG</h3><p class="ort">Lagerarbeit im Werkvertrag in Hamburg</p><p>Firmen können hier direkt einen Auftrag anfragen. Die Telefonnummer steht ganz oben.</p><img class="flach" src="{{d:weg/tafeln/mrg.webp}}" width="1280" height="800" alt="Startseite von MRG" loading="lazy"><a class="zeile" href="https://mrg-logistik.de" target="_blank" rel="noopener">mrg-logistik.de</a></li>
+    <li data-bild="olymp"><h3>Olymp</h3><p class="ort">Lagerarbeit im Werkvertrag in Hamburg</p><p>Die neueste Website. Online seit Dezember 2026.</p><img class="flach" src="{{d:weg/tafeln/olymp.webp}}" width="1280" height="800" alt="Startseite von Olymp" loading="lazy"><a class="zeile" href="https://olymp-dienstleistung.de" target="_blank" rel="noopener">olymp-dienstleistung.de</a></li>
+  </ol></article><a id="tafelbild" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" href="https://zairabeauty.de"></a>
+  <div id="waehler" role="group" aria-label="Betrieb auswählen"><button type="button" class="schritt" data-schritt="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span>Zurück</span></button><div id="namen"></div><button type="button" class="schritt" data-schritt="1"><span>Weiter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button></div></div></section>
+<section id="preis" data-blick="preis"><div class="fest"><article class="schild"><h2>1.500&nbsp;€ einmalig, kein Pflichtabo</h2>
+  <p>Das gilt für 5 bis 10 Seiten. Was alles drin ist, steht gleich an den Schildern.</p><p>Die Betreuung für 69&nbsp;€ im Monat ist freiwillig.</p>
+  <p class="sterne"><a href="https://maps.google.com/?cid=4512427930786508724" target="_blank" rel="noopener">5,0 von 5 bei Google, 9 Bewertungen</a><small>Quelle: Google, Stand 16.12.2026. Ich kann dort keine Bewertung ändern oder löschen und prüfe nicht einzeln, wer Kunde war.</small></p></article></div></section>
+<section id="fahrt" data-blick="fahrt"><div class="fest"><h2 class="amweg">Das ist im Preis drin</h2>
+  <ul id="drin" class="nur-ton"><li><b>Texte</b> <span>bekommst du von mir</span></li><li><b>Internetadresse</b> <span>richte ich auf deinen Namen ein</span></li><li><b>Anfrageformular</b> <span>Kunden schreiben dir direkt</span></li><li><b>Google-Profil</b> <span>dein Eintrag auf der Google-Karte</span></li><li><b>1 Monat Änderungen</b> <span>an Texten und Bildern</span></li><li><b>Nach 30 Tagen</b> <span>passe ich die Texte an</span></li></ul></div></section>
+<section id="kontakt" data-blick="kontakt"><div class="fest"><article class="schild werkstatt"><img src="{{d:weg/zaur-portrait-2026.webp}}" width="600" height="750" alt="Zaur Hatuev, Webdesigner aus Geretsried" loading="lazy">
+  <div><h2>Soll ich deine Website bauen?</h2><p>Ich bin Zaur Hatuev. Du sprichst mit dem, der deine Website baut, auf Deutsch, Russisch oder Englisch.</p></div>
+  <label class="nochmal"><span>Wie heißt dein Betrieb? Danach siehst du die erste Skizze.</span><input data-name type="text" maxlength="90" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Malerei Huber"></label>
+  <p class="wege"><a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp schreiben</a><a class="zeile" href="tel:+491728471641">0172 8471641</a><a class="zeile" href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></p></article></div></section>
+<section id="ende">
+  <div class="blatt" id="ablauf"><h2>So kommst du zu deiner Website</h2>
+    <ol><li><h3>Du meldest dich</h3><p>Du erzählst mir, wer dich anrufen soll. Wir reden am Telefon oder per Video, in München und im Oberland auch bei dir im Betrieb. Das Gespräch kostet nichts. Danach bekommst du ein schriftliches Angebot mit Preis und Termin. Erst wenn du zusagst, fange ich an.</p></li><li><h3>Du siehst drei Richtungen</h3><p>Als Bilder, für Handy und Rechner. Du suchst dir eine aus, ich baue sie.</p></li><li><h3>Du gibst frei</h3><p>Online geht deine Website erst, wenn du Ja sagst.</p></li><li><h3>Ich passe an</h3><p>Nach 30 Tagen sehe ich nach, was die Leute suchen, und ändere deine Texte danach.</p></li></ol></div>
+  <div class="blatt" id="preise"><h2>Was es kostet</h2><table>
+    <tr><th scope="row">Website für deinen Betrieb<span>5 bis 10 Seiten mit eigenen Seiten für deine wichtigsten Leistungen. Drin sind Texte, Anfrageformular, Google-Profil (dein Eintrag auf der Google-Karte) und die Einrichtung deiner Internetadresse. Dazu ein Monat Änderungen an Texten und Bildern. Nach 30 Tagen passe ich deine Texte noch einmal an.</span></th><td>1.500&nbsp;€<span>einmalig</span></td></tr>
+    <tr><th scope="row">Mehr Seiten oder mehrere Sprachen<span>Wenn 10 Seiten nicht reichen, zum Beispiel für viele Orte oder eine zweite Sprache.</span></th><td>Festpreis<span>nach dem Gespräch</span></td></tr>
+    <tr><th scope="row">Betreuung, freiwillig<span>Kleine Änderungen an Texten und Bildern, Updates und Sicherungskopien, dazu jeden Monat ein Blick in die Google-Zahlen. <a href="/de/loesungen/website-wartung">Was genau dazugehört</a></span></th><td>69&nbsp;€<span>im Monat, jederzeit kündbar</span></td></tr></table>
+    <p class="kleiner"><b>Umsatzsteuer</b> kommt nicht dazu (Kleinunternehmer, §&nbsp;19&nbsp;UStG).</p><p class="kleiner"><b>Die Internetadresse</b> selbst bezahlst du direkt beim Anbieter, meist 10&nbsp;bis 15&nbsp;€ im Jahr.</p><p class="kleiner"><b>Der Speicherplatz im Internet (Hosting)</b> kostet bei Websites dieser Größe normalerweise nichts, sonst sage ich es dir vorher.</p><p class="kleiner"><b>Impressum und Datenschutzerklärung</b> baue ich ein, den Wortlaut brauche ich von dir, aus einem Generator im Internet oder vom Anwalt.</p><p class="kleiner"><b>Änderungen nach dem ersten Monat</b> mache ich in der Betreuung oder nach Aufwand, den Preis sage ich dir vorher.</p><p class="kleiner"><b>Was ist eine Seite?</b> Ein eigener Bereich mit eigener Adresse. Ein Maler hat zum Beispiel eine Startseite, eine Seite für Fassaden, eine für Innenräume und eine für den Kontakt.</p><p class="kleiner"><b>Alle Kosten im Monat und im Jahr</b>, mit drei Beispielen zum Nachrechnen: <a href="/de/webdesign/website-kosten">Was kostet eine Website?</a></p><a class="knopf wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp schreiben</a></div>
+  {{kern:studio}}
+  {{kern:stimmen}}
+  {{kern:vergleich}}
+  {{kern:fragen}}
+  {{kern:seiten}}
+  {{kern:formular}}
+  {{kern:gesichter}}</section>
+</main>
+{{kern:fuss}}
+<nav class="daumen" aria-label="Kontakt"><a href="tel:+491728471641">Anrufen</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a><a href="#preise">1.500&nbsp;€</a></nav>
+<dialog id="menue" aria-label="Menü"><nav><a href="#kunden">Projekte</a><a href="#preise">Preis</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>{{kern:menue}}<p><a href="tel:+491728471641">0172 8471641</a><a class="wa" href="https://wa.me/491728471641" target="_blank" rel="noopener">WhatsApp</a></p><p><b>Deutsch</b><a href="/ru" lang="ru" hreflang="ru" data-sprache>Русский</a><a href="/en" lang="en" hreflang="en" data-sprache>English</a></p><p class="unten"><button type="button" class="zu">Schließen</button><button type="button" data-ruhe>Bewegung anhalten</button></p></dialog>
+<p id="ansage" class="nur-ton" aria-live="polite"></p><p id="hinweis" role="status"></p>
+{{js}}
+</body>
+</html>

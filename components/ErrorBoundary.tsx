@@ -35,43 +35,11 @@ export default class ErrorBoundary extends Component<Props, State> {
       if (this.props.fallback) return this.props.fallback;
 
       return (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            minHeight: 200,
-            background: "#0a0a0a",
-            border: "1px solid #1a1a1a",
-            borderRadius: 12,
-            padding: 24,
-            textAlign: "center",
-            fontFamily: "system-ui, sans-serif",
-          }}
-        >
-          <div>
-            <div style={{ fontSize: 28, marginBottom: 12 }}>⚠️</div>
-            <p style={{ color: "#666", fontSize: 14, margin: "0 0 8px" }}>
-              {this.props.label
-                ? `„${this.props.label}" konnte nicht geladen werden.`
-                : "Ein Fehler ist aufgetreten."}
-            </p>
-            <button
-              onClick={() => this.setState({ hasError: false, message: "" })}
-              style={{
-                marginTop: 12,
-                background: "#111",
-                border: "1px solid #333",
-                borderRadius: 8,
-                padding: "7px 18px",
-                color: "#aaa",
-                fontSize: 13,
-                cursor: "pointer",
-              }}
-            >
-              Nochmal versuchen
-            </button>
-          </div>
+        <div className="v3-wrap" role="alert" style={{ paddingTop: 48, paddingBottom: 48 }}>
+          <p>{this.props.label ? `„${this.props.label}“ konnte nicht geladen werden.` : "Hier ist etwas schiefgegangen."}</p>
+          <button type="button" className="v3-btn v3-btn-accent" style={{ marginTop: 18 }} onClick={() => this.setState({ hasError: false, message: "" })}>
+            Noch einmal versuchen
+          </button>
         </div>
       );
     }

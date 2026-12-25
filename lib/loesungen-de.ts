@@ -21,10 +21,10 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "KI · Erreichbarkeit",
     h1: "KI-Telefonassistent für Betriebe, die nicht immer rangehen können",
     intro:
-      "Ein KI-Telefonassistent nimmt Anrufe an, wenn du auf der Baustelle, unter dem Auto oder mitten im Umzug bist. Er fragt ab, was du für den Auftrag brauchst, und schickt dir eine Notiz per E-Mail oder, wenn du willst, per Telegram. Die Einrichtung kostet ab 490 €, Betrieb und Betreuung ab 99 € im Monat.",
+      "Ein KI-Telefonassistent nimmt Anrufe an, wenn du auf der Baustelle, unter dem Auto oder mitten im Umzug bist. Er fragt ab, was du für den Auftrag brauchst, und schickt dir eine Notiz per E-Mail oder, wenn du willst, per Telegram. Die Einrichtung kostet ab 490\u00a0€, Betrieb und Betreuung ab 99\u00a0€ im Monat.",
     preise: [
-      { betrag: "ab 490 €", wofuer: "Einrichtung, einmalig" },
-      { betrag: "ab 99 € im Monat", wofuer: "Betrieb und Betreuung, Minutenkontingent nach Absprache" },
+      { betrag: "ab 490\u00a0€", wofuer: "Einrichtung, einmalig" },
+      { betrag: "ab 99\u00a0€ im Monat", wofuer: "Betrieb und Betreuung, Minutenkontingent nach Absprache" },
     ],
     fuer: ["Handwerksbetriebe", "Kfz-Werkstätten", "Umzugsunternehmen", "Hausverwaltungen", "Bestatter", "Tierarztpraxen"],
     sections: [
@@ -40,7 +40,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         title: "Wie ich das umsetze",
-        text: "Ich baue keine eigene Sprachplattform. Ich richte den Assistenten auf einer Plattform mit Servern in der EU ein, schreibe die Gesprächsführung für deinen Betrieb und betreue ihn danach. In den ersten Wochen lese ich die Gesprächszusammenfassungen mit und bessere nach, wo der Assistent falsch abbiegt. Für Störungen am Tag ist zusätzlich der Support der Plattform da, und die Rufumleitung auf dein Handy gehört zu jedem Paket.",
+        text: "Ich baue keine eigene Sprachplattform. Ich richte den Assistenten auf einer Plattform mit Servern in der EU ein, schreibe die Gesprächsführung für deinen Betrieb und betreue ihn danach. In den ersten Wochen lese ich die Gesprächszusammenfassungen mit und bessere nach, wo der Assistent falsch abbiegt. Bei Störungen hilft zusätzlich der Support der Plattform, und die Rufumleitung auf dein Handy greift weiter. Sie gehört zu jedem Paket.",
       },
       {
         title: "Was er nicht tut",
@@ -69,7 +69,7 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet ein KI-Telefonassistent?",
-        a: "Bei mir kostet die Einrichtung ab 490 € einmalig, Betrieb und Betreuung ab 99 € im Monat. Wie viele Gesprächsminuten im Monat enthalten sind, legen wir vorher fest. Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus, die Preise sind Endpreise.",
+        a: "Bei mir kostet die Einrichtung ab 490\u00a0€ einmalig, Betrieb und Betreuung ab 99\u00a0€ im Monat. Wie viele Gesprächsminuten im Monat enthalten sind, legen wir vorher fest. Als Kleinunternehmer nach §\u00a019\u00a0UStG weise ich keine Umsatzsteuer aus, die Preise sind Endpreise.",
       },
       {
         q: "Ist ein KI-Telefonassistent DSGVO-konform?",
@@ -96,8 +96,8 @@ export const loesungenDe: Loesung[] = [
         a: "Nein. Ich richte nur Assistenten für eingehende Anrufe ein. Ausgehende Anrufe mit KI-Stimme biete ich nicht an.",
       },
       {
-        q: "Wer hilft, wenn tagsüber etwas nicht funktioniert?",
-        a: "Für Störungen am Tag ist der Support der Plattform da, und die Rufumleitung auf dein Handy greift weiter. Änderungen am Assistenten erledige ich meist am selben Abend oder am nächsten Werktag. Die Reaktionszeit halten wir im Angebot schriftlich fest.",
+        q: "Wer hilft, wenn etwas nicht funktioniert?",
+        a: "Ich kümmere mich darum. Bei Störungen hilft zusätzlich der Support der Plattform, und die Rufumleitung auf dein Handy greift weiter. Änderungen am Assistenten erledige ich meist innerhalb eines Werktags. Die Reaktionszeit halten wir im Angebot schriftlich fest.",
       },
     ],
     related: ["ki-chatbot", "buero-automatisierung", "google-profil"],
@@ -115,10 +115,10 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "KI · Erreichbarkeit",
     h1: "KI-Chatbot für die Website, der aus deinen eigenen Inhalten antwortet",
     intro:
-      "Ein KI-Chatbot beantwortet auf deiner Website die Fragen, die Kunden immer wieder stellen: Leistungen, Ablauf, Einzugsgebiet, Öffnungszeiten. Er antwortet aus Inhalten, die du geprüft hast, nimmt Anfragen auf und schickt sie dir per E-Mail oder, wenn du willst, per Telegram. Die Einrichtung kostet ab 500 €, Betrieb und Pflege der Wissensbasis ab 29 € im Monat.",
+      "Ein KI-Chatbot beantwortet auf deiner Website die Fragen, die Kunden immer wieder stellen: Leistungen, Ablauf, Einzugsgebiet, Öffnungszeiten. Er antwortet aus Inhalten, die du geprüft hast, nimmt Anfragen auf und schickt sie dir per E-Mail oder, wenn du willst, per Telegram. Die Einrichtung kostet ab 500\u00a0€, Betrieb und Pflege der Wissensbasis ab 29\u00a0€ im Monat.",
     preise: [
-      { betrag: "ab 500 €", wofuer: "Einrichtung, einmalig" },
-      { betrag: "ab 29 € im Monat", wofuer: "Betrieb und Pflege der Wissensbasis" },
+      { betrag: "ab 500\u00a0€", wofuer: "Einrichtung, einmalig" },
+      { betrag: "ab 29\u00a0€ im Monat", wofuer: "Betrieb und Pflege der Wissensbasis" },
     ],
     fuer: ["Handwerksbetriebe", "Kosmetik- und Beautystudios", "Umzugsunternehmen", "Kfz-Werkstätten", "Dienstleister mit vielen Standardfragen"],
     sections: [
@@ -147,7 +147,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         title: "Auch auf WhatsApp, mit klaren Regeln",
-        text: "Seit dem 15. Januar 2026 verbietet WhatsApp allgemeine KI-Assistenten. Firmeneigene Service-Bots bleiben erlaubt, etwa für Terminbestätigungen, Statusmeldungen wie „Dein Auto ist fertig“ oder die Erinnerung an den Umzugstermin. Meta berechnet für solche Nachrichten Gebühren, die ich zum Einkaufspreis weitergebe. Ein WhatsApp-Bot lohnt sich, wenn dein Betrieb wirklich viele Nachrichten verschickt. Meta kann Preise und Regeln jederzeit ändern.",
+        text: "Firmeneigene Service-Bots sind bei WhatsApp erlaubt, etwa für Terminbestätigungen, Statusmeldungen wie „Dein Auto ist fertig“ oder die Erinnerung an den Umzugstermin. Meta berechnet für solche Nachrichten Gebühren, die ich zum Einkaufspreis weitergebe. Ein WhatsApp-Bot lohnt sich, wenn dein Betrieb wirklich viele Nachrichten verschickt. Meta kann Preise und Regeln jederzeit ändern.",
       },
     ],
     ablauf: [
@@ -159,7 +159,7 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet ein KI-Chatbot für die Website?",
-        a: "Bei mir kostet die Einrichtung ab 500 € einmalig, Betrieb und Pflege der Wissensbasis ab 29 € im Monat. Der genaue Preis hängt davon ab, wie viele Inhalte der Bot kennen soll und wohin die Anfragen gehen. Die Preise sind Endpreise nach § 19 UStG.",
+        a: "Bei mir kostet die Einrichtung ab 500\u00a0€ einmalig, Betrieb und Pflege der Wissensbasis ab 29\u00a0€ im Monat. Der genaue Preis hängt davon ab, wie viele Inhalte der Bot kennen soll und wohin die Anfragen gehen. Die Preise sind Endpreise nach §\u00a019\u00a0UStG.",
       },
       {
         q: "Ist ein Chatbot auf der Website DSGVO-konform?",
@@ -179,11 +179,11 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Kann der Chatbot auch auf WhatsApp antworten?",
-        a: "Ja, als Service-Bot für deinen Betrieb. Seit dem 15. Januar 2026 verbietet WhatsApp allgemeine KI-Assistenten, firmeneigene Service-Bots für Termine, Status und Fragen zu deinem Angebot bleiben aber erlaubt. Dazu kommen die Nachrichtengebühren von Meta, die ich zum Einkaufspreis weitergebe.",
+        a: "Ja, als Service-Bot für deinen Betrieb: Termine, Status und Fragen zu deinem Angebot. Das ist bei WhatsApp erlaubt. Dazu kommen die Nachrichtengebühren von Meta, die ich zum Einkaufspreis weitergebe.",
       },
       {
         q: "Wie viel Pflege braucht ein Chatbot?",
-        a: "Wenig, wenn die Inhalte sauber sind. Die Pflege der Wissensbasis steckt im Monatspreis, in einem Umfang, den wir vorher festlegen. Neue Preise, Leistungen oder Öffnungszeiten schickst du mir, ich trage sie ein.",
+        a: "Wenig, wenn die Inhalte stimmen. Die Pflege der Wissensbasis steckt im Monatspreis, in einem Umfang, den wir vorher festlegen. Neue Preise, Leistungen oder Öffnungszeiten schickst du mir, ich trage sie ein.",
       },
     ],
     related: ["ki-telefon", "website-betreuung", "buero-automatisierung"],
@@ -203,10 +203,10 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "Personal · Recruiting",
     h1: "Mitarbeiter finden mit Karriereseite und Kurzbewerbung",
     intro:
-      "Das Recruiting-Paket bringt deine offenen Stellen auf eine eigene Karriereseite, mit Kurzbewerbung in 60 Sekunden und ohne Lebenslauf. Jede Bewerbung kommt sofort per E-Mail bei dir an, auf Wunsch auch per Telegram, der Bewerber bekommt automatisch eine Antwort. Das Paket gibt es zum Festpreis ab 990 €, die Pflege der Stellen optional ab 49 € im Monat.",
+      "Das Recruiting-Paket bringt deine offenen Stellen auf eine eigene Karriereseite, mit Kurzbewerbung in 60 Sekunden und ohne Lebenslauf. Jede Bewerbung kommt sofort per E-Mail bei dir an, auf Wunsch auch per Telegram. Der Bewerber bekommt automatisch eine Antwort. Das Paket gibt es zum Festpreis ab 990\u00a0€, die Pflege der Stellen optional ab 49\u00a0€ im Monat.",
     preise: [
-      { betrag: "ab 990 €", wofuer: "Recruiting-Paket, einmalig" },
-      { betrag: "ab 49 € im Monat", wofuer: "Pflege der Stellen, optional" },
+      { betrag: "ab 990\u00a0€", wofuer: "Recruiting-Paket, einmalig" },
+      { betrag: "ab 49\u00a0€ im Monat", wofuer: "Pflege der Stellen, optional" },
     ],
     fuer: ["Logistik und Transport", "Zeitarbeit und Personaldienstleister", "Handwerksbetriebe", "Ambulante Pflegedienste", "Praxis- und Kanzleiteams"],
     sections: [
@@ -223,7 +223,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         title: "Optional: Pflege der Stellen",
-        text: "Ab 49 € im Monat halte ich deine Stellen aktuell, stelle sie als Gratisanzeige bei Indeed und in der Jobbörse der Bundesagentur für Arbeit ein und schicke dir einmal im Monat einen kurzen Bericht zu den Bewerbungen. Das Werbebudget für bezahlte Anzeigen läuft immer über dein eigenes Konto.",
+        text: "Ab 49\u00a0€ im Monat halte ich deine Stellen aktuell, stelle sie als Gratisanzeige bei Indeed und in der Jobbörse der Bundesagentur für Arbeit ein und schicke dir einmal im Monat einen kurzen Bericht zu den Bewerbungen. Das Werbebudget für bezahlte Anzeigen läuft immer über dein eigenes Konto.",
       },
       {
         title: "Daten und Regeln",
@@ -248,7 +248,7 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet ein Recruiting-Paket?",
-        a: "Bei mir kostet das Recruiting-Paket ab 990 € einmalig zum Festpreis. Die Pflege der Stellen ist optional und kostet ab 49 € im Monat. Schaltest du bezahlte Anzeigen, kommt das Werbebudget dazu, und es läuft über dein eigenes Konto.",
+        a: "Bei mir kostet das Recruiting-Paket ab 990\u00a0€ einmalig zum Festpreis. Die Pflege der Stellen ist optional und kostet ab 49\u00a0€ im Monat. Schaltest du bezahlte Anzeigen, kommt das Werbebudget dazu, und es läuft über dein eigenes Konto.",
       },
       {
         q: "Wie finde ich als kleiner Betrieb Mitarbeiter?",
@@ -295,7 +295,7 @@ export const loesungenDe: Loesung[] = [
       "Eine Web-App ersetzt Zettel, Excel-Listen und Messenger-Gruppen durch einen klaren Ablauf, der auf jedem Handy läuft. Ich baue sie für kleine Betriebe, bei denen Standardsoftware nicht passt, zum schriftlichen Festpreis nach einem kostenlosen Erstgespräch. In Bayern kann der Digitalbonus bis zur Hälfte der Kosten übernehmen, wenn die Voraussetzungen erfüllt sind.",
     preise: [
       { betrag: "Festpreis nach Erstgespräch", wofuer: "schriftlich vereinbart, bevor es losgeht; der Umfang bestimmt den Preis" },
-      { betrag: "bis 50 % Zuschuss", wofuer: "über den Digitalbonus Bayern, wenn die Voraussetzungen erfüllt sind" },
+      { betrag: "bis 50\u00a0% Zuschuss", wofuer: "über den Digitalbonus Bayern, wenn die Voraussetzungen erfüllt sind" },
     ],
     fuer: ["Umzug und Logistik", "Handwerksbetriebe", "Reinigung und Hausmeisterdienste", "Zeitarbeitsfirmen", "Reparatur- und Aufbereitungsbetriebe", "Studios und lokale Händler"],
     sections: [
@@ -318,8 +318,8 @@ export const loesungenDe: Loesung[] = [
       {
         title: "Digitalbonus Bayern: So klappt die Förderung",
         bullets: [
-          "Der Digitalbonus übernimmt 50 % der förderfähigen Kosten, höchstens 7.500 €, bei Projekten ab 4.000 € (Stand Oktober 2026).",
-          "Antragsberechtigt sind gewerbliche Firmen mit weniger als 50 Beschäftigten und Betriebsstätte in Bayern. Freie Berufe und Arztpraxen sind ausgeschlossen.",
+          "Der Digitalbonus übernimmt 50\u00a0% der förderfähigen Kosten, höchstens 7.500\u00a0€, bei Projekten ab 4.000\u00a0€ (Stand Oktober 2026).",
+          "Antragsberechtigt sind gewerbliche Firmen mit Betriebsstätte in Bayern, weniger als 50 Beschäftigten und höchstens 10\u00a0Mio.\u00a0€ Jahresumsatz oder Bilanzsumme. Freie Berufe und Arztpraxen sind ausgeschlossen.",
           "Den Antrag stellt dein Betrieb selbst über das ELSTER-Unternehmenskonto, bevor etwas beauftragt wird. Schon ein mündlicher Auftrag gilt als Projektbeginn.",
           "Die Mittel werden in monatlichen Runden freigegeben. Normale Websites ohne tiefe Einbindung in deine Abläufe fördert das Programm nicht.",
           "Mein Angebot listet Entwicklung, Einführung, Schulung und Betrieb getrennt auf. Ob dein Projekt gefördert wird, entscheidet die Förderstelle.",
@@ -328,7 +328,7 @@ export const loesungenDe: Loesung[] = [
       {
         title: "Was du bekommst und was nicht",
         bullets: [
-          "Nach Bezahlung der Schlussrechnung darfst du den Code uneingeschränkt nutzen, und es gibt keine Plattformgebühr pro Nutzer. Die Übergabe des Quellcodes steht im Vertrag. Allgemeine Bausteine, die ich auch für andere Kunden einsetze, bleiben davon unberührt.",
+          "Nach Bezahlung der Schlussrechnung darfst du den Code uneingeschränkt nutzen, und es gibt keine Plattformgebühr pro Nutzer. Die Übergabe des Quellcodes steht im Vertrag. Allgemeine Bausteine, die ich auch für andere Kunden einsetze, gehören weiter mir.",
           "Code, Hosting und Konten laufen auf deinen Namen, dazu bekommst du eine Übergabe-Doku.",
           "Verarbeitet die App personenbezogene Daten, liegen sie auf Servern in der EU, und wir schließen einen Auftragsverarbeitungsvertrag (AVV).",
           "Vor dem Start prüfe ich Login, Rechte und Zugriffsregeln und lasse automatische Prüfprogramme über Code und Bibliotheken laufen.",
@@ -346,7 +346,7 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet es, eine Web-App entwickeln zu lassen?",
-        a: "Das hängt vom Umfang ab, also davon, wie viele Abläufe, Nutzer und Schnittstellen die App braucht. Nach einem kostenlosen Erstgespräch bekommst du einen schriftlichen Festpreis, bevor irgendetwas beginnt, einschließlich der laufenden Kosten für Betrieb und Sicherheit. In Bayern kann der Digitalbonus 50 % der förderfähigen Kosten übernehmen, höchstens 7.500 €.",
+        a: "Das hängt vom Umfang ab, also davon, wie viele Abläufe, Nutzer und Schnittstellen die App braucht. Nach einem kostenlosen Erstgespräch bekommst du einen schriftlichen Festpreis, bevor irgendetwas beginnt, einschließlich der laufenden Kosten für Betrieb und Sicherheit. In Bayern kann der Digitalbonus 50\u00a0% der förderfähigen Kosten übernehmen, höchstens 7.500\u00a0€.",
       },
       {
         q: "Was ist der Unterschied zwischen Web-App und App aus dem App Store?",
@@ -354,7 +354,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Wird eine Web-App über den Digitalbonus Bayern gefördert?",
-        a: "Ja, wenn Betrieb und Projekt die Voraussetzungen erfüllen. Antragsberechtigt sind gewerbliche Firmen mit weniger als 50 Beschäftigten und Betriebsstätte in Bayern. Der Zuschuss beträgt 50 % der förderfähigen Kosten, höchstens 7.500 €, bei Projekten ab 4.000 € (Stand Oktober 2026). Den Antrag stellst du selbst über dein ELSTER-Unternehmenskonto, bevor du etwas beauftragst.",
+        a: "Ja, wenn Betrieb und Projekt die Voraussetzungen erfüllen. Antragsberechtigt sind gewerbliche Firmen mit Betriebsstätte in Bayern, weniger als 50 Beschäftigten und höchstens 10\u00a0Mio.\u00a0€ Jahresumsatz oder Bilanzsumme. Der Zuschuss beträgt 50\u00a0% der förderfähigen Kosten, höchstens 7.500\u00a0€, bei Projekten ab 4.000\u00a0€ (Stand Oktober 2026). Den Antrag stellst du selbst über dein ELSTER-Unternehmenskonto, bevor du etwas beauftragst.",
       },
       {
         q: "Gehört mir der Code der Web-App?",
@@ -362,7 +362,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Warum keine No-Code-Lösung?",
-        a: "Weil du dort oft pro Nutzer Plattformgebühren zahlst und die App an die Plattform gebunden bleibt. Bei mir gehört der Code dir. Für sehr einfache Abläufe kann No-Code trotzdem reichen, das sage ich dir im Erstgespräch ehrlich.",
+        a: "Weil du dort oft pro Nutzer Plattformgebühren zahlst und die App an die Plattform gebunden bleibt. Bei mir darfst du den Code nach Bezahlung der Schlussrechnung uneingeschränkt nutzen und von anderen weiterentwickeln lassen. Für sehr einfache Abläufe kann No-Code trotzdem reichen, das sage ich dir im Erstgespräch.",
       },
       {
         q: "Wie sicher ist eine Web-App für meinen Betrieb?",
@@ -424,7 +424,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         title: "Betrieb und Überwachung",
-        text: "Automationen fallen meist dann aus, wenn ein Anbieter seine Schnittstelle ändert. Deshalb überwache ich jeden Ablauf und bekomme bei einem Fehler sofort eine Meldung. Mit der monatlichen Betreuung halte ich die Abläufe in Gang und repariere sie, wenn etwas nicht mehr funktioniert. Um Fehler kümmere ich mich meist am selben Abend oder am nächsten Werktag.",
+        text: "Automationen fallen meist dann aus, wenn ein Anbieter seine Schnittstelle ändert. Deshalb überwache ich jeden Ablauf und bekomme bei einem Fehler sofort eine Meldung. Mit der monatlichen Betreuung halte ich die Abläufe in Gang und repariere sie, wenn etwas nicht mehr funktioniert. Um Fehler kümmere ich mich meist innerhalb eines Werktags.",
       },
     ],
     ablauf: [
@@ -456,7 +456,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Was passiert, wenn eine Automation ausfällt?",
-        a: "Dann bekomme ich eine Fehlermeldung und kümmere mich meist am selben Abend oder am nächsten Werktag darum. Automationen fallen meist dann aus, wenn ein Anbieter seine Schnittstelle ändert. Deshalb gehört die Überwachung zum Monatspreis.",
+        a: "Dann bekomme ich eine Fehlermeldung und kümmere mich meist innerhalb eines Werktags darum. Automationen fallen meist dann aus, wenn ein Anbieter seine Schnittstelle ändert. Deshalb gehört die Überwachung zum Monatspreis.",
       },
       {
         q: "Brauche ich Telegram für den Büro-Assistenten?",
@@ -478,15 +478,15 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "Büro · E-Rechnung",
     h1: "E-Rechnung einrichten, bevor die Pflicht greift",
     intro:
-      "Ab 2027 müssen größere Betriebe E-Rechnungen ausstellen, ab 2028 alle übrigen außer Kleinunternehmern. Ich richte dir das passende Programm ein, lege Vorlagen und Stammdaten an und teste den Versand an deinen Steuerberater und an Kunden. Die Einrichtung kostet ab 300 € pauschal.",
-    preise: [{ betrag: "ab 300 €", wofuer: "Einrichtung pauschal" }],
+      "Firmen mit mehr als 800.000\u00a0€ Vorjahresumsatz müssen ab dem 1. Januar 2027 E-Rechnungen ausstellen, alle übrigen außer Kleinunternehmern ab dem 1. Januar 2028. Ich richte dir das passende Programm ein, lege Vorlagen und Stammdaten an und teste den Versand an deinen Steuerberater und an Kunden. Die Einrichtung kostet ab 300\u00a0€ pauschal.",
+    preise: [{ betrag: "ab 300\u00a0€", wofuer: "Einrichtung pauschal" }],
     fuer: ["Firmen mit Geschäftskunden", "Handwerksbetriebe", "Logistik und Transport", "Dienstleister", "Büros und Agenturen"],
     sections: [
       {
         title: "Die Fristen im Überblick",
         bullets: [
           "Seit 1. Januar 2025: Alle Firmen müssen E-Rechnungen empfangen können. Ein E-Mail-Postfach reicht dafür.",
-          "Ab 1. Januar 2027: E-Rechnungen ausstellen müssen Firmen mit mehr als 800.000 € Umsatz im Vorjahr.",
+          "Ab 1. Januar 2027: E-Rechnungen ausstellen müssen Firmen mit mehr als 800.000\u00a0€ Umsatz im Vorjahr.",
           "Ab 1. Januar 2028: Die Pflicht gilt für alle übrigen Firmen, Kleinunternehmer sind ausgenommen.",
           "Es geht um Rechnungen an Firmenkunden. Ob und ab wann dein Betrieb betroffen ist, klärt dein Steuerberater.",
         ],
@@ -502,23 +502,23 @@ export const loesungenDe: Loesung[] = [
       },
       {
         title: "Was ich nicht mache",
-        text: "Ich beurteile nicht, ob dein Umsatz über 800.000 € liegt oder ab wann die Pflicht für dich gilt, und ich mache keine Aussage zur Vorsteuer. Das klärt dein Steuerberater. Ich kümmere mich um die Technik, damit der Versand klappt, wenn es so weit ist. Über den Digitalbonus Bayern ist die reine Umstellung nicht förderbar, weil das Programm gesetzlich vorgeschriebene Maßnahmen ausschließt.",
+        text: "Ich beurteile nicht, ob dein Umsatz über 800.000\u00a0€ liegt oder ab wann die Pflicht für dich gilt, und ich mache keine Aussage zur Vorsteuer. Das klärt dein Steuerberater. Ich kümmere mich um die Technik, damit der Versand klappt, wenn es so weit ist. Über den Digitalbonus Bayern ist die reine Umstellung nicht förderbar, weil das Programm gesetzlich vorgeschriebene Maßnahmen ausschließt.",
       },
     ],
     ablauf: [
       "Kurzes Gespräch: Wir klären, wie du heute Rechnungen schreibst und was dein Steuerberater nutzt.",
       "Einrichtung: Ich richte Programm, Vorlagen und Stammdaten ein.",
-      "Testversand: Eine Probe-Rechnung geht an dich selbst und an deinen Steuerberater.",
+      "Testversand: Eine Proberechnung geht an dich selbst und an deinen Steuerberater.",
       "Einweisung: Ich zeige dir, wie du Rechnungen selbst erstellst.",
     ],
     faqs: [
       {
         q: "Was kostet es, die E-Rechnung einrichten zu lassen?",
-        a: "Bei mir kostet die Einrichtung ab 300 € pauschal. Dazu kommt das Rechnungsprogramm, das je nach Anbieter rund 8 bis 35 € im Monat kostet und das du direkt beim Anbieter zahlst. Meine Preise sind Endpreise nach § 19 UStG.",
+        a: "Bei mir kostet die Einrichtung ab 300\u00a0€ pauschal. Dazu kommt das Rechnungsprogramm, das je nach Anbieter rund 8 bis 35\u00a0€ im Monat kostet und das du direkt beim Anbieter zahlst. Meine Preise sind Endpreise nach §\u00a019\u00a0UStG.",
       },
       {
         q: "Ab wann ist die E-Rechnung Pflicht?",
-        a: "Seit dem 1. Januar 2025 müssen alle Firmen E-Rechnungen empfangen können. Ab dem 1. Januar 2027 müssen Firmen mit mehr als 800.000 € Vorjahresumsatz sie auch ausstellen, ab dem 1. Januar 2028 alle übrigen außer Kleinunternehmern. Was genau für deinen Betrieb gilt, klärt dein Steuerberater.",
+        a: "Seit dem 1. Januar 2025 müssen alle Firmen E-Rechnungen empfangen können. Ab dem 1. Januar 2027 müssen Firmen mit mehr als 800.000\u00a0€ Vorjahresumsatz sie auch ausstellen, ab dem 1. Januar 2028 alle übrigen außer Kleinunternehmern. Was genau für deinen Betrieb gilt, klärt dein Steuerberater.",
       },
       {
         q: "Reicht ein E-Mail-Postfach für den Empfang von E-Rechnungen?",
@@ -530,7 +530,7 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Welches Programm brauche ich für die E-Rechnung?",
-        a: "Das hängt davon ab, wie viele Rechnungen du schreibst und womit dein Steuerberater arbeitet. Ich wähle mit dir einen passenden Tarif und stimme ihn mit deinem Steuerberater ab. Viele Programme kosten rund 8 bis 35 € im Monat.",
+        a: "Das hängt davon ab, wie viele Rechnungen du schreibst und womit dein Steuerberater arbeitet. Ich wähle mit dir einen passenden Tarif und stimme ihn mit deinem Steuerberater ab. Viele Programme kosten rund 8 bis 35\u00a0€ im Monat.",
       },
       {
         q: "Wird die Umstellung auf die E-Rechnung gefördert?",
@@ -554,29 +554,29 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "Sichtbarkeit · Google",
     h1: "Google-Unternehmensprofil einrichten und Bewertungen pflegen",
     intro:
-      "Dein Google-Unternehmensprofil zeigt Kunden in der Google-Suche und in Google Maps Adresse, Öffnungszeiten, Fotos und Bewertungen. Ich richte es für 149 € ein, pflege Profil und Bewertungen ab 49 € im Monat und liefere dir ein Bewertungs-Kit mit NFC- und QR-Aufsteller ab 99 €. Alles nach den Regeln von Google.",
+      "Dein Google-Unternehmensprofil zeigt Kunden in der Google-Suche und in Google Maps Adresse, Öffnungszeiten, Fotos und Bewertungen. Ich richte es für 149\u00a0€ ein, pflege Profil und Bewertungen ab 49\u00a0€ im Monat und liefere dir ein Bewertungs-Kit mit NFC- und QR-Aufsteller ab 99\u00a0€. Alles nach den Regeln von Google.",
     preise: [
-      { betrag: "149 €", wofuer: "Google-Unternehmensprofil einrichten, einmalig" },
-      { betrag: "ab 49 € im Monat", wofuer: "Profil- und Bewertungspflege" },
-      { betrag: "ab 99 €", wofuer: "Bewertungs-Kit mit NFC- und QR-Aufsteller" },
+      { betrag: "149\u00a0€", wofuer: "Google-Unternehmensprofil einrichten, einmalig" },
+      { betrag: "ab 49\u00a0€ im Monat", wofuer: "Profil- und Bewertungspflege" },
+      { betrag: "ab 99\u00a0€", wofuer: "Bewertungs-Kit mit NFC- und QR-Aufsteller" },
     ],
     fuer: ["Umzugsunternehmen", "Kosmetik- und Beautystudios", "Kfz-Werkstätten", "Handwerksbetriebe", "Lokale Dienstleister"],
     sections: [
       {
-        title: "Einrichtung für 149 €",
-        text: "Ich lege das Profil an oder räume ein bestehendes auf, trage Leistungen, Fotos und Öffnungszeiten ein und helfe bei der Verifizierung. Google verlangt für ein Profil einen echten Kundenkontakt, das prüfen wir vorab. Für mehrere Betriebe habe ich das schon gemacht.",
+        title: "Einrichtung für 149\u00a0€",
+        text: "Ich lege das Profil an oder räume ein bestehendes auf, trage Leistungen, Fotos und Öffnungszeiten ein und helfe bei der Verifizierung. Google verlangt für ein Profil einen echten Kundenkontakt, das prüfen wir vorab. Für mehrere Betriebe habe ich das schon gemacht. Baust du deine Website mit mir, ist die Einrichtung im Festpreis schon drin.",
       },
       {
-        title: "Pflege ab 49 € im Monat",
+        title: "Pflege ab 49\u00a0€ im Monat",
         bullets: [
           "2 bis 4 Beiträge im Monat zu Leistungen, Aktionen oder Einsätzen.",
           "Antworten auf alle Bewertungen, in der Regel innerhalb von 1 bis 2 Werktagen, persönlich statt aus der Schablone.",
-          "Neue Fotos jedes Quartal, aus deinen Bildern oder bei einem Termin vor Ort.",
+          "Neue Fotos jedes Quartal, aus deinen Bildern oder, im Raum München und im Oberland, bei einem Termin vor Ort.",
           "Öffnungszeiten und Leistungen immer aktuell, auch an Feiertagen.",
         ],
       },
       {
-        title: "Bewertungs-Kit ab 99 €",
+        title: "Bewertungs-Kit ab 99\u00a0€",
         text: "Ein Aufsteller mit NFC-Chip und QR-Code für den Tresen, die Werkstatt oder das Auto, dazu Karten, ein kurzer Link und ein Text für die Bitte um eine Bewertung. Kunden halten das Handy daran oder scannen den Code und landen direkt bei deinem Google-Profil. Der Ablauf ist für alle Kunden gleich, ohne Vorauswahl.",
       },
       {
@@ -585,7 +585,7 @@ export const loesungenDe: Loesung[] = [
           "Bitte alle Kunden um eine Bewertung, nicht nur die zufriedenen. Google verbietet diese Auswahl.",
           "Keine Belohnung für Bewertungen, also kein Rabatt und kein Geschenk.",
           "Kein Druck vor Ort. Die Bitte bleibt freundlich und freiwillig.",
-          "Bewertungsanfragen per E-Mail, SMS oder WhatsApp lässt du vorher rechtlich prüfen (§ 7 UWG).",
+          "Bewertungsanfragen per E-Mail, SMS oder WhatsApp lässt du vorher rechtlich prüfen (§\u00a07\u00a0UWG).",
         ],
       },
     ],
@@ -598,19 +598,19 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet es, ein Google-Unternehmensprofil einrichten zu lassen?",
-        a: "Bei mir kostet die Einrichtung 149 € einmalig. Die laufende Pflege von Profil und Bewertungen gibt es ab 49 € im Monat, das Bewertungs-Kit ab 99 €. Das Profil selbst ist bei Google kostenlos.",
+        a: "Bei mir kostet die Einrichtung 149\u00a0€ einmalig. Die laufende Pflege von Profil und Bewertungen gibt es ab 49\u00a0€ im Monat, das Bewertungs-Kit ab 99\u00a0€. Das Profil selbst ist bei Google kostenlos.",
       },
       {
         q: "Darf ich Kunden um Google-Bewertungen bitten?",
-        a: "Ja, aber alle Kunden und ohne Gegenleistung. Google verbietet, nur zufriedene Kunden zu fragen, Anreize zu bieten oder Kunden vor Ort unter Druck zu setzen. Anfragen per E-Mail, SMS oder WhatsApp lässt du vorher rechtlich prüfen (§ 7 UWG).",
+        a: "Ja, aber alle Kunden und ohne Gegenleistung. Google verbietet, nur zufriedene Kunden zu fragen, Anreize zu bieten oder Kunden vor Ort unter Druck zu setzen. Anfragen per E-Mail, SMS oder WhatsApp lässt du vorher rechtlich prüfen (§\u00a07\u00a0UWG).",
       },
       {
         q: "Was ist ein Bewertungs-Kit mit NFC?",
-        a: "Ein Aufsteller mit NFC-Chip und QR-Code, der direkt zu deiner Bewertungsseite bei Google führt. Kunden halten das Handy daran oder scannen den Code. Dazu bekommst du Karten, einen kurzen Link und einen Text für die Bitte. Das Kit gibt es ab 99 €.",
+        a: "Ein Aufsteller mit NFC-Chip und QR-Code, der direkt zu deiner Bewertungsseite bei Google führt. Kunden halten das Handy daran oder scannen den Code. Dazu bekommst du Karten, einen kurzen Link und einen Text für die Bitte. Das Kit gibt es ab 99\u00a0€.",
       },
       {
         q: "Soll ich auf jede Google-Bewertung antworten?",
-        a: "Ja, auf jede, auch auf die kritischen. In einer US-Umfrage von BrightLocal gaben 80 % der Verbraucher an, eher Firmen zu wählen, die auf alle Bewertungen antworten. Die Antworten sollten persönlich sein, denn laut derselben Umfrage schrecken generische Antworten die Hälfte der Leser ab.",
+        a: "Ja, auf jede, auch auf die kritischen. In einer US-Umfrage von BrightLocal gaben 80\u00a0% der Verbraucher an, eher Firmen zu wählen, die auf alle Bewertungen antworten. Die Antworten sollten persönlich sein, denn laut derselben Umfrage schrecken generische Antworten die Hälfte der Leser ab.",
       },
       {
         q: "Wie oft sollte ich mein Google-Profil aktualisieren?",
@@ -630,56 +630,56 @@ export const loesungenDe: Loesung[] = [
     slug: "website-wartung",
     label: "Website-Wartung und Betreuung",
     familie: "Sichtbarkeit",
-    metaTitle: "Website-Wartung und Betreuung | ab 69 € im Monat",
+    metaTitle: "Website-Wartung und Betreuung | 69 € im Monat",
     metaDescription:
-      "Website-Wartung & SEO-Betreuung für kleine Betriebe: Updates, Backups, Sicherheit, Änderungen und Search-Console-Kontrolle ab 69 € im Monat. Fester Ansprechpartner.",
+      "Website-Wartung & SEO-Betreuung für kleine Betriebe: Updates, Backups, Sicherheit, Änderungen und Search Console. 69 € im Monat, fester Ansprechpartner.",
     eyebrow: "Sichtbarkeit · Wartung",
     h1: "Website-Wartung und Betreuung mit festem Ansprechpartner",
     intro:
-      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit, Änderungen an Texten oder Bildern sowie regelmäßige Search-Console-Checks. Ich übernehme das optional ab 69 € im Monat, mit erweitertem SEO-Ausbau ab 99 € im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
+      "Eine Website braucht nach dem Start Pflege: Updates, Backups, Sicherheit und Änderungen an Texten oder Bildern. Ich übernehme das auf Wunsch für 69\u00a0€ im Monat, jederzeit kündbar, und werfe dazu jeden Monat einen Blick in die Google-Zahlen. Laufend neue Texte und Abschnitte für Google gibt es im SEO-Ausbau ab 99\u00a0€ im Monat. Du hast einen festen Ansprechpartner und musst dich um keine Technik kümmern.",
     preise: [
-      { betrag: "ab 69 € im Monat", wofuer: "Betreuung, Änderungen & Search-Console-Check" },
-      { betrag: "ab 99 € im Monat", wofuer: "Laufender SEO-Ausbau und Wartung" },
+      { betrag: "69\u00a0€ im Monat", wofuer: "Betreuung: kleine Änderungen an Texten und Bildern, Updates und Backups, dazu jeden Monat ein Blick in die Google-Zahlen. Jederzeit kündbar." },
+      { betrag: "ab 99\u00a0€ im Monat", wofuer: "SEO-Ausbau: alles aus der Betreuung, dazu laufend neue Texte und Abschnitte für Google." },
     ],
     fuer: ["Handwerksbetriebe", "Kosmetikstudios", "Logistik und Transport", "Selbstständige", "Kleine Unternehmen mit bestehender Website"],
     sections: [
       {
-        title: "Betreuung und Updates ab 69 € im Monat",
+        title: "Betreuung und Updates für 69\u00a0€ im Monat",
         bullets: [
           "Technische Updates, SSL-Zertifikat und Backups.",
           "Überwachung, ob deine Seite erreichbar ist.",
-          "Kleine Änderungen an Texten und Bildern sowie monatlicher Check in der Google Search Console.",
+          "Kleine Änderungen an Texten und Bildern, dazu jeden Monat ein Blick in die Google-Zahlen (Search Console).",
           "Ein Blick auf die Technik hinter den Rechtsthemen: lokal eingebundene Schriften, Cookies und Tracker auf der Seite, ein erreichbares Impressum.",
         ],
       },
       {
-        title: "Erweiterter SEO-Ausbau ab 99 € im Monat",
-        text: "Alles aus der Betreuung, dazu laufende Suchmaschinen-Optimierung: Seitentitel und Inhalte an echte Suchanfragen anpassen, neue Nischenabschnitte ergänzen und die Daten aus Google Search Console und Bing auswerten. Du bekommst einen kurzen Bericht, was sich getan hat. Platz 1 bei Google kann niemand garantieren, eine saubere Grundlage und messbare Daten schon.",
+        title: "SEO-Ausbau ab 99\u00a0€ im Monat",
+        text: "Alles aus der Betreuung, dazu laufend neue Texte und Abschnitte für Google. Ich passe Seitentitel und Inhalte an echte Suchanfragen an und werte dafür die Zahlen aus der Google Search Console und von Bing aus. Du bekommst einen kurzen Bericht, was sich getan hat. Platz 1 bei Google kann niemand garantieren, eine gute Grundlage und messbare Zahlen schon.",
       },
       {
         title: "Was nicht dazugehört",
         bullets: [
-          "Domain und Hosting laufen immer direkt in deinem eigenen Konto (für eine .de-Domain fallen beim Anbieter meist rund 10 bis 15 € im Jahr an, statisches Hosting oft 0 €).",
+          "Domain und Hosting laufen immer auf deinen Namen. Du zahlst sie direkt beim Anbieter, für eine .de-Domain meist 10 bis 15\u00a0€ im Jahr, Hosting oft 0\u00a0€.",
           "Neue Seiten und größere Umbauten sprechen wir vorher ab, sie werden getrennt berechnet.",
-          "Kein Notdienst rund um die Uhr. Ich reagiere meist am selben Abend oder am nächsten Werktag.",
+          "Kein Notdienst rund um die Uhr. Ich reagiere meist innerhalb eines Werktags.",
           "Die Rechtstexte selbst prüfe ich nicht. Die verantwortest du, mit einem Anwalt oder einem Generator für Rechtstexte.",
         ],
       },
       {
         title: "Auch für bestehende Websites",
-        text: "Bestehende Websites schaue ich mir vorher an: Technik, Ladezeit, Hosting und Zugänge. Danach sage ich dir ehrlich, ob sich Wartung lohnt oder ein Neubau günstiger kommt. Zugänge, Domain und Hosting laufen weiter auf deinen Namen.",
+        text: "Bestehende Websites schaue ich mir vorher an: Technik, Ladezeit, Hosting und Zugänge. Danach sage ich dir, ob sich Wartung lohnt oder ein Neubau günstiger kommt. Zugänge, Domain und Hosting laufen weiter auf deinen Namen.",
       },
     ],
     ablauf: [
       "Check: Ich prüfe Technik, Ladezeit, Zugänge und Hosting deiner Website.",
       "Übernahme: Ich richte Zugänge, Backups und Überwachung ein.",
-      "Laufende Pflege: Updates und Änderungen erledige ich jeden Monat, im Paket SEO und Wartung auch die Optimierung.",
+      "Laufende Pflege: Updates und Änderungen erledige ich jeden Monat, im SEO-Ausbau kommen neue Texte und Abschnitte für Google dazu.",
       "Rückmeldung: Du siehst, was gemacht wurde, und sagst mir, was als Nächstes dran ist.",
     ],
     faqs: [
       {
         q: "Was kostet Website-Wartung im Monat?",
-        a: "Bei mir kostet das Paket Betreuung, Updates und Search-Console-Check ab 69 € im Monat, erweiterter SEO-Ausbau ab 99 € im Monat. Domain und Hosting laufen direkt in deinem eigenen Konto (für eine .de-Domain meist rund 10 bis 15 € pro Jahr). Die Preise sind Endpreise nach § 19 UStG.",
+        a: "Bei mir kostet die Betreuung 69\u00a0€ im Monat, jederzeit kündbar: kleine Änderungen an Texten und Bildern, Updates und Backups, dazu jeden Monat ein Blick in die Google-Zahlen. Der SEO-Ausbau kostet ab 99\u00a0€ im Monat: alles aus der Betreuung, dazu laufend neue Texte und Abschnitte für Google. Domain und Hosting laufen auf deinen Namen (für eine .de-Domain meist 10 bis 15\u00a0€ im Jahr beim Anbieter). Die Preise sind Endpreise nach §\u00a019\u00a0UStG.",
       },
       {
         q: "Was gehört zur Website-Wartung?",
@@ -687,19 +687,19 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Brauche ich Website-Wartung überhaupt?",
-        a: "Nicht unbedingt. Bei einer statischen Website, wie ich sie baue, fällt wenig Technik an. Die Betreuung lohnt sich, wenn du Änderungen, Updates und Suchmaschinen-Optimierung nicht selbst machen willst.",
+        a: "Nicht unbedingt. Bei einer statischen Website, wie ich sie baue, fällt wenig Technik an. Die Betreuung lohnt sich, wenn du dich um Änderungen, Updates und Backups nicht selbst kümmern willst.",
       },
       {
         q: "Wie schnell reagierst du bei Problemen mit der Website?",
-        a: "Am selben Abend oder am nächsten Werktag. Einen Notdienst rund um die Uhr biete ich nicht an. Die Überwachung meldet mir, wenn deine Seite nicht erreichbar ist.",
+        a: "Meist innerhalb eines Werktags. Einen Notdienst rund um die Uhr biete ich nicht an. Die Überwachung meldet mir, wenn deine Seite nicht erreichbar ist.",
       },
       {
         q: "Übernimmst du auch Websites, die jemand anderes gebaut hat?",
-        a: "Ja, nach einem Check. Ich schaue mir Technik, Hosting und Zugänge an und sage dir ehrlich, ob Wartung sinnvoll ist oder ein Neubau günstiger kommt. Die Zugänge laufen weiter auf deinen Namen.",
+        a: "Ja, nach einem Check. Ich schaue mir Technik, Hosting und Zugänge an und sage dir, ob Wartung sinnvoll ist oder ein Neubau günstiger kommt. Die Zugänge laufen weiter auf deinen Namen.",
       },
       {
         q: "Ist SEO in der Website-Wartung enthalten?",
-        a: "In der Betreuung ab 69 € ist der monatliche Search-Console-Check enthalten; laufender SEO-Ausbau neuer Inhalte startet ab 99 € im Monat. Platzierungen bei Google kann kein seriöser Anbieter garantieren.",
+        a: "Zur Betreuung für 69\u00a0€ im Monat gehört jeden Monat ein Blick in die Google-Zahlen. Laufend neue Texte und Abschnitte für Google gibt es im SEO-Ausbau ab 99\u00a0€ im Monat. Platzierungen bei Google kann kein seriöser Anbieter garantieren.",
       },
       {
         q: "Prüfst du auch Impressum und Datenschutzerklärung?",
@@ -715,24 +715,24 @@ export const loesungenDe: Loesung[] = [
     key: "it-grundschutz",
     lang: "de",
     slug: "it-sicherheit-kleine-firmen",
-    label: "IT-Grundschutz",
+    label: "Sicherheits-Grundpaket",
     familie: "Sicherheit und Schulung",
     metaTitle: "IT-Sicherheit für kleine Firmen | Festpreis",
     metaDescription:
       "IT-Sicherheit für kleine Firmen ohne IT-Abteilung: Zwei-Faktor-Anmeldung, Passwortmanager, getestete Backups. Festpreis nach kostenlosem Erstgespräch.",
-    eyebrow: "Sicherheit · IT-Grundschutz",
+    eyebrow: "Sicherheit · Grundpaket",
     h1: "IT-Sicherheit für kleine Firmen ohne eigene IT",
     intro:
-      "Viele kleine Firmen haben keine IT-Abteilung, aber Konten, Postfächer und Kundendaten, die geschützt sein müssen. Mit dem IT-Grundschutz-Paket sichere ich Konten und Passwörter ab, richte Backups ein und dokumentiere alles. Auf Wunsch kümmere ich mich danach als digitaler Hausmeister jeden Monat um Domain, E-Mail und Konten. Den Festpreis bekommst du nach einem kostenlosen Erstgespräch.",
+      "Viele kleine Firmen haben keine IT-Abteilung, aber Konten, Postfächer und Kundendaten, die geschützt sein müssen. Mit dem Sicherheits-Grundpaket sichere ich Konten und Passwörter ab, richte Backups ein und dokumentiere alles. Auf Wunsch kümmere ich mich danach als digitaler Hausmeister jeden Monat um Domain, E-Mail und Konten. Den Festpreis bekommst du nach einem kostenlosen Erstgespräch.",
     preise: [
-      { betrag: "Festpreis nach Erstgespräch", wofuer: "IT-Grundschutz-Paket, je nach Zahl der Geräte und Konten" },
+      { betrag: "Festpreis nach Erstgespräch", wofuer: "Sicherheits-Grundpaket, je nach Zahl der Geräte und Konten" },
       { betrag: "Pauschale im Monat", wofuer: "Digitaler Hausmeister, je nach Zahl der Postfächer" },
     ],
     fuer: ["Firmen mit 1 bis 10 Personen", "Logistik und Transport", "Zeitarbeitsfirmen", "Büros ohne IT-Abteilung", "Zulieferer großer Firmen"],
     sections: [
       {
-        title: "Was im IT-Grundschutz-Paket steckt",
-        text: "Laut einer Cyberstudie des Versicherers HDI wurden 35 % der befragten kleinen und mittleren Firmen und Selbstständigen in den vergangenen fünf Jahren mindestens einmal angegriffen. Das Paket deckt die Grundlagen ab:",
+        title: "Was im Sicherheits-Grundpaket steckt",
+        text: "Laut einer Cyberstudie des Versicherers HDI wurden 35\u00a0% der befragten kleinen und mittleren Firmen und Selbstständigen in den vergangenen fünf Jahren mindestens einmal angegriffen. Das Paket deckt die Grundlagen ab:",
         bullets: [
           "Zwei-Faktor-Anmeldung für alle wichtigen Konten.",
           "Ein Passwortmanager für dich und dein Team.",
@@ -776,11 +776,11 @@ export const loesungenDe: Loesung[] = [
     faqs: [
       {
         q: "Was kostet IT-Sicherheit für eine kleine Firma?",
-        a: "Das hängt davon ab, wie viele Geräte, Konten und Postfächer es gibt und was schon eingerichtet ist. Nach einem kostenlosen Erstgespräch bekommst du einen schriftlichen Festpreis für das IT-Grundschutz-Paket und die Monatspauschale für den digitalen Hausmeister. Lizenzen wie Microsoft 365 schließt du direkt beim Anbieter ab.",
+        a: "Das hängt davon ab, wie viele Geräte, Konten und Postfächer es gibt und was schon eingerichtet ist. Nach einem kostenlosen Erstgespräch bekommst du einen schriftlichen Festpreis für das Sicherheits-Grundpaket und die Monatspauschale für den digitalen Hausmeister. Lizenzen wie Microsoft 365 schließt du direkt beim Anbieter ab.",
       },
       {
-        q: "Welche Maßnahmen gehören zum IT-Grundschutz?",
-        a: "Die Grundlage bilden Zwei-Faktor-Anmeldung, ein Passwortmanager und ein Backup, dessen Wiederherstellung getestet ist. Dazu kommen eine Liste aller Geräte und Updates, eine kurze Schulung und ein Notfallblatt. Alles wird dokumentiert, damit du es bei Fragen von Kunden vorzeigen kannst.",
+        q: "Was gehört zum Sicherheits-Grundpaket?",
+        a: "Die Grundlage bilden Zwei-Faktor-Anmeldung, ein Passwortmanager und ein Backup, dessen Wiederherstellung getestet ist. Dazu kommen eine Liste aller Geräte und Updates, eine kurze Schulung und ein Notfallblatt. Alles wird dokumentiert, damit du es bei Fragen von Kunden vorzeigen kannst. Das ist kein IT-Grundschutz nach BSI und kein Zertifikat.",
       },
       {
         q: "Betrifft NIS2 meine kleine Firma?",
@@ -800,11 +800,11 @@ export const loesungenDe: Loesung[] = [
       },
       {
         q: "Wird IT-Sicherheit in Bayern gefördert?",
-        a: "Ja, ein größeres Sicherheitsprojekt kann über den Digitalbonus Bayern gefördert werden, mit einem eigenen Antrag für IT-Sicherheit. Der Zuschuss beträgt 50 % der förderfähigen Kosten, höchstens 7.500 €, bei Projekten ab 4.000 € (Stand Oktober 2026). Antragsberechtigt sind gewerbliche Firmen mit weniger als 50 Beschäftigten. Den Antrag stellt dein Betrieb selbst über das ELSTER-Unternehmenskonto, bevor etwas beauftragt wird.",
+        a: "Ja, ein größeres Sicherheitsprojekt kann über den Digitalbonus Bayern gefördert werden, mit einem eigenen Antrag für IT-Sicherheit. Der Zuschuss beträgt 50\u00a0% der förderfähigen Kosten, höchstens 7.500\u00a0€, bei Projekten ab 4.000\u00a0€ (Stand Oktober 2026). Antragsberechtigt sind gewerbliche Firmen mit Betriebsstätte in Bayern, weniger als 50 Beschäftigten und höchstens 10\u00a0Mio.\u00a0€ Jahresumsatz oder Bilanzsumme. Den Antrag stellt dein Betrieb selbst über das ELSTER-Unternehmenskonto, bevor etwas beauftragt wird.",
       },
     ],
     related: ["website-betreuung", "ki-workshop", "web-apps"],
-    thema: "IT-Grundschutz",
+    thema: "Sicherheits-Grundpaket",
   },
   {
     key: "ki-workshop",
@@ -818,8 +818,8 @@ export const loesungenDe: Loesung[] = [
     eyebrow: "KI · Schulung",
     h1: "KI-Schulung für dein Team: ChatGPT und Co. sicher im Betrieb",
     intro:
-      "Im KI-Workshop lernt dein Team in 2 bis 4 Stunden, ChatGPT und andere KI-Werkzeuge sinnvoll und sicher im Betrieb einzusetzen. Wir arbeiten mit euren echten Aufgaben, und am Ende hast du eine einfache KI-Regel für den Betrieb und einen Nachweis der Schulung. Der Workshop kostet ab 490 € pauschal je Betrieb.",
-    preise: [{ betrag: "ab 490 €", wofuer: "pauschal je Betrieb, 2 bis 4 Stunden" }],
+      "Im KI-Workshop für Unternehmen lernt dein Team in 2 bis 4\u00a0Stunden, ChatGPT und andere KI-Werkzeuge sinnvoll und sicher im Betrieb einzusetzen. Wir arbeiten mit euren echten Aufgaben, und am Ende hast du eine einfache KI-Regel für den Betrieb und einen Nachweis der Schulung. Der Workshop kostet ab 490\u00a0€ pauschal je Betrieb.",
+    preise: [{ betrag: "ab 490\u00a0€", wofuer: "pauschal je Betrieb, 2 bis 4\u00a0Stunden" }],
     fuer: ["Inhaber und Büro", "Handwerksbetriebe", "Logistik und Transport", "Kosmetikstudios", "Teams, die schon mit KI arbeiten"],
     sections: [
       {
@@ -852,13 +852,13 @@ export const loesungenDe: Loesung[] = [
     ablauf: [
       "Vorgespräch: Wir klären, wer teilnimmt und wofür ihr KI nutzen wollt.",
       "Bedarfsliste: Dein Team nennt vorab Aufgaben, die im Workshop drankommen.",
-      "Workshop: 2 bis 4 Stunden Praxis mit euren Beispielen, online oder bei euch im Betrieb.",
+      "Workshop: 2 bis 4\u00a0Stunden Praxis mit euren Beispielen, online oder bei euch im Betrieb.",
       "Nachweis: Du bekommst Teilnahmeliste, Inhaltsnachweis und die KI-Regel.",
     ],
     faqs: [
       {
         q: "Was kostet eine KI-Schulung für Mitarbeiter?",
-        a: "Bei mir kostet der KI-Workshop ab 490 € pauschal je Betrieb, für 2 bis 4 Stunden. Der Preis gilt für das Team, nicht pro Person. Teilnahmeliste, Inhaltsnachweis und KI-Regel sind enthalten.",
+        a: "Bei mir kostet der KI-Workshop ab 490\u00a0€ pauschal je Betrieb, für 2 bis 4\u00a0Stunden. Der Preis gilt für das Team, nicht pro Person. Teilnahmeliste, Inhaltsnachweis und KI-Regel sind enthalten.",
       },
       {
         q: "Ist eine KI-Schulung für Mitarbeiter Pflicht?",
@@ -903,18 +903,18 @@ export const katalogDe: KatalogFamilie[] = [
       {
         name: "Betreuter KI-Telefonassistent",
         was: "Nimmt Anrufe an, fragt die wichtigen Angaben ab und schickt dir eine Notiz per E-Mail oder, wenn du willst, per Telegram.",
-        preis: "ab 490 € + ab 99 €/Monat",
+        preis: "ab 490\u00a0€ + ab 99\u00a0€/Monat",
         seite: "ki-telefon",
       },
       {
         name: "SMS-Antwort auf verpasste Anrufe",
         was: "Nach einem verpassten Anruf bekommt der Anrufer eine SMS mit Link zu deinem Anfrageformular, in dem er auch Fotos hochladen kann. Den Text der SMS stimmen wir vorher ab und lassen ihn rechtlich prüfen.",
-        preis: "ab 29 €/Monat + kleine Einrichtung",
+        preis: "ab 29\u00a0€/Monat + kleine Einrichtung",
       },
       {
         name: "Website-Chatbot",
         was: "Beantwortet Fragen aus geprüften Website-Inhalten, nimmt Anfragen auf und leitet sie an dich weiter.",
-        preis: "ab 500 € + ab 29 €/Monat",
+        preis: "ab 500\u00a0€ + ab 29\u00a0€/Monat",
         seite: "ki-chatbot",
       },
       {
@@ -924,9 +924,9 @@ export const katalogDe: KatalogFamilie[] = [
         seite: "ki-chatbot",
       },
       {
-        name: "Direktanfrage-Funnel mit Preisrechner",
+        name: "Anfrageformular mit Preisrechner",
         was: "Anfrage mit Foto- und Video-Upload, Volumen- oder Preisrechner, sofortiger Preisspanne und Erinnerung zum Nachfassen.",
-        preis: "ab 790 € + ab 49 €/Monat",
+        preis: "ab 790\u00a0€ + ab 49\u00a0€/Monat",
       },
     ],
   },
@@ -937,13 +937,13 @@ export const katalogDe: KatalogFamilie[] = [
       {
         name: "Recruiting-Paket zum Festpreis",
         was: "Karriereseite je Beruf, Kurzbewerbung in 60 Sekunden ohne Lebenslauf und Meldung an dich per E-Mail oder Telegram.",
-        preis: "ab 990 €",
+        preis: "ab 990\u00a0€",
         seite: "recruiting",
       },
       {
         name: "Recruiting-Pflege",
         was: "Stellen aktuell halten, als Gratisanzeige bei Indeed und in der Jobbörse der Bundesagentur für Arbeit einstellen, Monatsbericht zu den Bewerbungen.",
-        preis: "ab 49 €/Monat",
+        preis: "ab 49\u00a0€/Monat",
         seite: "recruiting",
       },
       {
@@ -965,7 +965,7 @@ export const katalogDe: KatalogFamilie[] = [
     warum: "Zettel, Excel-Listen und Messenger-Gruppen werden unübersichtlich, sobald mehrere Leute an einem Auftrag arbeiten.",
     angebote: [
       {
-        name: "Digitale Auftragsmappe als Web-App",
+        name: "Digitale Auftragsmappe als Web‑App",
         was: "Auftragsliste, Fotos und Unterschrift auf dem Handy, Protokoll als PDF, Versand an den Endkunden und Export in eine Tabelle.",
         preis: "Festpreis nach Erstgespräch",
         seite: "web-apps",
@@ -979,7 +979,7 @@ export const katalogDe: KatalogFamilie[] = [
       },
       {
         name: "Stundenzettel mit Kundenfreigabe und Fristen-Ampel",
-        was: "Zeiterfassung mit Freigabe durch den Einsatzkunden, Hinweis auf Equal-Pay-Fristen und Export für die Lohnabrechnung.",
+        was: "Zeiterfassung mit Freigabe durch den Einsatzkunden, Hinweis, ab wann Leiharbeiter gleichen Lohn bekommen müssen, und Export für die Lohnabrechnung.",
         preis: "Festpreis nach Erstgespräch",
         seite: "web-apps",
       },
@@ -991,7 +991,7 @@ export const katalogDe: KatalogFamilie[] = [
         hinweis: "Förderung möglich",
       },
       {
-        name: "Kunden-App oder PWA",
+        name: "Kunden-App",
         was: "Bestellen, Buchen, Treuepunkte und Push-Nachrichten, als Web-App oder im App Store.",
         preis: "Festpreis nach Erstgespräch",
         seite: "web-apps",
@@ -1018,25 +1018,25 @@ export const katalogDe: KatalogFamilie[] = [
       {
         name: "E-Rechnungs-Startpaket",
         was: "Passenden Tarif wählen, Vorlagen und Stammdaten anlegen, Testversand an dich und deinen Steuerberater, kurze Einweisung.",
-        preis: "ab 300 €",
+        preis: "ab 300\u00a0€",
         seite: "e-rechnung",
         hinweis: "neu",
       },
       {
         name: "Zeiterfassung einrichten",
         was: "App auswählen und einrichten, Stammdaten anlegen, Export ans Lohnbüro und Einweisung. Die Lizenzen zahlst du direkt beim Anbieter.",
-        preis: "ab 290 €",
+        preis: "ab 290\u00a0€",
         hinweis: "neu",
       },
       {
-        name: "Automations-Betreuung",
-        was: "Bestehende Abläufe in n8n oder Make überwachen, bei Änderungen der Anbieter reparieren und kleine Anpassungen im vereinbarten Umfang übernehmen.",
-        preis: "ab 49 €/Monat",
+        name: "Betreuung für automatische Abläufe",
+        was: "Läuft bei dir schon etwas automatisch, zum Beispiel mit n8n oder Make? Ich überwache es, repariere es, wenn ein Anbieter etwas ändert, und passe es im vereinbarten Umfang an.",
+        preis: "ab 49\u00a0€/Monat",
       },
       {
         name: "KI-Assistent für Firmenwissen",
         was: "Interner Chat auf Basis von Handbüchern, Preislisten und Abläufen oder KI-Erfassung von Lieferscheinen, mit Schulung.",
-        preis: "ab 12.000 €",
+        preis: "ab 12.000\u00a0€",
         hinweis: "Förderung möglich",
       },
     ],
@@ -1048,40 +1048,40 @@ export const katalogDe: KatalogFamilie[] = [
       {
         name: "Google-Profil- und Bewertungspflege",
         was: "2 bis 4 Beiträge im Monat, Antworten auf alle Bewertungen, neue Fotos jedes Quartal und aktuelle Öffnungszeiten.",
-        preis: "ab 49 €/Monat",
+        preis: "ab 49\u00a0€/Monat",
         seite: "google-profil",
       },
       {
         name: "Bewertungs-Kit",
         was: "NFC- und QR-Aufsteller, Karten, Link und Anfragetext, mit einem Ablauf für alle Kunden ohne Vorauswahl.",
-        preis: "ab 99 €",
+        preis: "ab 99\u00a0€",
         seite: "google-profil",
       },
       {
         name: "Website-Betreuung und Updates",
-        was: "Updates, Backups, Überwachung, kleine Änderungen, Search-Console-Check und ein fester Ansprechpartner für deine Website.",
-        preis: "ab 69 €/Monat",
+        was: "Kleine Änderungen an Texten und Bildern, Updates und Backups, dazu jeden Monat ein Blick in die Google-Zahlen.",
+        preis: "69\u00a0€/Monat",
         seite: "website-betreuung",
       },
       {
         name: "„Termine ohne Ausfall“",
         was: "Buchungstool auswählen und einbinden, Anzahlung oder Ausfallgebühr per Checkbox, Erinnerung und, wenn der Kunde zugestimmt hat, eine Bewertungsanfrage nach dem Termin.",
-        preis: "ab 290 € + ab 15 €/Monat",
+        preis: "ab 290\u00a0€ + ab 15\u00a0€/Monat",
       },
       {
         name: "Lokale Seiten und KI-Sichtbarkeits-Check",
         was: "Eine Seite je Leistung und Ort, einheitliche Einträge in Verzeichnissen und ein monatlicher Test mit festen Fragen an ChatGPT und Perplexity.",
-        preis: "ab 490 € oder ab 49 €/Monat",
+        preis: "ab 490\u00a0€ oder ab 49\u00a0€/Monat",
       },
       {
         name: "Anzeigenbetreuung in ausgewählten Fällen",
-        was: "Google-Anzeigen in der Saison oder Meta-Anzeigen fürs Recruiting, sinnvoll ab 500 € Werbebudget, das über dein eigenes Werbekonto läuft.",
-        preis: "ab 199 € + ab 149 €/Monat",
+        was: "Google-Anzeigen in der Saison oder Meta-Anzeigen fürs Recruiting, sinnvoll ab 500\u00a0€ Werbebudget, das über dein eigenes Werbekonto läuft.",
+        preis: "ab 199\u00a0€ + ab 149\u00a0€/Monat",
       },
       {
         name: "Kurzvideos aus Kundenmaterial",
         was: "Du filmst mit dem Handy, ich schneide daraus 4 bis 8 Kurzvideos im Monat.",
-        preis: "ab 199 €/Monat",
+        preis: "ab 199\u00a0€/Monat",
       },
     ],
   },
@@ -1096,22 +1096,22 @@ export const katalogDe: KatalogFamilie[] = [
         seite: "it-grundschutz",
       },
       {
-        name: "IT-Grundschutz-Paket",
+        name: "Sicherheits-Grundpaket",
         was: "Zwei-Faktor-Anmeldung, Passwortmanager, Backup mit Wiederherstellungstest, Geräteliste, kurze Schulung und Hilfe bei Sicherheitsfragebögen.",
         preis: "Festpreis nach Erstgespräch",
         seite: "it-grundschutz",
       },
       {
         name: "KI-Praxis-Workshop mit Schulungsnachweis",
-        was: "2 bis 4 Stunden „ChatGPT und Co. sicher im Betrieb“ mit Bedarfsliste, Teilnahmeliste, Inhaltsnachweis und einfacher KI-Regel.",
-        preis: "ab 490 €",
+        was: "2 bis 4\u00a0Stunden „ChatGPT und Co. sicher im Betrieb“ mit Bedarfsliste, Teilnahmeliste, Inhaltsnachweis und einfacher KI-Regel.",
+        preis: "ab 490\u00a0€",
         seite: "ki-workshop",
         hinweis: "neu",
       },
       {
         name: "BFSG-Schnellcheck und barrierearme Umbauten",
-        was: "Prüfung festgelegter Seiten gegen WCAG 2.1 AA mit Bericht und Korrekturen, für Online-Shops und Buchungsstrecken.",
-        preis: "ab 190 €, Korrekturen nach Aufwand",
+        was: "Können auch Menschen mit Einschränkungen deinen Online-Shop oder deine Online-Buchung bedienen? Ich prüfe vereinbarte Seiten nach dem Standard WCAG 2.1 AA, du bekommst einen Bericht, und ich behebe die Mängel.",
+        preis: "ab 190\u00a0€, Korrekturen nach Aufwand",
         hinweis: "neu",
       },
     ],
@@ -1132,8 +1132,8 @@ export const katalogDe: KatalogFamilie[] = [
       },
       {
         name: "Branchen-Abo aus einer bewährten Kundenlösung",
-        was: "Eine Lösung, die sich bei einem Betrieb bewährt hat, etwa ein Anfrage-Funnel für Umzugsunternehmen, als Abo für weitere Betriebe derselben Branche.",
-        preis: "ab 49 €/Monat je Betrieb",
+        was: "Eine Lösung, die sich bei einem Betrieb bewährt hat, etwa eine Anfrage in vier Schritten für Umzugsunternehmen, als Abo für weitere Betriebe derselben Branche.",
+        preis: "ab 49\u00a0€/Monat je Betrieb",
       },
     ],
   },

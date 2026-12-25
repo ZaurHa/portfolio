@@ -1,13 +1,24 @@
-import Link from "next/link";
+import Link from "../Link";
 import type { RuNichePageData } from "../../lib/ru-hub";
 import { SITE_URL } from "../../lib/seo";
+import { ruFest } from "../../lib/typo";
 import PageHero from "../v3/PageHero";
+import Sterne from "../v3/Sterne";
 import Faq from "../v3/Faq";
 import ClosingCta from "../v3/ClosingCta";
 import TileVideo from "../v3/TileVideo";
 import TileVideoToggle from "../v3/TileVideoToggle";
 
-export default function RuNichePageView({ page }: { page: RuNichePageData }) {
+/** So schreibt der WhatsApp-Knopf der Seite vor: Es geht um eine Website, nicht um eine Renovierung oder Massage */
+const GRUSS: Record<string, string> = {
+  "sajt-dlya-stroitelnoj-firmy": "Хочу обсудить сайт для строительной фирмы.",
+  "sajt-dlya-logistiki-i-perevozok": "Хочу обсудить сайт для логистики или переездов.",
+  "sajt-dlya-salona-krasoty": "Хочу обсудить сайт для салона красоты.",
+  "ceny-i-pravila-v-germanii": "У меня вопрос о цене сайта.",
+};
+
+export default function RuNichePageView({ page: roh }: { page: RuNichePageData }) {
+  const page = ruFest(roh);
   const url = `${SITE_URL}/ru/${page.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -16,22 +27,37 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
         "@type": "WebPage",
         "@id": `${url}#page`,
         url,
-        name: page.metaTitle,
-        description: page.metaDescription,
+        name: roh.metaTitle,
+        description: roh.metaDescription,
         inLanguage: "ru",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#business` },
       },
+      ...(page.slug === "ceny-i-pravila-v-germanii"
+        ? []
+        : [
+            {
+              "@type": "Service",
+              "@id": `${url}#service`,
+              name: roh.h1,
+              serviceType: "Разработка сайтов",
+              description: roh.metaDescription,
+              provider: { "@id": `${SITE_URL}/#business` },
+              areaServed: "Германия",
+              availableLanguage: ["de", "ru", "en"],
+              url,
+            },
+          ]),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "BrandWerkX", item: `${SITE_URL}/ru` },
-          { "@type": "ListItem", position: 2, name: page.eyebrow, item: url },
+          { "@type": "ListItem", position: 2, name: roh.eyebrow, item: url },
         ],
       },
       {
         "@type": "FAQPage",
-        mainEntity: page.faqs.map((f) => ({
+        mainEntity: roh.faqs.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -50,16 +76,16 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
 
       <PageHero
         meta={page.eyebrow}
-        metaRight={<b>Германия · от 1.500 €</b>}
+        metaRight={<b>Сайт на одном языке · 1.500&nbsp;€</b>}
         title={<span className="l v3-h1-long">{page.h1}</span>}
         lead={page.lead}
         actions={
           <>
             <Link href="/ru/kontakt" className="v3-btn v3-btn-accent">
-              Обсудить проект на русском <span className="arr" aria-hidden="true">→</span>
+              Обсудить проект по-русски
             </Link>
             <a
-              href={`https://wa.me/491728471641?text=${encodeURIComponent(`Здравствуйте, Заур! Интересует: ${page.eyebrow}`)}`}
+              href={`https://wa.me/491728471641?text=${encodeURIComponent(`Здравствуйте, Заур! ${GRUSS[roh.slug] ?? "Хочу обсудить сайт."}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="v3-btn v3-btn-ghost"
@@ -68,6 +94,7 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
             </a>
           </>
         }
+        sterne={<Sterne lang="ru" />}
         facts={page.facts}
       />
 
@@ -75,18 +102,17 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
         <section className="v3-sec" id="ru-refs" aria-labelledby="h-ru-refs" data-tile-videos>
           <div className="v3-wrap">
             <div className="v3-sec-head v3-sec-head-sm">
-              <span className="num">Реальные примеры</span>
-              <h2 id="h-ru-refs">Посмотрите уровень готовых сайтов</h2>
+              <h2 id="h-ru-refs">Посмотрите готовые сайты</h2>
             </div>
             <div className="v3-list-tools">
-              <TileVideoToggle target="ru-refs" pauseLabel="Пауза видео" playLabel="Включить видео" />
+              <TileVideoToggle target="ru-refs" pauseLabel="Остановить видео" playLabel="Включить видео" />
             </div>
             <div className="rf-proof-cards">
               {page.refs.map((r) => (
                 <article className="rf-proof-card" key={r.title}>
                   <div className="rf-proof-card-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.poster} alt={r.title} />
+                    <img src={r.poster} alt={r.title} loading="lazy" decoding="async" />
                     {r.video && <TileVideo src={r.video} />}
                   </div>
                   <div className="rf-proof-card-body">
@@ -99,9 +125,9 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="v3-link"
-                        style={{ marginTop: 10 }}
+                       
                       >
-                        {r.isPreview ? "Открыть превью ↗" : "Открыть сайт ↗"}
+                        Открыть сайт
                       </a>
                     )}
                   </div>
@@ -121,7 +147,6 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
           <section key={s.title} className="v3-sec" aria-labelledby={`h-ru-s${i}`}>
             <div className="v3-wrap">
               <div className="v3-sec-head v3-sec-head-sm">
-                <span className="num">{String(i + 1).padStart(2, "0")} / Детали</span>
                 <h2 id={`h-ru-s${i}`}>{s.title}</h2>
               </div>
               <div className="v3-landing-body">
@@ -134,7 +159,7 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
                   </ul>
                 )}
                 {showDisclaimerHere && (
-                  <p style={{ fontSize: 13, color: "var(--rf-gray)", maxWidth: 780, marginTop: 22, marginBottom: 0 }}>
+                  <p className="hinweis">
                     {page.disclaimer}
                   </p>
                 )}
@@ -147,7 +172,6 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
       <section className="v3-sec" aria-labelledby="h-ru-faq">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">FAQ</span>
             <h2 id="h-ru-faq">Частые вопросы</h2>
           </div>
           <Faq label={page.eyebrow} items={page.faqs.map((f) => [f.q, f.a] as [string, string])} />
@@ -157,14 +181,13 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
       <section className="v3-sec" aria-labelledby="h-ru-rel">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">Другие страницы</span>
             <h2 id="h-ru-rel">Полезные разделы на русском</h2>
           </div>
           <nav className="v3-links" aria-label="Полезные разделы">
             {page.related.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.title}
-                <span>{item.kind} →</span>
+                <span>{item.kind}</span>
               </Link>
             ))}
           </nav>
@@ -173,7 +196,7 @@ export default function RuNichePageView({ page }: { page: RuNichePageData }) {
 
       <ClosingCta
         lang="ru"
-        ask="Обсудим ваш сайт на русском"
+        ask="Обсудим ваш сайт по-русски"
         linkToProjects={page.slug === "ceny-i-pravila-v-germanii"}
       />
     </div>

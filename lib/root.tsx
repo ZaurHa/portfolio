@@ -1,17 +1,18 @@
 /**
  * Gemeinsame Bausteine der Root-Layouts (app/[lang]/layout.tsx, app/ru/layout.tsx, app/muster/layout.tsx):
  * Basis-Metadaten, Viewport und verknüpfter Entity-Graph (JSON-LD).
- * Schriften werden 100 % lokal über /fonts/inter-*.woff2 (Latein + Kyrillisch) ausgeliefert.
+ * Schriften: lib/buehne.ts (Sofia Sans aus public/buehne/schriften, dieselben Dateien wie auf der Startseite).
  */
 import type { Metadata, Viewport } from "next";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0F1215",
+  themeColor: "#10182f",
 };
 
-export const fontClassName = "rf-fonts";
+/** Jahr im Fuß: einmal beim Bauen festgelegt, sonst passt der Browser ab Neujahr nicht mehr zum fertigen HTML. */
+export const BUILD_YEAR = new Date().getFullYear();
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL("https://brandwerkx.de"),
@@ -44,6 +45,7 @@ export const baseMetadata: Metadata = {
 
 const SITE = "https://brandwerkx.de";
 
+/** Ein Datensatz für alle Sprachen: dieselben Kennungen dürfen nirgends andere Angaben tragen. */
 export const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -61,11 +63,11 @@ export const jsonLd = {
       name: "BrandWerkX",
       alternateName: "BrandWerkX Webdesign",
       description:
-        "Webdesign-Studio für Bau, Logistik, Umzug und lokale Betriebe in Deutschland: individuelle Websites ab 1.500 € pauschal, SEO und KI-Sichtbarkeit (Google, Maps, ChatGPT), auf Deutsch, Russisch und Englisch.",
+        "Webdesign-Studio für Bau, Logistik, Umzug und lokale Betriebe in Deutschland: individuelle Websites für 1.500 € pauschal (5 bis 10 Seiten), größere oder mehrsprachige zum Festpreis nach dem Gespräch, mit SEO- und KI-Grundlage (Google, Maps, ChatGPT), auf Deutsch, Russisch und Englisch.",
       knowsLanguage: ["de", "ru", "en"],
       url: SITE,
-      logo: `${SITE}/images/brandwerkxweiss.webp`,
-      image: `${SITE}/images/bx-hero-3d.jpg`,
+      logo: `${SITE}/icon.png`,
+      image: `${SITE}/images/teilen.jpg`,
       email: "zaur@brandwerkx.de",
       telephone: "+491728471641",
       founder: { "@id": `${SITE}/#zaur` },
@@ -82,8 +84,10 @@ export const jsonLd = {
         { "@type": "City", name: "München" },
         { "@type": "AdministrativeArea", name: "Landkreis Bad Tölz-Wolfratshausen" },
         { "@type": "Country", name: "Deutschland" },
+        { "@type": "Place", name: "Europäische Union" },
+        { "@type": "Country", name: "Israel" },
       ],
-      priceRange: "ab 1.500 €",
+      priceRange: "1.500 € pauschal",
       serviceType: [
         "Webdesign",
         "Webentwicklung",
@@ -97,6 +101,9 @@ export const jsonLd = {
         "Büro-Automatisierung",
         "Recruiting-Seiten",
         "Google-Unternehmensprofil",
+        "Разработка сайтов в Германии",
+        "Сайты для строительных фирм в Германии",
+        "Сайты для логистики и переездов в Германии",
       ],
       hasMap: "https://maps.google.com/?cid=4512427930786508724",
       sameAs: [
@@ -111,19 +118,19 @@ export const jsonLd = {
         itemListElement: [
           {
             "@type": "Offer",
-            name: "Unternehmens-Website (Standard)",
+            name: "Unternehmens-Website (5 bis 10 Seiten)",
             description:
-              "Individuell gestaltete, schnelle Website ohne Baukasten mit SEO- und KI-Grundlage, Impressum/Datenschutz-Einbau und 1 Monat Änderungen inklusive.",
-            priceSpecification: { "@type": "PriceSpecification", minPrice: 1500, priceCurrency: "EUR" },
+              "Individuell gestaltete, schnelle Website ohne Baukasten mit Texten, Anfrageformular, Google-Unternehmensprofil, Einrichtung der Internetadresse, SEO- und KI-Grundlage und 1 Monat Änderungen.",
+            priceSpecification: { "@type": "PriceSpecification", price: 1500, priceCurrency: "EUR" },
           },
           {
             "@type": "Offer",
-            name: "Laufende Betreuung & SEO-Nachschärfung",
+            name: "Betreuung",
             description:
-              "Optionale monatliche Pflege, kleine Änderungen und laufende Auswertung der Google Search Console.",
+              "Freiwillige monatliche Pflege, kleine Änderungen und Auswertung der Google Search Console, jederzeit kündbar.",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              minPrice: 69,
+              price: 69,
               priceCurrency: "EUR",
               unitText: "MON",
             },
@@ -135,6 +142,7 @@ export const jsonLd = {
       "@type": "Person",
       "@id": `${SITE}/#zaur`,
       name: "Zaur Hatuev",
+      alternateName: "Заур Хатуев",
       jobTitle: "Webdesigner & Webentwickler",
       worksFor: { "@id": `${SITE}/#business` },
       url: `${SITE}/de/ueber-mich`,
@@ -152,105 +160,6 @@ export const jsonLd = {
         "SEO",
         "GEO",
         "Google Unternehmensprofil",
-      ],
-      knowsLanguage: ["de", "ru", "en"],
-    },
-  ],
-};
-
-export const jsonLdRu = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE}/#website`,
-      name: "BrandWerkX",
-      url: SITE,
-      inLanguage: ["de", "ru", "en"],
-      publisher: { "@id": `${SITE}/#business` },
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE}/#business`,
-      name: "BrandWerkX",
-      alternateName: "BrandWerkX Webdesign",
-      description:
-        "Студия разработки сайтов в Германии на русском, немецком и английском для стройки, логистики, переездов и локального бизнеса. Индивидуальные сайты от 1.500 € (§ 19 UStG), Impressum, DSGVO, SEO и видимость в Google и ChatGPT.",
-      knowsLanguage: ["de", "ru", "en"],
-      url: `${SITE}/ru`,
-      logo: `${SITE}/images/brandwerkxweiss.webp`,
-      image: `${SITE}/images/bx-hero-3d.jpg`,
-      email: "zaur@brandwerkx.de",
-      telephone: "+491728471641",
-      founder: { "@id": `${SITE}/#zaur` },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Steiner Ring 64",
-        postalCode: "82538",
-        addressLocality: "Geretsried",
-        addressRegion: "Bayern",
-        addressCountry: "DE",
-      },
-      areaServed: [
-        { "@type": "Country", name: "Германия" },
-        { "@type": "City", name: "Мюнхен" },
-        { "@type": "City", name: "Герецрид" },
-        { "@type": "Place", name: "Европейский союз" },
-        { "@type": "Country", name: "Израиль" },
-      ],
-      priceRange: "от 1.500 €",
-      serviceType: [
-        "Разработка сайтов в Германии",
-        "Создание мультиязычных сайтов (немецкий, русский, английский)",
-        "Сайты для строительных фирм в Германии",
-        "Сайты для логистики и переездов в Германии",
-        "SEO-оптимизация и видимость в ChatGPT",
-        "Настройка профиля компании в Google",
-        "ИИ-ассистенты и Telegram-боты для бизнеса",
-      ],
-      hasMap: "https://maps.google.com/?cid=4512427930786508724",
-      sameAs: [
-        "https://maps.google.com/?cid=4512427930786508724",
-        "https://github.com/ZaurHa",
-        "https://www.linkedin.com/in/zaur-hatuev-8559b91a1/",
-        "https://t.me/brandwerkxy",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Услуги BrandWerkX",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            name: "Сайт компании под ключ в Германии",
-            description:
-              "Индивидуальный сайт без конструкторов, локальные шрифты, техническая интеграция Impressum/DSGVO, SEO-база и 1 месяц правок.",
-            priceSpecification: { "@type": "PriceSpecification", minPrice: 1500, priceCurrency: "EUR" },
-          },
-          {
-            "@type": "Offer",
-            name: "Сопровождение сайта и SEO-контроль",
-            description: "Опциональная поддержка, правки и анализ Google Search Console.",
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              minPrice: 69,
-              priceCurrency: "EUR",
-              unitText: "MON",
-            },
-          },
-        ],
-      },
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE}/#zaur`,
-      name: "Заур Хатуев",
-      alternateName: "Zaur Hatuev",
-      jobTitle: "Веб-дизайнер и разработчик",
-      worksFor: { "@id": `${SITE}/#business` },
-      url: `${SITE}/ru`,
-      sameAs: [
-        "https://github.com/ZaurHa",
-        "https://www.linkedin.com/in/zaur-hatuev-8559b91a1/",
       ],
       knowsLanguage: ["de", "ru", "en"],
     },

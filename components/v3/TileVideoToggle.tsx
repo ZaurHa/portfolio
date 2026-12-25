@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-/** Pause/Play für die Kachel-Videos (WCAG 2.2.2). Startet pausiert bei „Bewegung reduzieren“ oder Datensparmodus. */
+/** Videos anhalten und abspielen (WCAG 2.2.2). Startet angehalten bei „Bewegung reduzieren“ oder im Datensparmodus. */
 export default function TileVideoToggle({ target, pauseLabel, playLabel }: { target: string; pauseLabel: string; playLabel: string }) {
   const [paused, setPaused] = useState(false);
 
@@ -20,8 +20,8 @@ export default function TileVideoToggle({ target, pauseLabel, playLabel }: { tar
   }, [target]);
 
   return (
-    <button type="button" className="v3-reel-toggle" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
-      {paused ? `▶ ${playLabel}` : `❚❚ ${pauseLabel}`}
+    <button type="button" className="v3-reel-toggle" onClick={() => setPaused((p) => !p)}>
+      {paused ? playLabel : pauseLabel}
     </button>
   );
 }

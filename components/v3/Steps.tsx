@@ -1,12 +1,13 @@
-/** Ablauf als Zeitleiste (01–04). */
+/** Ablauf in Spalten, eine kräftige Linie je Schritt (wie „So kommst du zu deiner Website“ auf der Startseite). */
 export default function Steps({ steps }: { steps: [string, string][] }) {
   return (
     <ol className="v3-steps">
-      {steps.map(([t, d], i) => (
+      {steps.map(([t, d]) => (
         <li key={t}>
-          <span className="s-n">{String(i + 1).padStart(2, "0")}</span>
-          <span className="knot" aria-hidden="true" />
-          <div><h3>{t}</h3><p>{d}</p></div>
+          <div>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
         </li>
       ))}
     </ol>

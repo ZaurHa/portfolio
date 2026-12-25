@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../../../components/Link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { pageMetadata } from "../../../lib/seo";
@@ -104,13 +104,14 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
   const { lang } = await params;
 
   return (
-    <div className="v3">
+    <div className="v3" lang="de">
+      {lang === "en" && <p className="v3-wrap v3-crumbs" lang="en">This page is only available in German.</p>}
       <PageHero
         meta="Eigene App · Social Video"
         metaRight={<b>serlo.ch · iPhone</b>}
         title={
           <>
-            <span className="l">Serlo<span className="c">.</span></span>
+            <span className="l">Serlo<span className="c">.</span></span>{" "}
             <span className="sub">Deine Bühne. <i /> <em>Deine Community</em></span>
           </>
         }
@@ -118,7 +119,7 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
         actions={
           <>
             <a href={SERLO_URL} {...external} className="v3-btn v3-btn-accent">
-              serlo.ch öffnen <span className="arr" aria-hidden="true">→</span>
+              serlo.ch öffnen
             </a>
             <a href={APP_STORE_URL} {...external} className="v3-btn v3-btn-ghost">
               Im App Store laden
@@ -136,23 +137,17 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
       <section className="v3-sec" aria-labelledby="h-app">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">01 / App</span>
             <h2 id="h-app">Im Browser. <span className="o">Oder als App</span></h2>
           </div>
           <article className="v3-case">
             <a href={SERLO_URL} {...external} className="v3-case-media" aria-label="Serlo: serlo.ch öffnen">
               <div className="v3-frame v3-frame-static">
-                <div className="bar"><i /><i /><i /><span>serlo.ch</span></div>
                 <div className="img">
                   <Image src="/images/serlo-preview-2026.webp" alt="Startseite der Social-App Serlo" fill sizes="(max-width: 960px) 100vw, 56vw" priority />
                 </div>
               </div>
             </a>
             <div className="v3-case-body">
-              <div className="v3-case-top">
-                <span className="v3-chip live">Live</span>
-                <span className="v3-mono">Web · iOS</span>
-              </div>
               <h3 className="v3-case-title">Kein Download nötig</h3>
               <p className="v3-case-desc">
                 Serlo läuft als vollwertige Web-App direkt im Browser: auf Handy, Tablet und Desktop.
@@ -164,7 +159,7 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
                 <li>Kostenlos</li>
               </ul>
               <a href={SERLO_URL} {...external} className="v3-link">
-                serlo.ch öffnen <span className="arr" aria-hidden="true">→</span>
+                serlo.ch öffnen
               </a>
             </div>
           </article>
@@ -174,7 +169,6 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
       <section className="v3-sec" aria-labelledby="h-features">
         <div className="v3-wrap">
           <div className="v3-sec-head">
-            <span className="num">02 / Funktionen</span>
             <h2 id="h-features">Alles drin für deine <span className="c">Community</span></h2>
             <p>Von kurzen Videos bis zum Live-Stream mit Geschenken. Serlo bringt Creator und Community zusammen.</p>
           </div>
@@ -193,22 +187,21 @@ export default async function SerloPage({ params }: { params: Promise<{ lang: st
       <section className="v3-sec" aria-labelledby="h-start">
         <div className="v3-wrap">
           <div className="v3-sec-head">
-            <span className="num">03 / Start</span>
             <h2 id="h-start">Sei dabei auf <span className="c">Serlo</span></h2>
             <p>Kostenlos im Browser oder auf dem iPhone.</p>
           </div>
           <div className="v3-cta-row">
             <a href={SERLO_URL} {...external} className="v3-btn v3-btn-accent">
-              serlo.ch öffnen <span className="arr" aria-hidden="true">→</span>
+              serlo.ch öffnen
             </a>
             <a href={APP_STORE_URL} {...external} className="v3-btn v3-btn-ghost">
               Im App Store laden
             </a>
           </div>
           <nav className="v3-links" aria-label="Rechtliches und Kontakt" style={{ marginTop: "clamp(48px, 6vw, 88px)" }}>
-            <Link href={`/${lang}/vibes/datenschutz`}>Datenschutzerklärung<span>Serlo →</span></Link>
-            <Link href={`/${lang}/vibes/agb`}>Nutzungsbedingungen<span>Serlo →</span></Link>
-            <a href="mailto:zaurhatu@gmail.com">Kontakt<span>E-Mail →</span></a>
+            <Link href={`/${lang}/vibes/datenschutz`}>Datenschutzerklärung<span>Serlo</span></Link>
+            <Link href={`/${lang}/vibes/agb`}>Nutzungsbedingungen<span>Serlo</span></Link>
+            <a href="mailto:zaurhatu@gmail.com">Kontakt<span>E-Mail</span></a>
           </nav>
         </div>
       </section>

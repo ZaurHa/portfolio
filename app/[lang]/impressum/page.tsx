@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../../../components/Link";
 import type { Metadata } from "next";
 import { getDictionary, type Locale } from "../../../lib/i18n";
 import { pageMetadata } from "../../../lib/seo";
@@ -19,20 +19,20 @@ export default async function Impressum({ params }: { params: Promise<{ lang: st
   return (
     <div className="v3">
       <div className="v3-wrap v3-legal">
-        <span className="v3-mono"><span className="v3-dot" />{t.subtitle}</span>
+        <span className="v3-mono">{t.subtitle}</span>
         <h1>{t.title}</h1>
         <p className="v3-mono stand">BrandWerkX · Zaur Hatuev · Geretsried</p>
 
         <section>
           <h2>{t.responsible}</h2>
-          <div><p>BrandWerkX, Inhaber Zaur Hatuev<br />Steiner Ring 64<br />82538 Geretsried<br />Deutschland</p></div>
+          <div><p>{locale === "de" ? "BrandWerkX, Inhaber Zaur Hatuev" : "BrandWerkX, owner: Zaur Hatuev"}<br />Steiner Ring 64<br />82538 Geretsried<br />{locale === "de" ? "Deutschland" : "Germany"}</p></div>
         </section>
         <section>
           <h2>{t.contactTitle}</h2>
           <div>
             <p>
-              Telefon: <a href="tel:+491728471641">0172 8471641</a><br />
-              E-Mail: <a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a><br />
+              {locale === "de" ? "Telefon" : "Phone"}: <a href="tel:+491728471641">{locale === "de" ? "0172 8471641" : "+49 172 8471641"}</a><br />
+              {locale === "de" ? "E-Mail" : "Email"}: <a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a><br />
               Website: <a href="https://brandwerkx.de">brandwerkx.de</a>
             </p>
           </div>
@@ -54,14 +54,14 @@ export default async function Impressum({ params }: { params: Promise<{ lang: st
           <div>
             <p>
               {locale === "de"
-                ? "Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
-                : "I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."}
+                ? "Ich nehme nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und bin dazu auch nicht verpflichtet."
+                : "I do not take part in dispute resolution proceedings before a consumer arbitration board and am not obliged to do so."}
             </p>
           </div>
         </section>
         <section>
           <h2>{locale === "de" ? "Datenschutz" : "Privacy"}</h2>
-          <div><p><Link href={`/${lang}/datenschutz`}>{d.footer.datenschutz} →</Link></p></div>
+          <div><p><Link href={`/${lang}/datenschutz`}>{d.footer.datenschutz}</Link></p></div>
         </section>
       </div>
     </div>

@@ -1,11 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import Link from "../Link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LOESUNGEN_BASIS, loesungGegenstueck } from "../../lib/loesungen-pfade";
 
 export type ShellLang = "de" | "ru" | "en";
+
+/** Öffentlicher Kanal, kein Weg für Nachrichten */
+const TELEGRAM = "https://t.me/brandwerkxy";
+const LINKEDIN = "https://www.linkedin.com/in/zaur-hatuev-8559b91a1/";
 
 const RU_DE_MAP: [string, string][] = [
   ["/ru", "/de"],
@@ -15,6 +19,7 @@ const RU_DE_MAP: [string, string][] = [
   ["/ru/sajt-dlya-salona-krasoty", "/de/webdesign/kosmetikstudio"],
   ["/ru/ceny-i-pravila-v-germanii", "/de/webdesign/website-kosten"],
   ["/ru/kontakt", "/de/kontakt"],
+  ["/ru/datenschutz", "/de/datenschutz"],
 ];
 
 function getTargetHref(pathname: string, current: ShellLang, target: ShellLang): string {
@@ -27,6 +32,7 @@ function getTargetHref(pathname: string, current: ShellLang, target: ShellLang):
     if (clean === "/en" || clean === "/de") return "/ru";
     if (clean === "/en/projekte") return "/ru/proekty";
     if (clean === "/en/kontakt") return "/ru/kontakt";
+    if (clean === "/en/datenschutz") return "/ru/datenschutz";
     if (clean === "/de/leistungen" || clean === "/en/leistungen") return "/ru/ceny-i-pravila-v-germanii";
     return "/ru";
   }
@@ -36,6 +42,7 @@ function getTargetHref(pathname: string, current: ShellLang, target: ShellLang):
     if (target === "de") return direct ? direct[1] : "/de";
     if (clean === "/ru/proekty") return "/en/projekte";
     if (clean === "/ru/kontakt") return "/en/kontakt";
+    if (clean === "/ru/datenschutz") return "/en/datenschutz";
     if (clean === "/ru/ceny-i-pravila-v-germanii") return "/en/leistungen";
     return "/en";
   }
@@ -43,7 +50,7 @@ function getTargetHref(pathname: string, current: ShellLang, target: ShellLang):
   // DE <-> EN
   const loesung = loesungGegenstueck(clean, target);
   if (loesung) return loesung;
-  if (clean.startsWith(`/${current}/webdesign`) || clean.startsWith(`/${current}/ki-chancen`)) {
+  if (clean.startsWith(`/${current}/webdesign`) || clean.startsWith(`/${current}/ki-chancen`) || clean.endsWith("/seite-nicht-gefunden")) {
     return `/${target}`;
   }
   if (clean.startsWith(`/${current}/`)) {
@@ -56,332 +63,355 @@ function getWhatsAppUrl(pathname: string, lang: ShellLang): string {
   const pageTag = pathname && pathname !== "/" ? ` (${pathname})` : "";
   const text =
     lang === "ru"
-      ? `Здравствуйте, Заур! Пишу с brandwerkx.de${pageTag}, хочу обсудить сайт для бизнеса.`
+      ? "Здравствуйте, Заур! Пишу с сайта brandwerkx.de, хочу поговорить о сайте."
       : lang === "en"
       ? `Hi Zaur, I am writing from brandwerkx.de${pageTag} regarding a website project.`
       : `Hallo Zaur, ich schreibe über brandwerkx.de${pageTag} wegen einer Website.`;
   return `https://wa.me/491728471641?text=${encodeURIComponent(text)}`;
 }
 
+type Ziel = { href: string; text: string; lang?: "de" | "en" | "ru" };
+
+/** Wörter und Wege wie auf der Startseite (buehnen/kern/<sprache>.html, buehnen/seiten/*.html). Dort ändern heißt auch hier ändern. */
+const WORTE: Record<
+  ShellLang,
+  {
+    sprung: string;
+    logo: string;
+    hauptmenue: string;
+    menue: string;
+    zu: string;
+    sprache: string;
+    haupt: Ziel[];
+    mehr: Ziel[];
+    daumen: string;
+    anrufen: string;
+    tel: string;
+    telKopf: string;
+    marke: string;
+    fuss: { titel: string; ziele: Ziel[] }[];
+    fussName: string;
+    kontakt: string;
+    unten: string;
+  }
+> = {
+  de: {
+    sprung: "Zum Inhalt",
+    logo: "BrandWerkX, zur Startseite",
+    hauptmenue: "Hauptmenü",
+    menue: "Menü",
+    zu: "Schließen",
+    sprache: "Sprache",
+    haupt: [
+      { href: "/de/projekte", text: "Projekte" },
+      { href: "/de/leistungen", text: "Preis" },
+      { href: "/de#ablauf", text: "Ablauf" },
+      { href: "/de/kontakt", text: "Kontakt" },
+    ],
+    mehr: [
+      { href: "/de", text: "Startseite" },
+      { href: "/de/leistungen", text: "Leistungen und Preise" },
+      { href: "/de/webdesign", text: "Branchen und Regionen" },
+      { href: LOESUNGEN_BASIS.de, text: "KI und Automatisierung" },
+      { href: "/de/ueber-mich", text: "Über mich" },
+      { href: "/muster", text: "Design-Muster" },
+    ],
+    daumen: "Kontakt",
+    anrufen: "Anrufen",
+    tel: "0172 8471641",
+    telKopf: "0172 8471641",
+    marke: "Webdesign-Studio aus Geretsried bei München: Websites für Bau, Logistik, Umzug und lokale Betriebe. 5 bis 10 Seiten für 1.500\u00a0€ pauschal.",
+    fussName: "Seiten",
+    fuss: [
+      {
+        titel: "Seiten",
+        ziele: [
+          { href: "/de/projekte", text: "Projekte und Referenzen" },
+          { href: "/de/leistungen", text: "Leistungen und Preise" },
+          { href: "/de/webdesign/website-kosten", text: "Was kostet eine Website?" },
+          { href: "/de/webdesign", text: "Branchen und Regionen" },
+          { href: LOESUNGEN_BASIS.de, text: "KI und Automatisierung" },
+          { href: "/de/ueber-mich", text: "Über mich" },
+          { href: "/muster", text: "Design-Muster" },
+        ],
+      },
+      {
+        titel: "Für wen und wo",
+        ziele: [
+          { href: "/de/webdesign/handwerker", text: "Handwerk und Bau" },
+          { href: "/de/webdesign/logistik-und-transport", text: "Logistik und Transport" },
+          { href: "/de/webdesign/umzugsunternehmen", text: "Umzugs\u00adunternehmen" },
+          { href: "/de/webdesign/geretsried", text: "Webdesign Geretsried" },
+          { href: "/de/webdesign/oberland", text: "Webdesign Wolfratshausen und Bad\u00a0Tölz" },
+          { href: "/de/webdesign/muenchen", text: "Webdesign München" },
+        ],
+      },
+      {
+        titel: "Mehr",
+        ziele: [
+          { href: "/ru", text: "По-русски", lang: "ru" },
+          { href: "/en", text: "English", lang: "en" },
+          { href: TELEGRAM, text: "Telegram-Kanal" },
+          { href: LINKEDIN, text: "LinkedIn" },
+          { href: "/de/impressum", text: "Impressum" },
+          { href: "/de/datenschutz", text: "Datenschutz" },
+        ],
+      },
+    ],
+    kontakt: "Kontakt",
+    unten: "BrandWerkX, Zaur Hatuev, Geretsried bei München",
+  },
+  en: {
+    sprung: "Skip to content",
+    logo: "BrandWerkX, to the homepage",
+    hauptmenue: "Main menu",
+    menue: "Menu",
+    zu: "Close",
+    sprache: "Language",
+    haupt: [
+      { href: "/en/projekte", text: "Projects" },
+      { href: "/en/leistungen", text: "Price" },
+      { href: "/en#ablauf", text: "How it works" },
+      { href: "/en/kontakt", text: "Contact" },
+    ],
+    mehr: [
+      { href: "/en", text: "Home" },
+      { href: "/en/leistungen", text: "Services and prices" },
+      { href: LOESUNGEN_BASIS.en, text: "AI and automation" },
+      { href: "/en/ueber-mich", text: "About me" },
+      { href: "/muster", text: "Sample designs" },
+      { href: "/en/kontakt", text: "Send an inquiry" },
+    ],
+    daumen: "Contact",
+    anrufen: "Call",
+    tel: "+49 172 8471641",
+    telKopf: "+49 172 8471641",
+    marke: "Web design studio in Geretsried near Munich: websites for construction, logistics, moving and local businesses. 5 to 10 pages for €1,500 fixed.",
+    fussName: "Pages",
+    fuss: [
+      {
+        titel: "Pages",
+        ziele: [
+          { href: "/en/projekte", text: "Projects" },
+          { href: "/en/leistungen", text: "Services and prices" },
+          { href: LOESUNGEN_BASIS.en, text: "AI and automation" },
+          { href: "/en/ueber-mich", text: "About me" },
+          { href: "/muster", text: "Sample designs" },
+        ],
+      },
+      {
+        titel: "In German",
+        ziele: [
+          { href: "/de/projekte", text: "Projekte und Referenzen", lang: "de" },
+          { href: "/de/leistungen", text: "Leistungen und Preise", lang: "de" },
+          { href: "/de/webdesign/handwerker", text: "Handwerk und Bau", lang: "de" },
+          { href: "/de/webdesign/logistik-und-transport", text: "Logistik und Transport", lang: "de" },
+          { href: "/de/webdesign/umzugsunternehmen", text: "Umzugs\u00adunternehmen", lang: "de" },
+          { href: LOESUNGEN_BASIS.de, text: "KI und Automatisierung", lang: "de" },
+          { href: "/de/webdesign/geretsried", text: "Webdesign Geretsried", lang: "de" },
+          { href: "/de/webdesign/oberland", text: "Webdesign Wolfratshausen und Bad\u00a0Tölz", lang: "de" },
+          { href: "/de/webdesign/muenchen", text: "Webdesign München", lang: "de" },
+        ],
+      },
+      {
+        titel: "More",
+        ziele: [
+          { href: "/de", text: "Deutsch", lang: "de" },
+          { href: "/ru", text: "По-русски", lang: "ru" },
+          { href: TELEGRAM, text: "Telegram channel" },
+          { href: LINKEDIN, text: "LinkedIn" },
+          { href: "/en/impressum", text: "Legal Notice" },
+          { href: "/en/datenschutz", text: "Privacy Policy" },
+        ],
+      },
+    ],
+    kontakt: "Contact",
+    unten: "BrandWerkX, Zaur Hatuev, Geretsried near Munich",
+  },
+  ru: {
+    sprung: "Перейти к содержанию",
+    logo: "BrandWerkX, на главную",
+    hauptmenue: "Главное меню",
+    menue: "Меню",
+    zu: "Закрыть",
+    sprache: "Язык",
+    haupt: [
+      { href: "/ru/proekty", text: "Проекты" },
+      { href: "/ru/ceny-i-pravila-v-germanii", text: "Цены" },
+      { href: "/ru#schritte", text: "Этапы" },
+      { href: "/ru/kontakt", text: "Контакты" },
+    ],
+    mehr: [
+      { href: "/ru", text: "Главная" },
+      { href: "/ru/proekty", text: "Проекты и кейсы" },
+      { href: "/ru/sajt-dlya-stroitelnoj-firmy", text: "Для стройки и ремонта" },
+      { href: "/ru/sajt-dlya-logistiki-i-perevozok", text: "Для логистики и переездов" },
+      { href: "/ru/sajt-dlya-salona-krasoty", text: "Для салонов красоты" },
+      { href: "/ru/ceny-i-pravila-v-germanii", text: "Цены, Impressum и DSGVO" },
+    ],
+    daumen: "Контакты",
+    anrufen: "Позвонить",
+    tel: "+49 172 8471641",
+    telKopf: "+49 172 8471641",
+    marke: "Студия дизайна и разработки сайтов в Германии на русском, немецком и английском. Стройка, логистика, переезды и локальный бизнес. Сайт до\u00a010\u00a0страниц на\u00a0одном языке стоит 1.500\u00a0€, НДС не\u00a0добавляется (§\u00a019\u00a0UStG).",
+    fussName: "Разделы сайта",
+    fuss: [
+      {
+        titel: "На русском",
+        ziele: [
+          { href: "/ru", text: "Разработка сайтов в Германии" },
+          { href: "/ru/proekty", text: "Реальные проекты" },
+          { href: "/ru/sajt-dlya-stroitelnoj-firmy", text: "Сайт для строительной фирмы" },
+          { href: "/ru/sajt-dlya-logistiki-i-perevozok", text: "Логистика и переезды" },
+          { href: "/ru/sajt-dlya-salona-krasoty", text: "Салон красоты и массаж" },
+          { href: "/ru/ceny-i-pravila-v-germanii", text: "Цены, Impressum и DSGVO" },
+        ],
+      },
+      {
+        titel: "Другие разделы",
+        ziele: [
+          { href: "/de", text: "Deutsch", lang: "de" },
+          { href: "/en", text: "English", lang: "en" },
+          { href: LOESUNGEN_BASIS.de, text: "ИИ-ассистенты и автоматизация (DE)" },
+          { href: "/de/webdesign/geretsried", text: "Веб-дизайн Герецрид (DE)" },
+          { href: "/de/webdesign/muenchen", text: "Веб-дизайн Мюнхен (DE)" },
+        ],
+      },
+      {
+        titel: "Каналы и правовая информация",
+        ziele: [
+          { href: TELEGRAM, text: "Telegram-канал" },
+          { href: LINKEDIN, text: "LinkedIn" },
+          { href: "/de/impressum", text: "Impressum (DE)" },
+          { href: "/ru/datenschutz", text: "Конфиденциаль\u00adность" },
+        ],
+      },
+    ],
+    kontakt: "Контакты",
+    unten: "BrandWerkX, Заур Хатуев, Герецрид под Мюнхеном",
+  },
+};
+
+const SPRACHEN: { lang: ShellLang; kurz: string; name: string; sagt: string }[] = [
+  { lang: "de", kurz: "DE", name: "Deutsch", sagt: "DE, auf Deutsch" },
+  { lang: "ru", kurz: "RU", name: "Русский", sagt: "RU, по-русски" },
+  { lang: "en", kurz: "EN", name: "English", sagt: "EN, in English" },
+];
+
+/** Kopf, Menü, Fuß und die Leiste für den Daumen: gleiches Aussehen und gleiche Wörter wie auf der Startseite. */
 export default function RefokusShell({
   lang,
+  jahr,
+  logo,
   children,
 }: {
   lang: ShellLang;
+  /** Beim Bauen festgelegt (lib/root.tsx), damit der Browser zu Neujahr nichts anderes ausrechnet als im fertigen HTML steht. */
+  jahr: number;
+  logo: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname() || `/${lang}`;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const drawerRef = useRef<HTMLElement | null>(null);
-  const year = new Date().getFullYear();
+  const menue = useRef<HTMLDialogElement>(null);
+  const w = WORTE[lang];
+  // Auf der Fehlerseite führen die Sprachen zur Startseite, die falsche Adresse gibt es ja auch in keiner anderen Sprache
+  const [verirrt, setVerirrt] = useState(false);
+  useEffect(() => setVerirrt(!!document.querySelector(".v3-404")), [pathname]);
+  const weg = verirrt ? `/${lang}/seite-nicht-gefunden` : pathname;
+  const wa = getWhatsAppUrl(verirrt ? "" : pathname, lang);
+  const kontaktseite = `/${lang}/kontakt`;
 
   useEffect(() => {
-    setMenuOpen(false);
+    menue.current?.close();
   }, [pathname]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
-  const homeHref = `/${lang}`;
-  const contactHref = lang === "ru" ? "/ru/kontakt" : `/${lang}/kontakt`;
-
-  const mainLinks =
-    lang === "ru"
-      ? [
-          { href: "/ru", label: "Главная" },
-          { href: "/ru/proekty", label: "Проекты и кейсы" },
-          { href: "/ru/sajt-dlya-stroitelnoj-firmy", label: "Для стройки и ремонта" },
-          { href: "/ru/sajt-dlya-logistiki-i-perevozok", label: "Для логистики и переездов" },
-          { href: "/ru/sajt-dlya-salona-krasoty", label: "Для салонов красоты" },
-          { href: "/ru/ceny-i-pravila-v-germanii", label: "Цены, Impressum и DSGVO" },
-          { href: "/ru/kontakt", label: "Обсудить проект" },
-        ]
-      : lang === "en"
-      ? [
-          { href: "/en", label: "Home" },
-          { href: "/en/projekte", label: "Selected projects" },
-          { href: "/en/leistungen", label: "Services & pricing" },
-          { href: LOESUNGEN_BASIS.en, label: "AI & automation" },
-          { href: "/muster", label: "Design references" },
-          { href: "/en/ueber-mich", label: "About Zaur" },
-          { href: "/en/kontakt", label: "Start a project" },
-        ]
-      : [
-          { href: "/de", label: "Startseite" },
-          { href: "/de/projekte", label: "Ausgewählte Projekte" },
-          { href: "/de/leistungen", label: "Leistungen & Preise" },
-          { href: "/de/webdesign", label: "Branchen & Regionen" },
-          { href: LOESUNGEN_BASIS.de, label: "KI & Automatisierung" },
-          { href: "/de/ueber-mich", label: "Über mich" },
-          { href: "/de/kontakt", label: "Projekt anfragen" },
-        ];
-
-  const subLinks =
-    lang === "ru"
-      ? [
-          { href: "/de", label: "Deutsch (DE)" },
-          { href: "/en", label: "English (EN)" },
-          { href: "/de/impressum", label: "Impressum (DE)" },
-          { href: "/de/datenschutz", label: "Datenschutz (DE)" },
-        ]
-      : lang === "en"
-      ? [
-          { href: "/de", label: "Deutsch (DE)" },
-          { href: "/ru", label: "По-русски (RU)" },
-          { href: "/en/impressum", label: "Legal Notice" },
-          { href: "/en/datenschutz", label: "Privacy Policy" },
-        ]
-      : [
-          { href: "/de/webdesign/handwerker", label: "Handwerk & Bau" },
-          { href: "/de/webdesign/logistik-und-transport", label: "Logistik" },
-          { href: "/de/webdesign/umzugsunternehmen", label: "Umzug" },
-          { href: "/de/webdesign/geretsried", label: "Geretsried" },
-          { href: "/muster", label: "Design-Muster" },
-          { href: "/ru", label: "По-русски (RU)" },
-        ];
-
-  const deHref = getTargetHref(pathname, lang, "de");
-  const ruHref = getTargetHref(pathname, lang, "ru");
-  const enHref = getTargetHref(pathname, lang, "en");
+  const ziel = (z: Ziel) => (
+    <Link
+      key={z.href + z.text}
+      href={z.href}
+      lang={z.lang}
+      hrefLang={z.lang}
+      aria-current={pathname === z.href ? "page" : undefined}
+      {...(z.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {z.text}
+    </Link>
+  );
+  // eslint-disable-next-line @next/next/no-img-element
+  const marke = (laden: "eager" | "lazy") => <img src={logo} width={1298} height={247} alt="BrandWerkX" loading={laden} />;
 
   return (
-    <div className="site-shell min-h-screen">
-      <a href="#main" className="v3-skip">
-        {lang === "ru" ? "Перейти к содержанию" : lang === "en" ? "Skip to content" : "Zum Inhalt springen"}
-      </a>
+    <div className="site-shell">
+      <a href="#main" className="sprung">{w.sprung}</a>
 
-      {/* Top Scroll Progress Hairline */}
-      <div className="rf-progress" aria-hidden="true">
-        <div className="rf-progress-bar" data-rf-progress />
-      </div>
-
-      {/* Custom Cursor & Floating Live-Video Hover Preview (Desktop Pointer) */}
-      <div className="rf-cursor" data-rf-cursor aria-hidden="true">
-        <div className="rf-cursor-ring">
-          <span className="rf-cursor-label" data-rf-cursor-label>
-            {lang === "ru" ? "КЕЙС" : lang === "en" ? "CASE" : "PROJEKT"}
-          </span>
-        </div>
-      </div>
-
-      {/* Adaptive 3-Part Sticky Refokus Navbar */}
-      <header className="rf-nav" data-rf-nav data-theme="dark">
-        <div className="rf-nav-left">
-          <button
-            type="button"
-            className="rf-pill rf-pill-solid rf-slide-btn rf-magnetic"
-            onClick={() => setMenuOpen(true)}
-            aria-expanded={menuOpen}
-            aria-controls="rf-drawer"
-            aria-label={lang === "ru" ? "Открыть меню" : lang === "en" ? "Open menu" : "Menü öffnen"}
-          >
-            <span className="lbl">
-              <span>{lang === "ru" ? "Меню" : lang === "en" ? "Menu" : "Menü"}</span>
-            </span>
-          </button>
-        </div>
-
-        <div className="rf-nav-center">
-          <Link href={homeHref} className="rf-logo rf-magnetic" aria-label="BrandWerkX">
-            BrandWerk<span>X</span>
-          </Link>
-        </div>
-
-        <div className="rf-nav-right">
-          <div
-            className="rf-lang-pill rf-magnetic"
-            role="navigation"
-            aria-label={lang === "ru" ? "Выбор языка" : lang === "en" ? "Choose language" : "Sprache wählen"}
-          >
-            <Link href={deHref} lang="de" className={lang === "de" ? "active" : undefined}>
-              DE
-            </Link>
-            <Link href={ruHref} lang="ru" className={lang === "ru" ? "active" : undefined}>
-              RU
-            </Link>
-            <Link href={enHref} lang="en" className={lang === "en" ? "active" : undefined}>
-              EN
-            </Link>
+      <header className="kopf">
+        <Link href={`/${lang}`} className="logo" aria-label={w.logo}>{marke("eager")}</Link>
+        <nav aria-label={w.hauptmenue}>{w.haupt.map(ziel)}</nav>
+        <div className="rechts">
+          <div className="sprachen" role="group" aria-label={w.sprache}>
+            {SPRACHEN.map((s) =>
+              s.lang === lang ? (
+                <b key={s.lang}>{s.kurz}</b>
+              ) : (
+                <Link key={s.lang} href={getTargetHref(weg, lang, s.lang)} lang={s.lang} hrefLang={s.lang} aria-label={s.sagt}>{s.kurz}</Link>
+              ),
+            )}
           </div>
-          <Link href={contactHref} className="rf-pill rf-pill-outline rf-slide-btn rf-magnetic">
-            <span className="lbl">
-              <span>{lang === "ru" ? "Контакт" : lang === "en" ? "Contact" : "Kontakt"}</span>
-            </span>
-          </Link>
+          <a className="tel" href="tel:+491728471641">{w.telKopf}</a>
+          <a className="knopf klein" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <button type="button" className="menueknopf" aria-haspopup="dialog" onClick={() => menue.current?.showModal()}>{w.menue}</button>
         </div>
       </header>
 
-      {/* Floating Dark Navigation Drawer */}
-      <div
-        className={`rf-drawer-backdrop${menuOpen ? " open" : ""}`}
-        onClick={() => setMenuOpen(false)}
-        aria-hidden="true"
-      />
-      <aside
-        id="rf-drawer"
-        ref={drawerRef}
-        className={`rf-drawer${menuOpen ? " open" : ""}`}
-        aria-label={lang === "ru" ? "Навигация" : lang === "en" ? "Navigation" : "Navigation"}
-      >
-        <div className="rf-drawer-top">
-          <span style={{ fontFamily: "var(--rf-mono)", fontSize: 11, letterSpacing: "0.1em", color: "var(--rf-gray)" }}>
-            {lang === "ru" ? "BRANDWERKX / МЕНЮ" : lang === "en" ? "BRANDWERKX / MENU" : "BRANDWERKX / MENÜ"}
-          </span>
-          <button
-            type="button"
-            className="rf-pill rf-pill-outline"
-            style={{ height: 30, padding: "0 12px", display: "inline-flex" }}
-            onClick={() => setMenuOpen(false)}
-          >
-            {lang === "ru" ? "Закрыть" : lang === "en" ? "Close" : "Schließen"}
-          </button>
-        </div>
+      <main id="main" tabIndex={-1}>{children}</main>
 
-        <nav className="rf-drawer-nav">
-          {mainLinks.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={pathname === item.href ? "is-active" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-              <span>{String(i + 1).padStart(2, "0")}</span>
-            </Link>
-          ))}
+      <footer className="fuss">
+        <div className="fuss-marke">
+          <Link href={`/${lang}`} aria-label={w.logo}>{marke("lazy")}</Link>
+          <p>{w.marke}</p>
+        </div>
+        <nav aria-label={w.fussName}>
+          {w.fuss.slice(0, 2).map((g) => <div key={g.titel}><h3>{g.titel}</h3>{g.ziele.map(ziel)}</div>)}
+          <div>
+            <h3>{w.kontakt}</h3>
+            <a href="tel:+491728471641">{w.tel}</a>
+            <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="mailto:zaur@brandwerkx.de">zaur@<wbr />brandwerkx.de</a>
+            {ziel({ href: kontaktseite, text: lang === "ru" ? "Связаться на русском" : lang === "en" ? "Contact page" : "Kontaktseite" })}
+          </div>
+          {w.fuss.slice(2).map((g) => <div key={g.titel}><h3>{g.titel}</h3>{g.ziele.map(ziel)}</div>)}
         </nav>
-
-        <div className="rf-drawer-sub">
-          {subLinks.map((s) => (
-            <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)}>
-              {s.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="rf-drawer-foot">
-          <span>{lang === "ru" ? "Герецрид · вся Германия" : lang === "en" ? "Geretsried · Remote DE" : "Geretsried & bundesweit"}</span>
-          <a href="tel:+491728471641" style={{ color: "#FFFFFF" }}>
-            {lang === "ru" ? "+49 172 8471641" : "0172 8471641"}
-          </a>
-        </div>
-      </aside>
-
-      <main id="main" tabIndex={-1}>
-        {children}
-      </main>
-
-      {/* WhatsApp FAB with page-specific context */}
-      <a
-        href={getWhatsAppUrl(pathname, lang)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={lang === "ru" ? "Написать в WhatsApp" : lang === "en" ? "Message on WhatsApp" : "Per WhatsApp schreiben"}
-        className="rf-wa-fab rf-magnetic"
-      >
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-          <path d="M16 2C8.268 2 2 8.268 2 16c0 2.466.661 4.876 1.917 6.992L2 30l7.244-1.889A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.44 11.44 0 01-5.84-1.604l-.418-.25-4.3 1.12 1.15-4.18-.274-.43A11.46 11.46 0 014.5 16C4.5 9.596 9.596 4.5 16 4.5S27.5 9.596 27.5 16 22.404 27.5 16 27.5zm6.29-8.61c-.344-.172-2.035-1.003-2.35-1.118-.315-.115-.544-.172-.773.172-.229.344-.886 1.118-1.087 1.347-.2.229-.4.258-.744.086-.344-.172-1.452-.535-2.766-1.707-1.022-.912-1.713-2.037-1.913-2.381-.2-.344-.021-.53.15-.7.155-.154.344-.4.516-.6.172-.2.229-.344.344-.573.115-.229.057-.43-.029-.6-.086-.172-.773-1.864-1.059-2.552-.278-.668-.562-.578-.773-.588l-.658-.011c-.229 0-.6.086-.915.43-.315.344-1.2 1.175-1.2 2.867s1.228 3.326 1.4 3.555c.172.229 2.416 3.69 5.853 5.175.818.353 1.456.564 1.952.721.821.261 1.568.224 2.159.136.659-.099 2.035-.831 2.322-1.634.287-.803.287-1.491.2-1.634-.086-.143-.315-.229-.659-.4z" />
-        </svg>
-      </a>
-
-      {/* Unified Multi-Page Footer */}
-      <footer className="rf-footer">
-        <div className="rf-container">
-          <div className="rf-footer-grid">
-            <div className="rf-footer-col">
-              <Link href={homeHref} className="rf-logo" style={{ marginBottom: 14, display: "inline-flex" }}>
-                BrandWerk<span>X</span>
-              </Link>
-              <p style={{ fontSize: 14, lineHeight: 1.6, maxWidth: 320, margin: 0 }}>
-                {lang === "ru"
-                  ? "Студия разработки сайтов в Германии на русском, немецком и английском. Стройка, логистика, переезды и локальный бизнес. От 1.500 € без НДС (§ 19 UStG)."
-                  : lang === "en"
-                  ? "Web design studio in Geretsried near Munich: custom websites for construction, logistics, moving and local businesses. Fixed price from €1,500."
-                  : "Webdesign-Studio aus Geretsried bei München: Websites für Bau, Logistik, Umzug und lokale Betriebe. Gebaut für Google, Maps und ChatGPT. Ab 1.500 € pauschal."}
-              </p>
-            </div>
-
-            <div className="rf-footer-col">
-              <h3>{lang === "ru" ? "На русском (RU)" : "Deutsch & Branchen"}</h3>
-              <ul>
-                {lang === "ru" ? (
-                  <>
-                    <li><Link href="/ru">Разработка сайтов в Германии</Link></li>
-                    <li><Link href="/ru/proekty">Реальные проекты</Link></li>
-                    <li><Link href="/ru/sajt-dlya-stroitelnoj-firmy">Сайт для строительной фирмы</Link></li>
-                    <li><Link href="/ru/sajt-dlya-logistiki-i-perevozok">Логистика и переезды</Link></li>
-                    <li><Link href="/ru/sajt-dlya-salona-krasoty">Салон красоты и массаж</Link></li>
-                    <li><Link href="/ru/ceny-i-pravila-v-germanii">Цены, Impressum и DSGVO</Link></li>
-                  </>
-                ) : (
-                  <>
-                    <li><Link href="/de/projekte">Projekte &amp; Referenzen</Link></li>
-                    <li><Link href="/de/leistungen">Leistungen &amp; Preise</Link></li>
-                    <li><Link href="/de/webdesign/handwerker">Website für Handwerker &amp; Bau</Link></li>
-                    <li><Link href="/de/webdesign/logistik-und-transport">Logistik &amp; Transport</Link></li>
-                    <li><Link href="/de/webdesign/umzugsunternehmen">Umzugsunternehmen</Link></li>
-                    <li><Link href="/de/webdesign/geretsried">Webdesign Geretsried</Link></li>
-                  </>
-                )}
-              </ul>
-            </div>
-
-            <div className="rf-footer-col">
-              <h3>{lang === "ru" ? "Другие разделы" : "Sprachen & Themen"}</h3>
-              <ul>
-                {lang === "ru" ? (
-                  <>
-                    <li><Link href="/ru/kontakt">Связаться на русском</Link></li>
-                    <li><Link href="/de" lang="de">Deutsch: BrandWerkX (DE)</Link></li>
-                    <li><Link href="/en" lang="en">English: Web Design (EN)</Link></li>
-                    <li><Link href="/de/loesungen">ИИ-ассистенты и автоматизация (DE)</Link></li>
-                    <li><Link href="/de/webdesign/geretsried">Веб-дизайн Герецрид (DE)</Link></li>
-                    <li><Link href="/de/webdesign/muenchen">Веб-дизайн Мюнхен (DE)</Link></li>
-                  </>
-                ) : (
-                  <>
-                    <li><Link href="/de" lang="de">Deutsch: BrandWerkX</Link></li>
-                    <li><Link href="/ru" lang="ru">По-русски: Сайты в Германии</Link></li>
-                    <li><Link href="/en" lang="en">English: Web Design</Link></li>
-                    <li><Link href="/de/loesungen">KI &amp; Automatisierung</Link></li>
-                    <li><Link href="/de/webdesign/oberland">Wolfratshausen &amp; Bad Tölz</Link></li>
-                    <li><Link href="/de/webdesign/muenchen">Webdesign München</Link></li>
-                  </>
-                )}
-              </ul>
-            </div>
-
-            <div className="rf-footer-col">
-              <h3>{lang === "ru" ? "Контакты и право" : lang === "en" ? "Contact & legal" : "Kontakt & Recht"}</h3>
-              <ul>
-                <li><a href="tel:+491728471641">{lang === "ru" ? "+49 172 8471641" : "0172 8471641"}</a></li>
-                <li><a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></li>
-                <li><a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer">Telegram @brandwerkxy</a></li>
-                <li><a href="https://www.linkedin.com/in/zaur-hatuev-8559b91a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><Link href={lang === "en" ? "/en/impressum" : "/de/impressum"}>{lang === "ru" ? "Impressum (DE)" : lang === "en" ? "Legal Notice" : "Impressum"}</Link></li>
-                <li><Link href={lang === "en" ? "/en/datenschutz" : "/de/datenschutz"}>{lang === "ru" ? "Datenschutz (DE)" : lang === "en" ? "Privacy Policy" : "Datenschutz"}</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="rf-footer-bottom">
-            <span>
-              {lang === "ru"
-                ? `© ${year} BrandWerkX | Заур Хатуев | Герецрид под Мюнхеном`
-                : lang === "en"
-                ? `© ${year} BrandWerkX | Zaur Hatuev | Geretsried near Munich`
-                : `© ${year} BrandWerkX | Zaur Hatuev | Geretsried bei München`}
-            </span>
-            <span>Deutsch | По-русски | English</span>
-          </div>
-        </div>
+        <p className="fuss-klein">© {jahr} {w.unten}</p>
       </footer>
+
+      <nav className="daumen" aria-label={w.daumen}>
+        <a href="tel:+491728471641">{w.anrufen}</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <Link href={w.haupt[1].href}>{lang === "en" ? "€1,500" : "1.500\u00a0€"}</Link>
+      </nav>
+
+      {/* Ein echtes <dialog>: geschlossen ist es mit der Tabulatortaste nicht erreichbar, offen bleibt der Fokus darin, Esc schließt */}
+      <dialog
+        id="menue"
+        ref={menue}
+        aria-label={w.menue}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) menue.current?.close();
+        }}
+      >
+        <nav aria-label={w.hauptmenue}>{w.haupt.map(ziel)}</nav>
+        <p className="menue-mehr">{w.mehr.map(ziel)}</p>
+        <p className="menue-unten">
+          {SPRACHEN.map((s) =>
+            s.lang === lang ? (
+              <b key={s.lang}>{s.name}</b>
+            ) : (
+              <Link key={s.lang} href={getTargetHref(weg, lang, s.lang)} lang={s.lang} hrefLang={s.lang}>{s.name}</Link>
+            ),
+          )}
+          <button type="button" className="zu" onClick={() => menue.current?.close()}>{w.zu}</button>
+        </p>
+      </dialog>
     </div>
   );
 }

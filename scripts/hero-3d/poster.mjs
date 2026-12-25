@@ -4,7 +4,7 @@
 //   cwebp -q 80 /tmp/hero-3d-poster.png -o public/images/hero-3d-poster.webp
 //   cwebp -q 80 -resize 720 0 /tmp/hero-3d-poster.png -o public/images/hero-3d-poster-720.webp   (für Handys)
 import { createRequire } from "node:module";
-const require = createRequire(process.env.PLAYWRIGHT_FROM || "/Users/zaurhatuev/Projekte/MH Logistik Seite/website/package.json");
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url) /* PLAYWRIGHT_FROM: package.json eines Projekts mit playwright-core */;
 const { chromium } = require("playwright-core");
 const basis = process.env.BASIS || "http://127.0.0.1:4324";
 const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });

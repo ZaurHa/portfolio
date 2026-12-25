@@ -2,11 +2,10 @@ import "../globals.css";
 import "../design-v3.css";
 import "../refokus.css";
 import type { Metadata } from "next";
-import { baseMetadata, fontClassName, jsonLdRu } from "../../lib/root";
+import { baseMetadata, BUILD_YEAR, jsonLd } from "../../lib/root";
+import { buehnenDatei, SCHRIFTEN_CSS, schriftenVorab } from "../../lib/buehne";
 import RefokusShell from "../../components/refokus/RefokusShell";
-import RefokusMotionEngine from "../../components/refokus/RefokusMotionEngine";
 import RevealOnScroll from "../../components/v3/RevealOnScroll";
-import PointerFx from "../../components/v3/PointerFx";
 
 export { viewport } from "../../lib/root";
 
@@ -23,17 +22,16 @@ export const metadata: Metadata = {
 /** Eigenes Root-Layout für den gesamten russischsprachigen Hub (/ru/*): <html lang="ru">. */
 export default function RuLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" suppressHydrationWarning className={fontClassName}>
+    <html lang="ru">
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdRu) }} />
+        {schriftenVorab("ru").map((s) => <link key={s} rel="preload" href={s} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+        <style dangerouslySetInnerHTML={{ __html: SCHRIFTEN_CSS }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="rf-body min-h-screen">
-        <RefokusShell lang="ru">{children}</RefokusShell>
-        <RefokusMotionEngine />
+      <body className="rf-body">
+        <RefokusShell lang="ru" jahr={BUILD_YEAR} logo={buehnenDatei("licht/logo.webp")}>{children}</RefokusShell>
         <RevealOnScroll />
-        <PointerFx />
       </body>
     </html>
   );

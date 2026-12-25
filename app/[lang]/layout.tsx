@@ -4,10 +4,9 @@ import "../refokus.css";
 import type { Metadata } from "next";
 import type { Locale } from "../../lib/i18n";
 import RefokusShell from "../../components/refokus/RefokusShell";
-import RefokusMotionEngine from "../../components/refokus/RefokusMotionEngine";
 import RevealOnScroll from "../../components/v3/RevealOnScroll";
-import PointerFx from "../../components/v3/PointerFx";
-import { baseMetadata, fontClassName, jsonLd } from "../../lib/root";
+import { baseMetadata, BUILD_YEAR, jsonLd } from "../../lib/root";
+import { buehnenDatei, SCHRIFTEN_CSS, schriftenVorab } from "../../lib/buehne";
 
 export { viewport } from "../../lib/root";
 
@@ -27,11 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       template: "%s | BrandWerkX",
     },
     description:
-      "Web design studio from Geretsried near Munich: bespoke websites for construction, logistics, moving and local businesses in Germany. Fixed price from €1,500.",
+      "Web design studio from Geretsried near Munich: bespoke websites for construction, logistics, moving and local businesses in Germany. Fixed price: €1,500.",
   };
 }
 
-/** Root-Layout der Sprachseiten (/de, /en): Refokus-Studio-System + lokale Schriften. */
+/** Root-Layout der Sprachseiten (/de, /en): Kopf, Fuß und Schriften wie auf der Startseite. */
 export default async function LangLayout({
   children,
   params,
@@ -43,17 +42,18 @@ export default async function LangLayout({
   const locale = (lang === "en" ? "en" : "de") as Locale;
 
   return (
-    <html lang={locale} suppressHydrationWarning className={fontClassName}>
+    <html lang={locale}>
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {schriftenVorab(locale).map((s) => <link key={s} rel="preload" href={s} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+        <style dangerouslySetInnerHTML={{ __html: SCHRIFTEN_CSS }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Ohne JavaScript bleibt sonst alles unsichtbar, was beim Scrollen eingeblendet wird */}
+        <noscript><style>{"[data-rf-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>
       </head>
-      <body className="rf-body min-h-screen">
-        <RefokusShell lang={locale}>{children}</RefokusShell>
-        <RefokusMotionEngine />
+      <body className="rf-body">
+        <RefokusShell lang={locale} jahr={BUILD_YEAR} logo={buehnenDatei("licht/logo.webp")}>{children}</RefokusShell>
         <RevealOnScroll />
-        <PointerFx />
       </body>
     </html>
   );

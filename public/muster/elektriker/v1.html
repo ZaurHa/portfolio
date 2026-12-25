@@ -5,24 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex, nofollow"/>
 <title>Elektriker München | Mustermann Elektro | Meisterbetrieb</title>
-<meta name="description" content="Elektriker München ✓ Meisterbetrieb. E-Check, Notdienst 24h, Smart Home. Festpreis. ☎ 089 / 123 456 789"/>
-<link rel="preconnect" href="https://fonts.bunny.net"/>
-<link href="https://fonts.bunny.net/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<meta name="description" content="Elektriker München ✓ Meisterbetrieb. E-Check, Notdienst 24h, Smart Home. Festpreis. ☎ 089 99998-123"/>
+<link rel="stylesheet" href="/muster/schriften.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;-webkit-overflow-scrolling:touch}
-html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;overflow-x:clip;-webkit-overflow-scrolling:touch}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{font-family:'Inter',sans-serif;background:#0A0A0A;color:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.92);border-bottom:1px solid #1a1a1a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav{position:sticky;top:0;z-index:100;padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.92);border-bottom:1px solid #1a1a1a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#FFD600}
 .nav-phone{font-size:13px;font-weight:700;color:#FFD600;border:1px solid #FFD600;padding:7px 16px;letter-spacing:.04em}
 .nav-phone:hover{background:#FFD600;color:#0A0A0A}
 
 /* HERO — full viewport, industrial */
-#hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:60px;position:relative;overflow:hidden}
+#hero{margin-top:-60px;min-height:calc(100vh - var(--hinweis));min-height:calc(100svh - var(--hinweis));display:grid;grid-template-rows:1fr auto;padding-top:60px;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,214,0,.015) 80px,rgba(255,214,0,.015) 81px);pointer-events:none}
 .hero-main{display:flex;flex-direction:column;justify-content:center;padding:60px 40px 40px}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFD600;margin-bottom:24px}
@@ -82,7 +81,7 @@ h1 .yellow{color:#FFD600}
 .kontakt-left h2 span{color:#FFD600}
 .kontakt-left p{font-size:14px;color:#555;line-height:1.9;font-weight:300;margin-bottom:32px}
 .k-info{display:flex;flex-direction:column;gap:12px}
-.k-item{font-size:14px;color:#888;display:flex;align-items:center;gap:10px;font-weight:300}
+.k-item{font-size:14px;color:#888;display:flex;align-items:center;font-weight:300}
 .k-item strong{color:#fff;font-weight:500}
 form{display:flex;flex-direction:column;gap:14px}
 .field{display:flex;flex-direction:column;gap:5px}
@@ -107,7 +106,6 @@ footer a:hover{color:#FFD600}
   .hero-main{padding:40px 20px 32px}.stat{padding:20px 24px}section{width:100%}
 }
 @media(max-width:480px){
-  body{overflow-x:hidden}
   nav{padding:0 14px}
   .hero-main{padding:40px 16px 28px}
   h1{font-size:clamp(2.8rem,16vw,5rem)}
@@ -125,24 +123,55 @@ footer a:hover{color:#FFD600}
   #kontakt{padding:40px 16px}
   footer{padding:16px}
 }
+/* Hinweis: Muster mit erfundener Firma. Steht im Fluss über dem Kopf, der erste Schirm rechnet seine Höhe ab */
+:root{--hinweis:36px}
+.muster-hinweis{display:flex;justify-content:space-between;gap:24px;padding:8px 40px;background:#161616;color:#bdbdbd;font-size:13px;line-height:20px}
+.muster-hinweis a{color:#FFD600;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.muster-hinweis a+a{margin-left:14px}
+@media(max-width:820px){:root{--hinweis:76px}.muster-hinweis{display:block;padding:8px 16px}.muster-hinweis span+span{white-space:nowrap}}
+.muster-antwort{display:block;text-align:center;color:#FFD600;font-size:14px;font-weight:600;line-height:1.5}
+/* Ende Hinweis */
+/* Handy */
+@media(max-width:480px){.logo{font-size:20px;letter-spacing:.04em;white-space:nowrap}.nav-phone{white-space:nowrap;padding:9px 12px;letter-spacing:0}.stat-label{letter-spacing:.04em}}
+@media(max-width:350px){.logo{font-size:17px;letter-spacing:.02em}.nav-phone{padding:9px 8px}}
+/* Ende Handy */
+/* lesbar: Farben und Groessen nach WCAG AA */
+body:not(#_) div.hero-tag{font-size:13px}
+body:not(#_) div.stat-label{color:#7e7e7e;font-size:13px}
+body:not(#_) div.section-label{font-size:13px}
+body:not(#_) span.leistung-num{color:#7d7d7d}
+body:not(#_) div.leistung-desc{color:#7e7e7e}
+body:not(#_) div.nd-note{color:#6d5c04;font-size:13px}
+body:not(#_) .preis-items li{color:#7e7e7e}
+body:not(#_) .kontakt-left p{color:#7e7e7e}
+body:not(#_) .field label{color:#7c7c7c;font-size:13px}
+body:not(#_) footer span{color:#7c7c7c;font-size:13px}
+body:not(#_) footer a:not(:hover){color:#7c7c7c;font-size:13px}
+/* Ende lesbar */
 </style>
 </head>
 <body>
 
+<!-- Hinweis: Muster mit erfundener Firma -->
+<div class="muster-hinweis" role="note">
+  <span>Design-Muster von BrandWerkX. Firma, Bewertungen, Siegel und Preise sind erfunden.</span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> <a href="/de/datenschutz" target="_top">Datenschutz</a></span>
+</div>
+
 <nav>
   <div class="logo">⚡ Mustermann Elektro</div>
-  <a href="tel:089123456789" class="nav-phone">☎ 089 / 123 456 789</a>
+  <a href="tel:+498999998123" class="nav-phone">☎ 089 99998-123</a>
 </nav>
 
 <section id="hero">
   <div class="hero-main">
-    <div class="hero-tag">Elektriker Meisterbetrieb München</div>
+    <div class="hero-tag">Elektriker-Meisterbetrieb München</div>
     <h1>STROM.<br/><span class="yellow">SICHER.</span><br/>SOFORT</h1>
-    <p class="hero-sub">E-Check, Notdienst 24/7, Smart Home und Zählerkasten: zertifizierter Meisterbetrieb mit Festpreisgarantie. In 60 Minuten vor Ort.</p>
+    <p class="hero-sub">E-Check, Notdienst 24/7, Smart Home und Zählerkasten: Meisterbetrieb mit Festpreisgarantie. In 60 Minuten vor Ort.</p>
     <div class="hero-actions">
-      <a href="tel:089123456789" class="btn-call">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8"/></svg>
-        089 / 123 456 789
+      <a href="tel:+498999998123" class="btn-call">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        089 99998-123
       </a>
       <a href="#kontakt" class="btn-info">Angebot anfragen →</a>
     </div>
@@ -151,7 +180,7 @@ footer a:hover{color:#FFD600}
     <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Notdienst</div></div>
     <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Jahre Erfahrung</div></div>
     <div class="stat"><div class="stat-num">60'</div><div class="stat-label">Reaktionszeit</div></div>
-    <div class="stat"><div class="stat-num">4,9★</div><div class="stat-label">Google Rating</div></div>
+    <div class="stat"><div class="stat-num">4,9★</div><div class="stat-label">Beispiel-Bewertung</div></div>
   </div>
 </section>
 
@@ -159,10 +188,10 @@ footer a:hover{color:#FFD600}
   <div class="leistungen-inner">
     <div class="section-label">Leistungen</div>
     <div class="leistungen-list">
-      <div class="leistung"><span class="leistung-num">01</span><div><div class="leistung-name">E-Check & Prüfung</div><div class="leistung-desc">VDE-konforme Prüfung aller Stromkreise mit Protokoll</div></div><span class="leistung-price">ab 129 €</span></div>
+      <div class="leistung"><span class="leistung-num">01</span><div><div class="leistung-name">E-Check & Prüfung</div><div class="leistung-desc">Prüfung aller Stromkreise mit Protokoll</div></div><span class="leistung-price">ab 129 €</span></div>
       <div class="leistung"><span class="leistung-num">02</span><div><div class="leistung-name">Notdienst 24/7</div><div class="leistung-desc">Stromausfall, Kurzschluss: wir kommen in 60 Minuten</div></div><span class="leistung-price">ab 89 €</span></div>
-      <div class="leistung"><span class="leistung-num">03</span><div><div class="leistung-name">Zählerkasten erneuern</div><div class="leistung-desc">Sicherungskasten, RCD nachrüsten, VDE-Norm</div></div><span class="leistung-price">ab 490 €</span></div>
-      <div class="leistung"><span class="leistung-num">04</span><div><div class="leistung-name">Wallbox & Photovoltaik</div><div class="leistung-desc">E-Ladestation, PV-Anlage: zertifiziert & förderfähig</div></div><span class="leistung-price">ab 350 €</span></div>
+      <div class="leistung"><span class="leistung-num">03</span><div><div class="leistung-name">Zählerkasten erneuern</div><div class="leistung-desc">Sicherungskasten, RCD nachrüsten, Zählertausch</div></div><span class="leistung-price">ab 490 €</span></div>
+      <div class="leistung"><span class="leistung-num">04</span><div><div class="leistung-name">Wallbox & Photovoltaik</div><div class="leistung-desc">E-Ladestation und PV-Anlage, förderfähig</div></div><span class="leistung-price">ab 350 €</span></div>
       <div class="leistung"><span class="leistung-num">05</span><div><div class="leistung-name">Smart Home</div><div class="leistung-desc">KNX, Zigbee, HomeMatic: Licht, Heizung, Sicherheit</div></div><span class="leistung-price">Anfrage</span></div>
       <div class="leistung"><span class="leistung-num">06</span><div><div class="leistung-name">Neuinstallation</div><div class="leistung-desc">Neubau, Sanierung, Umbau: Planung bis Abnahme</div></div><span class="leistung-price">Anfrage</span></div>
     </div>
@@ -175,7 +204,7 @@ footer a:hover{color:#FFD600}
     <p>Stromausfall, Kurzschluss, Sicherung defekt: rund um die Uhr, 365 Tage.</p>
   </div>
   <div class="notdienst-right">
-    <a href="tel:089123456789" class="nd-phone">089 / 123 456 789</a>
+    <a href="tel:+498999998123" class="nd-phone">089 99998-123</a>
     <div class="nd-note">24 Stunden · 7 Tage die Woche</div>
   </div>
 </section>
@@ -221,8 +250,8 @@ footer a:hover{color:#FFD600}
     <h2>PROJEKT.<br/><span>ANFRAGEN.</span></h2>
     <p>Schreiben Sie uns oder rufen Sie direkt an. Wir antworten innerhalb von 2 Stunden.</p>
     <div class="k-info">
-      <div class="k-item"><strong>089 / 123 456 789</strong>, Mo bis Sa 7 bis 20 Uhr</div>
-      <div class="k-item"><strong>info@mustermann-elektro.de</strong></div>
+      <div class="k-item"><strong>089 99998-123</strong>, Mo bis Sa 7 bis 20 Uhr</div>
+      <div class="k-item"><strong>info@beispiel-betrieb.example</strong></div>
       <div class="k-item"><strong>80333 München</strong>, Stadtgebiet + Umland</div>
     </div>
   </div>
@@ -236,13 +265,23 @@ footer a:hover{color:#FFD600}
     </div>
     <div class="field"><label>Nachricht</label><textarea placeholder="Kurze Beschreibung..."></textarea></div>
     <button type="submit" class="submit">Anfrage senden →</button>
+    <output class="muster-antwort"></output>
   </form>
 </section>
 </div>
 
 <footer>
   <span>© 2025 Mustermann Elektro München</span>
-  <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · Website von <a href="https://brandwerkx.de">BrandWerkX</a></span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> · <a href="/de/datenschutz" target="_top">Datenschutz</a> · Website von <a href="https://brandwerkx.de" target="_top">BrandWerkX</a></span>
 </footer>
+<script>
+// Muster: Das Formular sendet nichts und sagt das auch
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var antwort = this.querySelector('.muster-antwort');
+  antwort.textContent = 'Das ist ein Muster, es wurde nichts gesendet.';
+  antwort.scrollIntoView({ block: 'nearest' });
+});
+</script>
 </body>
 </html>

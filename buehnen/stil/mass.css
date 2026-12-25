@@ -1,0 +1,204 @@
+@font-face{font-family:Mass;src:url(/buehne/schriften/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Mass;src:url(/buehne/schriften/geologica-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+/* Für Betriebsnamen wie Şahin, Kovačević oder Ταβέρνα. Der Browser lädt sie erst, wenn ein solcher Buchstabe vorkommt */
+@font-face{font-family:Mass;src:url(/buehne/schriften/geologica-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Mass;src:url(/buehne/schriften/geologica-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+460-48F,U+492-4AF,U+4B2-52F}
+@font-face{font-family:Mass;src:url(/buehne/schriften/geologica-greek-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}
+/* Schriften der Website-Skizze, laden erst mit ihr */
+@font-face{font-family:Schild;src:url(/buehne/schriften/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Schild;src:url(/buehne/schriften/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:Schild;src:url(/buehne/schriften/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(/buehne/schriften/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(/buehne/schriften/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans";src:url(/buehne/schriften/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF}
+/* Raster: Die Skala im Kopf hat 200 Striche, ein Strich ist .5vw. Rand auf 10, Spalten auf 55, 75, 100, 110, 125, 140, 145 */
+:root{--gelb:#ffc81a;--tinte:#14120c;--rot:#c4140c;--lack:#fbf6ea;--rand:5vw;--kopf:76px;--wa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--kopf);-webkit-text-size-adjust:100%;background:var(--gelb);overflow-x:clip}
+body{background:var(--gelb);color:var(--tinte);font:500 clamp(17px,1.32vw,21px)/1.45 Mass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button,select{font:inherit;color:inherit}ol,ul{list-style:none;padding:0}
+.sprung{position:fixed;left:-999px;top:0;z-index:99;background:var(--tinte);color:#fff;padding:12px 16px}.sprung:focus{left:0}
+.nur-ton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:4px;border-radius:2px}
+#buehne{display:none;position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none}.film #buehne{display:block}
+main{position:relative;z-index:1}
+.spruch,h2{font-weight:900;letter-spacing:-.045em;line-height:.94;text-wrap:balance}h2{font-size:clamp(44px,min(6.3vw,12.5svh),118px)}
+p,li{text-wrap:pretty}
+h3{font-weight:850;font-size:1.22em;line-height:1.15;letter-spacing:-.02em}
+.kurz{display:none}.fest{white-space:nowrap}
+
+/* Kopf: ein Stück Zollstock am oberen Rand. Die rote Marke misst, wie weit du auf der Seite bist */
+.kopf{position:fixed;inset:0 0 auto;z-index:20;height:var(--kopf);display:flex;align-items:center;gap:clamp(16px,2.1vw,34px);padding:0 var(--rand) 22px;background:var(--lack);font-weight:650;font-size:17px}
+.kopf a{text-decoration:none}.logo{padding:9px 0}.logo img{width:148px;filter:brightness(0)}.kopf nav{display:flex;gap:clamp(16px,1.8vw,28px);margin-left:auto}.kopf nav a,.anruf,.sprachen a{padding:12px 0}.kopf nav a{min-width:44px;text-align:center}.kopf :is(nav,.sprachen) a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.sprachen{display:flex;align-items:center}.sprachen :is(a,b){min-width:44px;text-align:center}.sprachen b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}.anruf{font-weight:850}.mehr{display:none}
+.kopf .kopfknopf{position:relative;min-height:44px;padding:0 18px;font-size:16px;margin-top:2px}.kopfknopf::after{content:"";position:absolute;inset:-4px 0}
+.skala{position:absolute;inset:auto 0 0;height:22px;border-bottom:2px solid var(--tinte);pointer-events:none}.skala canvas{position:absolute;inset:0;width:100%;height:100%}
+.skala s{position:absolute;bottom:11px;transform:translateX(-50%);font:700 11px/1 Mass;text-decoration:none;transition:opacity .15s}
+.skala b{position:absolute;left:0;top:-2px;bottom:-9px;width:3px;margin-left:-.5px;background:var(--rot);font:850 14px/1 Mass;color:var(--rot)}.skala i{position:absolute;left:3px;top:0;font-style:normal;padding:1px 4px 2px 4px}.skala .um i{left:auto;right:3px}
+#klappe{position:fixed;inset:var(--kopf) 0 auto;width:100%;max-width:none;margin:0;border:0;padding:10px var(--rand) 22px;background:var(--lack);color:var(--tinte);z-index:30}#klappe>a{display:block;font-weight:900;font-size:34px;letter-spacing:-.04em;line-height:1;padding:12px 0;text-decoration:none;border-bottom:3px solid var(--tinte)}#klappe{display:none;max-height:calc(100svh - var(--kopf));overflow:auto}#klappe[data-auf]{display:block}#klappe:popover-open{display:block}#klappe .k-menue{margin-top:14px;font-weight:650}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;background:var(--tinte);color:#fff;font-weight:750;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background .2s;white-space:nowrap}.knopf:hover{background:var(--rot)}.knopf.rot{background:var(--rot)}.knopf.rot:hover{background:#9c0f08}
+/* Wohin der Knopf führt, sieht man: WhatsApp-Zeichen vor jedem Knopf, der WhatsApp öffnet */
+.knopf.wa::before,.d-wa::before{content:"";flex:none;width:1.3em;height:1.3em;margin-right:.5em;background:currentColor;-webkit-mask:var(--wa) center/contain no-repeat;mask:var(--wa) center/contain no-repeat}
+a,button,input,select,textarea{-webkit-tap-highlight-color:rgba(20,18,12,.16)}
+.zeile{display:inline-flex;align-items:center;min-height:44px;font-weight:750;text-underline-offset:7px;text-decoration-thickness:3px}.zeile:hover{color:#8d0f08}
+.reihe{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+
+/* Start */
+.start{min-height:100svh;padding:calc(var(--kopf) + clamp(12px,3.8svh,44px)) var(--rand) 30px;position:relative;display:flex;flex-direction:column}
+.spruch{font-size:min(8.86vw,24svh);line-height:.98;margin-left:-.045em;white-space:nowrap}.spruch br{display:none}
+.start-text{width:min(37.5vw,620px);margin-top:clamp(12px,3.4svh,40px);display:grid;gap:clamp(12px,2.7svh,28px)}
+.nutzen{font-weight:800;font-size:clamp(19px,1.72vw,29px);line-height:1.22;letter-spacing:-.022em}
+.wer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.wer img{width:clamp(76px,7vw,112px);border-radius:3px}.wer b{display:block;font-weight:900;font-size:1.42em;letter-spacing:-.03em;line-height:1.2;margin-top:.12em;white-space:nowrap}
+.nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}.nf label,.hilfe,.fehler{grid-column:1/-1}.nf label,.genauer label{font-weight:800}.fehler{display:none;order:2;font-size:.92em;font-weight:800;color:#8d0f08}.fehlt .fehler{display:block}.fehlt .hilfe{display:none}.danach,.marke{display:none}.leiste{display:contents}.hilfe{font-size:.88em}
+.start :is(input,select){appearance:none;font:800 1.2em/1.2 Mass;letter-spacing:-.02em;color:var(--tinte);background:var(--lack);border:3px solid var(--tinte);border-radius:3px;padding:0 16px;width:100%;height:60px;caret-color:var(--rot)}.start input::placeholder{color:#75633f;opacity:1}.start :is(input,select):focus{outline:3px solid var(--rot);outline-offset:2px}.start .fehlt input{border-color:var(--rot)}
+.f-haus{position:absolute;right:calc(var(--rand) - 1vw);bottom:clamp(26px,5svh,54px);width:min(50vw,900px);top:calc(var(--kopf) + clamp(12px,3.8svh,44px) + min(8.86vw,24svh) + 3svh)}
+
+/* Die Belohnung: links Name, Ort und Gewerbe, rechts der Rahmen mit der ersten Skizze. Der Rahmen hängt am Fenster, nicht an der Spalte */
+.ergebnis{display:none}.f-rahmen{position:absolute;left:35.5vw;right:2.5vw;top:calc(var(--kopf) + 2.4svh);height:calc(100svh - var(--kopf) - 5.4svh);visibility:hidden}#skizze{display:none}
+.zeigt .f-haus,.zeigt :is(.nutzen,.wer,.hilfe,.nf .knopf,.start-text>.reihe,.vor){display:none}.zeigt .danach{display:inline}
+.zeigt .spruch{font-size:2.76vw}.zeigt .start-text{grid-template-columns:minmax(0,1fr);width:28.2vw;margin-top:clamp(10px,3.4svh,38px);gap:clamp(10px,2svh,21px)}.zeigt .nf{order:2;grid-template-columns:minmax(0,1fr);gap:6px}
+.zeigt .ergebnis{display:contents}.ergebnis h2{order:1;font-size:min(3.78vw,8.4svh);margin-bottom:.1em}.arten{order:3}.genauer{order:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.genauer label{display:grid;gap:6px;font-size:.88em}.start .genauer :is(input,select){font-size:1.02rem;height:50px;padding:0 12px;text-overflow:ellipsis}
+.start .genauer select{padding-right:34px;background:var(--lack) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314120c' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 12px center/14px}
+.besprechen{order:5}.wege{font-size:.88em}.ergebnis .wege{order:6;margin-top:-.4em}.wege a{font-weight:750;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 0}.wege a:hover{color:#8d0f08}.ehrlich{order:7;font-size:.88em}.teilen{border:0;background:none;padding:0;cursor:pointer;color:inherit;font-weight:750}.ergebnis>.teilen{order:8;justify-self:start;text-decoration:underline;margin-top:-.3em}.genauer .teilen{display:none}.teilen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.zeigt :is(.ergebnis>*){animation:kommt .5s .45s both}@keyframes kommt{from{opacity:0;transform:translateY(10px)}}
+.arten p{font-weight:800;margin-bottom:8px}.liste{display:flex;flex-wrap:wrap;gap:8px}.liste button{min-height:44px;padding:0 14px;border:3px solid var(--tinte);border-radius:3px;background:var(--lack);font-weight:700;font-size:.92em;cursor:pointer}.liste button:hover{background:#fff}
+html:not(.fragt) .arten,.fragt .g-wahl,.eigen .g-wahl,html:not(.eigen) .g-wort{display:none}.zeigt.fragt .genauer{grid-template-columns:minmax(0,1fr)}.fragt .genauer label{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.fragt .liste button{padding:0 11px}
+/* Gewerbe nicht erkannt: Dann steht die Frage groß oben, und alles bis zum roten Knopf passt auf jeden Laptop */
+@media (min-width:861px),(min-width:601px) and (orientation:landscape){.fragt .ergebnis h2,.fragt .ehrlich,.fragt .ergebnis>.teilen{display:none}.fragt .arten{order:1}.fragt .arten p{font-weight:900;letter-spacing:-.045em;line-height:.96;font-size:min(3.5vw,7.4svh);margin-bottom:.42em;text-wrap:balance}.fragt .liste button{animation:kommt .4s both}}
+
+/* So suchen Leute: Der Zollstock wird zum Suchfeld, darin tippt jemand */
+.gefunden{padding:clamp(40px,10svh,110px) var(--rand) clamp(50px,13svh,140px)}
+.f-suche{position:relative;width:min(100%,calc(46svh*3.419));aspect-ratio:4.24/1.24;margin-top:clamp(18px,4svh,44px)}
+.sucht{position:absolute;left:7.6%;right:20.5%;top:16.6%;bottom:16.6%;display:flex;align-items:center;font-weight:900;letter-spacing:-.045em;line-height:1.04;white-space:pre;font-size:var(--g,5vw)}.sucht i{display:inline-block;vertical-align:-.12em;width:.075em;height:.94em;margin-left:.05em;background:var(--rot);animation:blinkt 1.1s steps(1) infinite}.sucht b{font-weight:inherit}.sucht .tippt i{animation:none}.sucht .fertig i{visibility:hidden}
+.lupe{position:absolute;right:7.4%;top:50%;height:34%;transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.film .f-suche>*{opacity:0;transition:opacity .16s}.film .f-suche.steht>*{opacity:1}
+.dazu{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6vw;align-items:end}.dazu h2{font-size:clamp(36px,min(5.1vw,10svh),98px)}.dazu p{max-width:33em;padding-bottom:.3em}
+@keyframes blinkt{50%{opacity:0}}
+
+/* Projekte: die Fläche steht, die Kamera fährt über die Werkbank */
+.projekte{padding:120px var(--rand) 0}.film .projekte{padding:0;height:380svh}
+.film .kleb{position:sticky;top:0;height:100svh;padding:calc(var(--kopf) + 20px) var(--rand) 24px}
+.projekte .kleb{display:grid;grid-template-columns:32.5vw minmax(0,1fr);gap:3vw;align-items:center}
+.projekte h2{font-size:clamp(38px,min(4.6vw,9svh),92px)}.fuer{font-weight:650;margin-top:clamp(8px,1.6svh,16px)}
+.kunden{margin:clamp(10px,2svh,24px) 0 clamp(12px,2.4svh,28px);border-top:3px solid var(--tinte)}.kunden li{border-bottom:3px solid var(--tinte)}
+.kunden a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 16px;padding:min(1svh,9px) 0;text-decoration:none}.kunden b{font-weight:850;font-size:1.16em;letter-spacing:-.025em}.kunden span{text-align:right;font-size:.82em}.kunden em{grid-column:1/-1;font-style:normal;font-weight:650;display:flex;justify-content:space-between;gap:16px;font-size:.82em;overflow:hidden;max-height:0;transition:max-height .35s}.kunden u{text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}
+.film .kunden .da em{max-height:2.9em}.film .kunden img{display:none}.film .kunden .da b{color:#9c0f08}.kunden a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.f-tisch,.hin{grid-area:1/2;height:min(68svh,44vw);align-self:center}.hin{position:relative;z-index:1}.hin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:100%;margin-top:clamp(2px,1.4svh,18px);font-weight:750;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:3px;padding:10px 0}.hin span{transition:opacity .16s}.hin:not(.ruht) span{opacity:0}.hin:hover span{color:#8d0f08}
+.wisch,.stand{display:none}
+
+/* Preis */
+.preis{padding:clamp(70px,13svh,140px) var(--rand) 0}
+.messung{width:fit-content;margin-top:clamp(18px,4svh,44px)}.zahl{font-weight:900;letter-spacing:-.06em;font-size:clamp(80px,min(21.5vw,42svh),410px);line-height:.8;white-space:nowrap;padding-right:.05em}
+.masslinie{display:flex;align-items:center;gap:18px;margin-top:clamp(12px,2.6svh,26px);font-weight:800;font-size:1.12em;white-space:nowrap;border:solid var(--tinte);border-width:0 3px;height:34px}.masslinie::before,.masslinie::after{content:"";flex:1;height:14px}
+.masslinie::before{clip-path:polygon(0 50%,16px 0,16px 41%,100% 41%,100% 59%,16px 59%,16px 100%);background:var(--tinte)}.masslinie::after{clip-path:polygon(100% 50%,calc(100% - 16px) 0,calc(100% - 16px) 41%,0 41%,0 59%,calc(100% - 16px) 59%,calc(100% - 16px) 100%);background:var(--tinte)}.steuer{margin-top:8px;font-size:.92em}
+.f-mess{height:clamp(110px,20svh,190px)}
+.posten{display:grid;grid-template-columns:32.5vw 32.5vw minmax(0,1fr);margin-top:clamp(8px,2svh,24px)}.posten>div{border-top:4px solid var(--tinte);padding-top:16px}.posten>div:not(:last-child){margin-right:3vw}.posten h3{margin-bottom:.45em}.posten p+h3{margin-top:1.3em}.posten .reihe{margin-top:1.4em}
+/* Listenpunkt: ein kurzer Messstrich wie auf dem Zollstock */
+.posten li{padding-left:20px;position:relative}.posten li+li{margin-top:.34em}.posten li::before{content:"";position:absolute;left:2px;top:.3em;width:4px;height:.86em;background:var(--rot)}
+
+/* Ablauf: Nahaufnahme entlang der Skala */
+.ablauf{padding:clamp(70px,13svh,140px) var(--rand) 0}.film .ablauf{padding:0;height:230svh;margin-top:clamp(30px,6svh,70px)}
+.film .ablauf .kleb{display:flex;flex-direction:column}
+.schritte{display:grid;grid-template-columns:repeat(3,22.5vw) minmax(0,1fr);margin-top:clamp(18px,4svh,44px)}.schritte li{border-top:4px solid var(--tinte);padding-top:12px;position:relative}.schritte li:not(:last-child){margin-right:2.4vw}.schritte b{display:block;font-weight:900;font-size:clamp(40px,min(5vw,9svh),92px);line-height:1;letter-spacing:-.05em}.schritte h3{margin:.35em 0 .3em}
+.film .schritte li::before{content:"";position:absolute;left:0;top:-4px;height:10px;width:100%;background:var(--rot);transform:scaleX(0);transform-origin:0 0;transition:transform .5s}.film .schritte .da::before{transform:none}
+.f-makro{flex:1;min-height:120px}
+
+/* Kontakt */
+.ende{min-height:100svh;padding:calc(var(--kopf) + 20px) var(--rand) 24px;display:grid;grid-template-columns:50vw minmax(0,1fr);gap:7.5vw;align-items:center}
+.ende h2{font-size:clamp(44px,min(5.7vw,11.4svh),112px)}.rede>p{margin-top:clamp(10px,2svh,20px);max-width:33em}.rede>.reihe{max-width:none;margin-top:clamp(16px,3.4svh,34px)}
+.f-zaur{height:min(78svh,50vw)}.film .f-zaur img{visibility:hidden}.f-zaur img{height:100%;width:auto;margin:auto}
+.daumen{display:none}
+
+/* Sprungziele: der Abschnitt landet fertig eingerichtet im Bild */
+.film :is(.projekte,.ablauf),.ende{scroll-margin-top:calc(-1*var(--kopf))}.preis,#preise{scroll-margin-top:calc(34px - clamp(70px,13svh,140px))}#preise{display:block;height:0}
+
+/* Schmale Rechner, Tablets, Handy quer: Menü hinter dem Knopf */
+@media (max-width:1240px){.anruf,.ergebnis .wege span{display:none}}
+@media (min-width:861px) and (max-width:1240px){.projekte .kleb{grid-template-columns:36.5vw minmax(0,1fr);gap:2.5vw}.kunden span,.kunden em{font-size:.79em}}
+@media (max-width:1100px){.kopf nav{display:none}.sprachen{margin-left:auto}.mehr{display:block;border:0;background:none;font-weight:850;padding:8px 0 8px 6px;min-height:44px;cursor:pointer}}
+
+/* Niedrige Fenster */
+@media (min-width:861px) and (max-height:760px),(min-width:601px) and (max-height:760px) and (orientation:landscape){:root{--kopf:64px}.kopf{padding-bottom:17px}.kopf .kopfknopf{min-height:36px;margin-top:0}.skala{height:18px}.skala s{bottom:9px;font-size:10px}.start-text{gap:clamp(8px,2svh,16px);width:min(42vw,600px)}.start input{height:48px}.start .genauer :is(input,select){height:46px}.fragt .arten p{font-size:clamp(20px,2.42vw,38px);margin-bottom:.5em}.f-haus{width:46vw}.kunden em,.fuer,.hilfe{display:none}.knopf{min-height:48px}.film .kleb{padding:calc(var(--kopf) + 14px) var(--rand) 14px}.kunden b{line-height:1.2}.projekte h2{font-size:clamp(34px,min(4.8vw,9svh),64px)}}
+@media (min-width:601px) and (max-height:620px){.fragt .spruch{display:none}}@media (min-width:601px) and (min-height:541px) and (max-height:700px){.fragt .ergebnis .wege{display:none}}
+@media (min-width:861px) and (max-height:540px),(min-width:601px) and (max-height:540px) and (orientation:landscape){:root{--kopf:54px}.kopf{padding-bottom:12px;font-size:15px}.kopf .kopfknopf{min-height:38px;padding:0 14px;font-size:15px}.skala{height:13px}.skala :is(s,i){display:none}.posten .knopf{width:100%;padding:6px 12px;white-space:normal;line-height:1.15}
+  .start{padding:calc(var(--kopf) + 8px) var(--rand) 10px}.spruch{font-size:min(8.2vw,17svh)}.start-text{width:52vw;margin-top:6px;gap:8px}.nutzen{font-size:17px}.wer{font-size:15px;line-height:1.3;gap:12px}.wer img{width:54px}.wer .lang{display:none}.wer b{display:inline}.start .nf label{font-size:15px}.start input{height:44px;font-size:17px}.fehler{font-size:15px}.knopf{min-height:44px;padding:0 18px}.start-text>.reihe .zeile{display:none}.f-haus{width:38vw}
+  .zeigt .spruch{display:none}.zeigt .start-text{width:34vw;margin-top:0}.f-rahmen{left:41vw}.ehrlich,.ergebnis h2,.fragt .arten,.zeigt .ergebnis>.teilen{display:none}.fragt .g-wahl{display:grid}.fragt .start #gewerbe{border-color:var(--rot)}.start .genauer :is(input,select){font-size:16px;height:44px;padding:0 10px}.start .genauer select{padding-right:26px;background-position:right 8px center}.zeigt .genauer{gap:8px;grid-template-columns:minmax(0,1fr)}.genauer label{grid-template-columns:66px minmax(0,1fr);align-items:center}.besprechen{white-space:normal;text-align:center;line-height:1.2;padding:4px 12px}.ergebnis .wege{font-size:15px;margin-top:0;line-height:1.3}.gefunden{padding-top:12px}.f-suche{width:min(100%,calc(52svh*3.419));margin-top:10px}.dazu{column-gap:4vw}.dazu h2{font-size:clamp(28px,4.6vw,44px)}.dazu p{font-size:16px;line-height:1.4}
+  .kunden span,.projekte .reihe{display:none}.projekte h2{font-size:27px}.f-tisch,.hin{height:min(62svh,44vw);align-self:start}.projekte .kleb{align-items:start;grid-template-columns:37vw minmax(0,1fr);gap:3vw}.kunden{margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.kunden a{padding:0;min-height:48px;align-items:center}.kunden b{font-size:17px;white-space:nowrap}.ablauf h2{font-size:38px}.f-makro{margin-top:14px}.schritte{margin-top:10px}.schritte li{padding-top:8px}.schritte b{font-size:34px}.schritte p{font-size:.86em;line-height:1.3}.film .kleb{padding-top:calc(var(--kopf) + 8px)}}
+
+@media (max-width:600px),(max-width:860px) and (orientation:portrait){
+  .kurz{display:inline}.lang{display:none}
+  :root{--kopf:56px;--rand:20px;--leiste:calc(60px + env(safe-area-inset-bottom))}html{scroll-padding-top:calc(var(--kopf) - 1px)}
+  .kopf{padding:0 20px 9px;gap:8px;font-size:16px}.kopf :is(.anruf,.kopfknopf){display:none}.logo img{width:120px}.logo{padding:12px 0}.sprachen :is(a,b){padding:12px 4px;min-width:44px}.sprachen b{text-underline-offset:4px}
+  .skala{height:9px}.skala b{top:-5px;bottom:-5px}.skala i{display:none}
+  .start{padding:calc(var(--kopf) + clamp(8px,2svh,22px)) 20px calc(66px + env(safe-area-inset-bottom))}.spruch{font-size:min(15.2vw,11.4svh);line-height:1;white-space:normal}.spruch br{display:inline}
+  .start-text{width:auto;margin-top:clamp(8px,1.7svh,18px);gap:clamp(10px,2.1svh,24px)}.nutzen{font-size:clamp(16.5px,4.55vw,19px)}.wer{gap:13px;font-size:clamp(15px,4.05vw,17px);line-height:1.34}.wer img{width:clamp(62px,10svh,78px)}.start-text>.reihe,.f-haus,.hilfe{display:none}
+  /* Das Namensfeld ist hier der Zollstock selbst: Die Kamera legt ein Glied genau hinter das Feld, gedruckt wird in 3D, der Text im Feld bleibt unsichtbar. Rahmen und Schreibmarke zeigen, dass man hier tippt */
+  .nf{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}.nf :is(label,.fehler){grid-area:1/1;font-size:clamp(15px,4.15vw,17px);line-height:1.24}.fehlt label{visibility:hidden}.nf .knopf{grid-area:1/2;min-height:46px;padding:0 15px;font-size:16px}.nf .leiste{grid-area:2/1/3/3}
+  .film .leiste{display:block;position:relative;height:calc((100vw - 28px)*.16);margin:4px -6px 0}
+  .film:not(.zeigt) .leiste::after{content:"";position:absolute;inset:-6px -4px;border:3px solid var(--tinte);border-radius:8px;pointer-events:none}.film:not(.zeigt) :is(.leiste:focus-within,.fehlt .leiste)::after{border-color:var(--rot);outline:3px solid var(--rot);outline-offset:-1px}
+  .film:not(.zeigt) .marke{display:block;position:absolute;bottom:14%;width:3px;height:44%;background:var(--rot);animation:blinkt 1.1s steps(1) infinite}.film:not(.zeigt) :is(input:focus~.marke,input:not(:placeholder-shown)~.marke){display:none}
+  .film:not(.zeigt) .start #name{position:absolute;inset:0;height:100%;border:0;background:none;text-align:center;padding:calc((100vw - 28px)*.057) 13.6% 0 7%;font-weight:900;letter-spacing:-.03em;font-size:max(16px,calc((100vw - 28px)*.0704));color:transparent;-webkit-text-fill-color:transparent;outline:0}.film:not(.zeigt) #name::placeholder{color:transparent}
+  h2,.projekte h2{font-size:clamp(38px,min(12.2vw,8svh),58px)}
+
+  /* Belohnung am Handy: Name oben, der Rahmen füllt das Bild, Ort und Gewerbe darunter, der Knopf liegt am Daumen */
+  .zeigt .start{height:100svh;min-height:480px;padding:calc(var(--kopf) + 10px) 14px calc(70px + env(safe-area-inset-bottom));gap:9px}.zeigt :is(.spruch,.nf label,.ergebnis h2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.zeigt .start-text{display:contents}
+  .zeigt .nf{order:1;margin:0 6px}.zeigt .leiste{display:block;height:46px;margin:0}.zeigt .start #name{height:46px;font-size:18px;padding:0 13px}
+  .f-rahmen{display:none}.zeigt .f-rahmen{display:block;position:relative;inset:auto;height:auto;order:2;flex:1;min-height:0}.zeigt .arten{order:3;margin:0 -14px}.arten p{padding:0 20px;margin-bottom:6px;font-size:16px}.liste{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 20px 2px;overscroll-behavior-x:contain}.liste::-webkit-scrollbar{display:none}.liste button{flex:none;padding:0 12px;font-size:15px}
+  .zeigt .genauer{order:4;margin:0 6px;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(46px,auto)}.zeigt.fragt .genauer{grid-template-columns:minmax(0,1fr) 46px}.genauer label{gap:0;font-size:0}.zeigt.fragt .genauer label{font-size:16px;gap:12px}.start .genauer :is(input,select){font-size:16px;height:46px;padding:0 10px}.start .genauer select{padding-right:28px;background-position:right 9px center}.besprechen,.ehrlich,.ergebnis .wege,.zeigt .ergebnis>.teilen{display:none}
+  .genauer .teilen{display:grid;align-content:end;justify-items:center;min-width:46px;font-size:0;line-height:1.45}.genauer .teilen svg{width:46px;height:46px;padding:9px;background:var(--tinte);color:#fff;border-radius:3px}
+
+  /* Projekte zum Wischen: eine Bildschirmseite, das Bild rastet auf jedem Betrieb ein */
+  .film .projekte{height:auto}.film .projekte .kleb{position:relative;height:calc(100svh - 4px);min-height:560px;max-height:860px;padding:calc(var(--kopf) + 12px) 20px 72px;display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .film .projekte h2{font-size:min(6.55vw,30px);letter-spacing:-.04em;line-height:1.1;white-space:nowrap}.projekte .fuer{display:none}
+  .film .links{display:contents}.film .f-tisch{order:1;flex:1;align-self:stretch;height:auto;min-height:0;margin:8px 0 10px}.hin{display:none}
+  .film .kunden{order:3;position:relative;border:0;margin:0;height:122px;border-top:4px solid var(--tinte)}.film .kunden li{position:absolute;inset:0;border:0;opacity:0;pointer-events:none}.film .kunden .da{opacity:1;pointer-events:auto}.film .kunden a{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 0 0}.film .kunden b,.film .kunden .da b{font-size:27px;font-weight:900;letter-spacing:-.045em;line-height:1;color:inherit}.film .kunden span{text-align:left;font-size:16px;line-height:1.35}.film .kunden em,.film .kunden .da em{display:block;max-height:none;font-size:16px;line-height:1.35;overflow:visible}.film .kunden u{display:block;width:fit-content;font-weight:750;margin-top:3px}
+  .film .stand{order:2;display:block;position:absolute;right:20px;bottom:calc(72px + 74px);z-index:4;font-weight:650;font-size:16px;margin:0}.stand button{border:0;background:none;padding:0 0 0 12px;min-height:44px;font-weight:750;font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+  .film .links .reihe{display:none}
+  .film .wisch{position:absolute;inset:calc(var(--kopf) + 46px) 0 202px;z-index:2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 calc(50% - var(--b,240px)/2)}.wisch::-webkit-scrollbar{display:none}.wisch a{flex:0 0 var(--b,240px);scroll-snap-align:center;scroll-snap-stop:always}
+
+  .preis{padding:70px 20px 0;scroll-margin-top:-44px}.zahl{font-size:24.6vw}.masslinie{gap:8px;font-size:clamp(15px,4.1vw,17px);height:28px}.steuer{max-width:88vw}.f-mess{height:32.5vw}.posten{grid-template-columns:minmax(0,1fr);gap:26px}.posten>div:not(:last-child){margin-right:0}
+  .posten .knopf{width:100%}
+
+  /* Ablauf offen untereinander, die Nahaufnahme fährt beim Vorbeirollen von der 1 zur 30 */
+  .film .ablauf{height:auto;margin-top:0;padding:70px 0 34px;scroll-margin-top:-50px}.film .ablauf .kleb{position:static;height:auto;padding:0 20px}
+  .ablauf h2{max-width:7.2em}.f-makro{order:1;flex:none;height:clamp(230px,38svh,330px);margin:0 -20px}.schritte{order:2;grid-template-columns:minmax(0,1fr);margin-top:0}.film .schritte li,.schritte li{display:grid;grid-template-columns:76px minmax(0,1fr);padding:14px 0 16px}.schritte li:not(:last-child){margin-right:0}.film .schritte li::before{display:none}.schritte b{font-size:52px;line-height:.86}.schritte h3{margin:0 0 .2em;font-size:1.3em}
+  .ende{min-height:0;padding:64px 20px 40px;margin-top:0;gap:40px;grid-template-columns:minmax(0,1fr);align-content:start;scroll-margin-top:-50px}.ende h2{font-size:clamp(40px,12.6vw,60px)}.rede>p{margin-top:14px}.rede .knopf{width:100%}.f-zaur{height:clamp(340px,54svh,470px)}
+  .gefunden{padding:34px 20px 50px}.f-suche{width:100%;aspect-ratio:3.24/1.24;margin-top:20px}.sucht{left:9.6%;right:19%}.lupe{right:9%;height:25%}.dazu{display:block}.dazu h2{font-size:clamp(34px,10.8vw,52px)}.dazu p{margin-top:10px}
+  .daumen{position:fixed;inset:auto 0 0;z-index:19;display:grid;grid-template-columns:minmax(72px,1fr) auto minmax(68px,1fr);background:var(--tinte);color:#fff;padding-bottom:env(safe-area-inset-bottom)}.daumen a{display:grid;place-content:center;min-height:60px;font-weight:750;font-size:clamp(14.6px,3.9vw,17px);text-decoration:none;white-space:nowrap}.daumen .d-wa{display:flex;align-items:center;justify-content:center;background:var(--rot);padding:0 clamp(6px,2.4vw,18px);transition:background .25s,color .25s}
+  /* Rot ist immer der nächste Schritt, und davon gibt es im ersten Bild nur einen: Skizze zeigen */
+  .leise .daumen .d-wa{background:var(--lack);color:var(--tinte)}
+  .daumen .d-ruf{padding:0 12px}.d-wa::before{width:1.2em;height:1.2em;margin-right:.42em}.daumen .d-preis{font-weight:850}
+  .zeigt .daumen{grid-template-columns:minmax(84px,auto) 1fr;font-size:16px}.zeigt .d-preis{display:none}
+}
+@media (max-width:379px){.logo img{width:108px}.nf .knopf{padding:0 11px;font-size:15px}.d-wa::before{display:none}}
+@media (max-width:600px) and (min-height:600px){.zeigt .ergebnis h2{position:static;width:auto;height:auto;clip-path:none;font-size:clamp(18px,5.3vw,22px);line-height:1.1;letter-spacing:-.03em;margin:1px 6px 0}.film.zeigt .ergebnis h2{animation-delay:1.7s}.zeigt .ergebnis h2 br{display:none}}
+@media (max-width:600px) and (min-height:740px){.zeigt .ergebnis h2{font-size:clamp(20px,5.9vw,25px);letter-spacing:-.035em;margin:4px 6px 0}.zeigt:not(.fragt) .ehrlich{display:block;order:3;font-size:15px;line-height:1.35;margin:0 6px}.zeigt .genauer label{font-size:15px;gap:2px}.zeigt:not(.fragt) .genauer .teilen{font-size:15px;gap:2px}.zeigt.fragt .genauer label{font-size:16px;gap:12px}.projekte .fuer{display:block;font-size:16px;line-height:1.35;margin-top:4px}.film .wisch{top:calc(var(--kopf) + 92px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}.ruhig{scroll-behavior:auto}.ruhig *{transition:none!important;animation:none!important}
+
+/* Gemeinsame Teile (kern.css) im Kleid dieser Bühne: Schrift des Zollstocks, kräftige Linien. „bogen“ ist ein Bogen helles Papier mit Skala am oberen Rand, er liegt über der Werkbank. „wand“ lässt die Bühne frei */
+.kern{--k-titel:Mass;--k-mager:500;--k-schrift:Mass,system-ui,sans-serif;--k-schnitt:900;--k-h1:clamp(34px,3.75vw,72px);--k-h2:clamp(40px,min(5.7vw,11.4svh),108px);--k-h3:clamp(20px,1.62vw,28px);--k-luft:clamp(60px,12svh,130px);--k-auf:var(--tinte);--k-betont:var(--gelb);--k-breite:none;color:var(--tinte)}.kern :is(h1,h2){letter-spacing:-.045em}.kern h1{line-height:1;max-width:19em}.kern h3,.k-liste summary,.k-vergleich th{letter-spacing:-.025em;font-weight:850;line-height:1.15}
+.bogen{position:relative;background:var(--lack);padding-bottom:clamp(60px,12svh,130px)}.bogen::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-top:4px solid var(--tinte);background:repeating-linear-gradient(90deg,var(--tinte) 0 2px,transparent 2px 5vw) 0 0/100% 18px no-repeat,repeating-linear-gradient(90deg,var(--tinte) 0 1.4px,transparent 1.4px .5vw) 0 0/100% 8px no-repeat}
+.bogen .k-feld{border-width:3px;border-radius:3px;font-weight:750}.bogen .k-feld :is(input,select,textarea){font-weight:650}.k-feld:focus-within{outline-color:var(--rot);outline-offset:2px}.bogen [type=submit]{background:var(--rot)}.bogen [type=submit]:hover{background:#9c0f08}.kern a:not(.knopf,li>a):hover,.k-gesichter a:hover b:not(.k-da){color:#8d0f08}.k-fuss a:not(.knopf):hover{color:inherit}.bogen img{border-radius:3px}.k-stand[data-art=fehlt],.k-stand[data-art=fehler]{color:#8d0f08}
+.k-fuss{--k-h3:24px;background:var(--tinte);color:var(--lack)}.k-fuss h3{font-size:22px}.k-fuss nav a,#klappe .k-menue a{font-size:16px;line-height:1.25;padding:5px 0}
+.zu-stern{display:grid;grid-template-columns:46vw minmax(0,1fr);align-items:start;padding:clamp(36px,6svh,72px) 0 clamp(50px,9svh,100px)}.zu-stern .kern{width:100%;padding:0 var(--rand) 0 0;--k-h2:clamp(38px,min(4.7vw,9.6svh),92px);scroll-margin-top:calc(var(--kopf) + 5svh)}.zu-stern .k-zwei{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.6svh,30px);margin-top:clamp(14px,3svh,36px)}.zu-stern figure{padding-top:14px}.zu-stern blockquote{font-size:clamp(17px,1.34vw,24px);font-weight:600}.zu-stern figcaption{margin-top:.5em}.zu-stern .k-sterne small{margin-top:5px}.zu-stern .k-sterne{border-top:4px solid var(--tinte);padding-top:14px;margin-top:clamp(12px,2.4svh,30px)!important}.zu-stern .k-sterne a{font-weight:900;font-size:1.22em;letter-spacing:-.03em;line-height:1.15}
+/* Preistabelle und Schritte: den Teil „angebot“ gibt es nur in kern/ru.html */
+.k-angebot :is(td b,td+td){letter-spacing:-.025em}.k-angebot td b{line-height:1.15}.k-schritte h3{line-height:1.12}
+:lang(ru) .k-fragen h2{font-size:clamp(38px,min(4.7vw,9.6svh),92px)}.zahl:lang(en){padding-bottom:.13em}
+.f-stern{position:sticky;top:calc(var(--kopf) + 5svh);height:min(76svh,42vw);margin:0 2vw 0 var(--rand)}
+.zu-frage{display:grid;grid-template-columns:56vw minmax(0,1fr);gap:4vw;align-items:start;padding-right:var(--rand);padding-bottom:clamp(60px,12svh,130px)}.zu-frage .kern{width:100%;padding-right:0;display:block}.zu-frage .k-liste{margin-top:clamp(18px,4svh,40px)}.f-frage{position:sticky;top:calc(var(--kopf) + 4svh);height:min(80svh,46vw);margin-top:clamp(60px,10svh,110px)}
+@media (max-width:600px),(max-width:860px) and (orientation:portrait){
+  .k-angebot h2{font-size:clamp(32px,9.6vw,52px)}
+  .kern{--k-h1:clamp(31px,8.7vw,56px);--k-h2:clamp(36px,min(11.4vw,8svh),58px);--k-h3:clamp(20px,5.3vw,26px);--k-luft:64px}.bogen{padding-bottom:64px}.bogen::before{height:14px;background-size:100% 11px,100% 5px;background-image:repeating-linear-gradient(90deg,var(--tinte) 0 2px,transparent 2px 10vw),repeating-linear-gradient(90deg,var(--tinte) 0 1.2px,transparent 1.2px 2vw)}
+  .zu-stern{grid-template-columns:minmax(0,1fr);padding:34px 0 56px}.zu-stern .kern{padding:0 20px;--k-h2:clamp(36px,min(11.4vw,8svh),58px)}.f-stern{position:static;height:clamp(196px,33svh,290px);margin:0 0 14px}
+  .zu-frage{display:block;position:relative;padding:0 0 56px}:lang(ru) .zu-frage h2{font-size:clamp(28px,8.4vw,46px);max-width:6em}.zu-frage .kern{padding:92px 20px 0}.zu-frage h2{max-width:5em}.zu-frage .k-kopf p{max-width:none}.f-frage{position:absolute;right:10px;top:34px;width:136px;height:160px;margin:0}.k-vergleich th{font-size:20px}.k-fuss nav a{font-size:15px;overflow-wrap:anywhere}
+}
+
+/* Ohne WebGL: dieselbe Seite als ruhiges Blatt, Bilder statt Kamera */
+html:not(.film) :is(.f-haus,.f-mess,.f-makro,.f-stern,.f-frage,.projekte .ort,.hin,.wisch,.stand){display:none}html:not(.film) .ablauf{padding-bottom:clamp(50px,9svh,110px)}html:not(.film) .schritte{margin-top:clamp(18px,4svh,44px)}html:not(.film) :is(.zu-stern,.zu-frage){display:block}html:not(.film) .zu-stern .kern{padding:0 var(--rand)}html:not(.film) .zu-frage{padding-right:0}html:not(.film) .zu-frage .kern{padding-right:var(--rand)}html:not(.film) .f-suche{background:var(--lack);border:4px solid var(--tinte);border-radius:6px;aspect-ratio:7}html:not(.film) .sucht{left:3.5%;top:0;bottom:0}html:not(.film) .lupe{right:3.5%}html:not(.film):not(.zeigt) .start{min-height:0;padding-bottom:clamp(40px,9svh,90px)}html:not(.film) .skala b{display:none}html:not(.film) .f-zaur img{border:4px solid var(--tinte)}
+html:not(.film) .f-rahmen{visibility:visible;align-items:center;justify-content:center}html:not(.film).zeigt .f-rahmen{display:flex}html:not(.film):not(.zeigt) .f-rahmen{display:flex;left:50vw;right:var(--rand);height:auto;bottom:clamp(30px,6svh,60px);top:calc(var(--kopf) + clamp(12px,3.8svh,44px) + min(8.86vw,24svh) + 2svh)}html:not(.film) #skizze{display:block;max-width:100%;max-height:100%}
+html:not(.film) .kunden{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 28px;border:0}html:not(.film) .projekte .kleb{display:block}html:not(.film) .kunden li{border:0}html:not(.film) .kunden a{gap:4px 16px}html:not(.film) .kunden img{grid-column:1/-1;width:100%;aspect-ratio:1280/823;object-fit:cover;object-position:top}html:not(.film) .kunden em{max-height:none}
+@media (max-width:600px),(max-width:860px) and (orientation:portrait){html:not(.film):not(.zeigt) .f-rahmen{display:none}}
+@media (max-width:600px){html:not(.film) .schritte{grid-template-columns:minmax(0,1fr)}html:not(.film) .leiste{display:block}html:not(.film) .f-suche{aspect-ratio:3.4}}
+
+/* Sehr schmale Fenster unter 330 px, zum Beispiel ein Vorschaufenster: Preis in der Leiste weg, damit nichts abgeschnitten ist */
+@media (max-width:330px){.daumen{grid-template-columns:minmax(72px,1fr) auto}.daumen .d-preis{display:none}}

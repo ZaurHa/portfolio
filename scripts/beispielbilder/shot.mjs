@@ -5,7 +5,7 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire(process.env.PLAYWRIGHT_FROM || "/Users/zaurhatuev/Projekte/MH Logistik Seite/website/package.json");
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url) /* PLAYWRIGHT_FROM: package.json eines Projekts mit playwright-core */;
 const { chromium } = require("playwright-core");
 const hier = dirname(fileURLToPath(import.meta.url));
 mkdirSync("/tmp/beispielbilder", { recursive: true });

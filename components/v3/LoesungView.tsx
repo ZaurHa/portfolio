@@ -1,10 +1,11 @@
-import Link from "next/link";
+import Link from "../Link";
 import type { Loesung } from "../../lib/loesungen-typen";
 import { loesungByKey, preisZahl } from "../../lib/loesungen";
 import { LOESUNGEN_BASIS, loesungPfad } from "../../lib/loesungen-pfade";
 import { SITE_URL } from "../../lib/seo";
 import { PHONE_DISPLAY, PHONE_TEL } from "../../lib/home";
 import PageHero from "./PageHero";
+import Sterne from "./Sterne";
 import Faq from "./Faq";
 import Steps from "./Steps";
 import ClosingCta from "./ClosingCta";
@@ -16,7 +17,7 @@ const T = {
     crumbs: "Brotkrumen",
     preise: "Preise",
     preiseTitel: "Was es kostet",
-    steuer: "Endpreise: Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Kosten für Plattformen und Lizenzen von Drittanbietern nenne ich dir vorab.",
+    steuer: "Endpreise: Als Kleinunternehmer nach §\u00a019\u00a0UStG weise ich keine Umsatzsteuer aus. Kosten für Plattformen und Lizenzen von Drittanbietern nenne ich dir vorab.",
     fuer: "Passt für",
     ablauf: "Ablauf",
     ablaufTitel: "So läuft es ab",
@@ -33,7 +34,7 @@ const T = {
     crumbs: "Breadcrumb",
     preise: "Pricing",
     preiseTitel: "What it costs",
-    steuer: "No German VAT is charged (small business rule, § 19 UStG). Third-party platform or licence costs are shown upfront.",
+    steuer: "No German VAT is charged (small business rule, §\u00a019\u00a0UStG). Third-party platform or license costs are shown upfront.",
     fuer: "A good fit for",
     ablauf: "Process",
     ablaufTitel: "How it works",
@@ -41,7 +42,7 @@ const T = {
     related: "Related solutions",
     alle: "All solutions and prices",
     cta: "Book a free call",
-    ask: "Let's talk about your business",
+    ask: "Let’s talk about your business",
     schritt: "Step",
     area: "Worldwide",
   },
@@ -59,7 +60,7 @@ export default function LoesungView({ l }: { l: Loesung }) {
   const lang = l.lang;
   const url = `${SITE_URL}${loesungPfad(l.key, lang)}`;
   const hubUrl = `${SITE_URL}${LOESUNGEN_BASIS[lang]}`;
-  const kontakt = `/${lang}/kontakt?thema=${encodeURIComponent(l.thema)}`;
+  const kontakt = `/${lang}/kontakt?thema=${encodeURIComponent(l.thema)}#h-formular`;
   const related = l.related
     .map((k) => loesungByKey(lang, k))
     .filter((r): r is Loesung => Boolean(r));
@@ -67,10 +68,16 @@ export default function LoesungView({ l }: { l: Loesung }) {
   const monatlich = (b: string) => /monat|month|mtl/i.test(b);
   const einmalig = l.preise.filter((p) => !monatlich(p.betrag)).map((p) => preisZahl(p.betrag)).filter((n): n is number => n !== null);
   const proMonat = l.preise.filter((p) => monatlich(p.betrag)).map((p) => preisZahl(p.betrag)).filter((n): n is number => n !== null);
-  const offers = einmalig.length
+  // Der niedrigste Monatspreis ist fest („69 € im Monat“) oder ein Mindestpreis („ab 49 € im Monat“)
+  const festImMonat = !/^(ab|from)\b/i.test(l.preise.find((p) => monatlich(p.betrag) && preisZahl(p.betrag) === Math.min(...proMonat))?.betrag ?? "ab");
+  // Hauptpreis ohne Zahl (Festpreis nach dem Gespräch): kein Angebot ausweisen, sonst stünde dort der Preis einer Zugabe
+  const hauptpreisOhneZahl = l.preise.length > 0 && preisZahl(l.preise[0].betrag) === null;
+  const offers = hauptpreisOhneZahl
+    ? null
+    : einmalig.length
     ? { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...einmalig) }
     : proMonat.length
-      ? { "@type": "Offer", priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", minPrice: Math.min(...proMonat), priceCurrency: "EUR", unitText: "MON" } }
+      ? { "@type": "Offer", priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", [festImMonat ? "price" : "minPrice"]: Math.min(...proMonat), priceCurrency: "EUR", unitText: "MON" } }
       : null;
 
   const jsonLd = {
@@ -128,20 +135,20 @@ export default function LoesungView({ l }: { l: Loesung }) {
         actions={
           <>
             {lang === "de" && <a href={`tel:${PHONE_TEL}`} className="v3-btn v3-btn-ghost">{PHONE_DISPLAY}</a>}
-            <Link href={kontakt} className="v3-btn v3-btn-accent">{t.cta} <span className="arr" aria-hidden="true">→</span></Link>
+            <Link href={kontakt} className="v3-btn v3-btn-accent">{t.cta}</Link>
           </>
         }
+        sterne={<Sterne lang={lang} />}
       />
 
       <section className="v3-sec" aria-labelledby="h-preise">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">01 / {t.preise}</span>
             <h2 id="h-preise">{t.preiseTitel}</h2>
           </div>
           <div className="v3-preise">
             {l.preise.map((p) => (
-              <div key={p.betrag + p.wofuer} className="v3-preis" data-tilt="glanz">
+              <div key={p.betrag + p.wofuer} className="v3-preis">
                 <b>{p.betrag}</b>
                 <span>{p.wofuer}</span>
               </div>
@@ -159,7 +166,6 @@ export default function LoesungView({ l }: { l: Loesung }) {
         <section key={s.title} className="v3-sec" aria-labelledby={`h-s${i}`}>
           <div className="v3-wrap">
             <div className="v3-sec-head v3-sec-head-sm">
-              <span className="num">{String(i + 2).padStart(2, "0")} / {l.label}</span>
               <h2 id={`h-s${i}`}>{s.title}</h2>
             </div>
             <div className="v3-landing-body">
@@ -173,7 +179,6 @@ export default function LoesungView({ l }: { l: Loesung }) {
       <section className="v3-sec" aria-labelledby="h-ablauf">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">{String(l.sections.length + 2).padStart(2, "0")} / {t.ablauf}</span>
             <h2 id="h-ablauf">{t.ablaufTitel}</h2>
           </div>
           <Steps steps={l.ablauf.map((a, i) => schritt(a, i, t.schritt))} />
@@ -183,7 +188,6 @@ export default function LoesungView({ l }: { l: Loesung }) {
       <section className="v3-sec" aria-labelledby="h-faq">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">FAQ</span>
             <h2 id="h-faq">{t.faq}</h2>
           </div>
           <Faq label={l.label} items={l.faqs.map((f) => [f.q, f.a] as [string, string])} />
@@ -193,14 +197,13 @@ export default function LoesungView({ l }: { l: Loesung }) {
       <section className="v3-sec" aria-labelledby="h-related">
         <div className="v3-wrap">
           <div className="v3-sec-head v3-sec-head-sm">
-            <span className="num">{t.hub}</span>
             <h2 id="h-related">{t.related}</h2>
           </div>
           <nav className="v3-links" aria-label={t.related}>
             {related.map((r) => (
-              <Link key={r.key} href={loesungPfad(r.key, lang) ?? LOESUNGEN_BASIS[lang]}>{r.label}<span>{kurzPreis(r.preise[0]?.betrag, lang)} →</span></Link>
+              <Link key={r.key} href={loesungPfad(r.key, lang) ?? LOESUNGEN_BASIS[lang]}>{r.label}<span>{kurzPreis(r.preise[0]?.betrag, lang)}</span></Link>
             ))}
-            <Link href={LOESUNGEN_BASIS[lang]}>{t.alle}<span>→</span></Link>
+            <Link href={LOESUNGEN_BASIS[lang]}>{t.alle}</Link>
           </nav>
         </div>
       </section>

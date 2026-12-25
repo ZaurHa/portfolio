@@ -5,17 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex, nofollow"/>
 <title>Kosmetikstudio München | Bella Beauté | Luxury Black Gold</title>
-<meta name="description" content="Luxus-Kosmetikstudio München ✓ Exklusive Behandlungen, Permanent Make-up & Wimpern. Termin online buchen."/>
-<link rel="preconnect" href="https://fonts.bunny.net"/>
-<link href="https://fonts.bunny.net/css2?family=IM+Fell+English:ital@0;1&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<meta name="description" content="Luxus-Kosmetikstudio München ✓ Exklusive Behandlungen, Permanent-Make-up & Wimpern. Termin online buchen."/>
+<link rel="stylesheet" href="/muster/schriften.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;-webkit-overflow-scrolling:touch}
-html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;overflow-x:clip;-webkit-overflow-scrolling:touch}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:'Raleway',sans-serif;background:#080806;color:#F0E8D8;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 56px;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,6,.95);border-bottom:1px solid rgba(200,170,120,.12)}
+nav{position:sticky;top:0;z-index:100;padding:0 56px;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,6,.95);border-bottom:1px solid rgba(200,170,120,.12)}
 .logo{font-family:'IM Fell English',serif;font-size:20px;font-style:italic;letter-spacing:.06em;color:#C8AA78}
 .nav-links{display:flex;gap:36px}
 .nav-links a{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,232,216,.35);transition:color .2s}
@@ -24,7 +23,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 56px;height:70px;d
 .nav-cta:hover{background:#C8AA78;color:#080806}
 
 /* HERO — centered luxury, full screen */
-#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden}
+#hero{margin-top:-70px;min-height:calc(100vh - var(--hinweis));min-height:calc(100svh - var(--hinweis));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(200,170,120,.15),transparent);pointer-events:none}
 #hero::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(200,170,120,.05);pointer-events:none}
 .hero-ornament{font-size:14px;letter-spacing:.5em;color:rgba(200,170,120,.4);margin-bottom:28px}
@@ -114,7 +113,6 @@ footer a:hover{color:#C8AA78}
   .p-inner{padding:0 24px}.frow{grid-template-columns:1fr}footer{padding:24px}
 }
 @media(max-width:480px){
-  body{overflow-x:hidden}
   nav{padding:0 16px}
   #hero{padding:90px 16px 48px}
   h1{font-size:clamp(2.8rem,13vw,5rem)}
@@ -132,9 +130,47 @@ footer a:hover{color:#C8AA78}
   .frow{grid-template-columns:1fr}
   footer{padding:16px}
 }
+/* Hinweis: Muster mit erfundener Firma. Steht im Fluss über dem Kopf, der erste Schirm rechnet seine Höhe ab */
+:root{--hinweis:36px}
+.muster-hinweis{display:flex;justify-content:space-between;gap:24px;padding:8px 56px;background:#14110d;color:#a79e90;font-size:13px;line-height:20px}
+.muster-hinweis a{color:#C8AA78;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.muster-hinweis a+a{margin-left:14px}
+@media(max-width:820px){:root{--hinweis:76px}.muster-hinweis{display:block;padding:8px 16px}.muster-hinweis span+span{white-space:nowrap}}
+.muster-antwort{display:block;text-align:center;color:#C8AA78;font-size:14px;font-weight:600;line-height:1.5}
+/* Ende Hinweis */
+/* lesbar: Farben und Groessen nach WCAG AA */
+body:not(#_) .nav-links a:not(:hover){color:#7c7a74;font-size:13px}
+body:not(#_) a.nav-cta:not(:hover){font-size:13px}
+body:not(#_) div.hero-ornament{color:#837a6b}
+body:not(#_) div.hd-text{color:#887c67;font-size:13px}
+body:not(#_) a.hb-primary:not(:hover){font-size:13px}
+body:not(#_) a.hb-ghost:not(:hover){font-size:13px}
+body:not(#_) div.hs-label{color:#7d7c77;font-size:13px}
+body:not(#_) div.sp-num{color:#65635f}
+body:not(#_) div.sp-label{color:#857c6c;font-size:13px}
+body:not(#_) div.sc-label{color:#887c67;font-size:13px}
+body:not(#_) p.sc-desc{color:#7d7a72}
+body:not(#_) div.p-ornament{color:#847a6b;font-size:13px}
+body:not(#_) div.p-subtitle{color:#7d7a74}
+body:not(#_) div.pts-title{color:#897c67;font-size:13px}
+body:not(#_) div.bkl-ornament{color:#817a6d;font-size:13px}
+body:not(#_) .bkl p{color:#7c7973}
+body:not(#_) .bkli span{font-size:13px}
+body:not(#_) .bkli span:nth-child(1){color:#7d7c77}
+body:not(#_) .fg label{color:#837a6b;font-size:13px}
+body:not(#_) button.fsub:not(:hover){font-size:13px}
+body:not(#_) footer span{color:#7f7e7b;font-size:13px}
+body:not(#_) footer a:not(:hover){color:#7f7e7b;font-size:13px}
+/* Ende lesbar */
 </style>
 </head>
 <body>
+
+<!-- Hinweis: Muster mit erfundener Firma -->
+<div class="muster-hinweis" role="note">
+  <span>Design-Muster von BrandWerkX. Firma, Bewertungen, Siegel und Preise sind erfunden.</span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> <a href="/de/datenschutz" target="_top">Datenschutz</a></span>
+</div>
 
 <nav>
   <div class="logo">Bella Beauté</div>
@@ -150,15 +186,14 @@ footer a:hover{color:#C8AA78}
   <div class="hero-ornament">✦ &nbsp;&nbsp; ✦ &nbsp;&nbsp; ✦</div>
   <h1>Bella<br/><em>Beauté</em></h1>
   <div class="hero-divider"><div class="hd-line"></div><div class="hd-text">Kosmetikstudio München</div><div class="hd-line"></div></div>
-  <p class="hero-p">Exklusive Kosmetikbehandlungen, Wimpern und Permanent Make-up in einer Atmosphäre absoluter Ruhe und Diskretion.</p>
+  <p class="hero-p">Exklusive Kosmetikbehandlungen, Wimpern und Permanent-Make-up in einer Atmosphäre absoluter Ruhe und Diskretion.</p>
   <div class="hero-btns">
     <a href="#booking" class="hb-primary">Termin vereinbaren</a>
     <a href="#services" class="hb-ghost">Behandlungen</a>
   </div>
   <div class="hero-stats">
     <div class="hs-item"><div class="hs-num">8+</div><div class="hs-label">Jahre Erfahrung</div></div>
-    <div class="hs-item"><div class="hs-num">4,9</div><div class="hs-label">Google Rating</div></div>
-    <div class="hs-item"><div class="hs-num">220+</div><div class="hs-label">Bewertungen</div></div>
+    <div class="hs-item"><div class="hs-num">4,9</div><div class="hs-label">Beispiel-Bewertung</div></div>
   </div>
 </section>
 
@@ -170,14 +205,14 @@ footer a:hover{color:#C8AA78}
     <div class="svc-content">
       <div class="sc-label">Gesicht & Pflege</div>
       <h2 class="sc-title">Gesichts&shy;<em>pflege</em></h2>
-      <p class="sc-desc">Tiefenreinigung, Peeling und Maske: individuell abgestimmt auf Ihren Hauttyp. Ausschließlich mit zertifizierten Bio-Produkten.</p>
+      <p class="sc-desc">Tiefenreinigung, Peeling und Maske: individuell abgestimmt auf Ihren Hauttyp. Ausschließlich mit Bio-Produkten.</p>
     </div>
   </div>
   <div class="svc-row">
     <div class="svc-content" style="border-right:1px solid rgba(200,170,120,.1)">
       <div class="sc-label">Wimpern & Lashes</div>
       <h2 class="sc-title">Wimpern&shy;<em>verlängerung</em></h2>
-      <p class="sc-desc">Klassisch, Volumen oder Mega-Volume: für voluminöse, natürlich wirkende Wimpern die bis zu 4 Wochen halten.</p>
+      <p class="sc-desc">Klassisch, Volumen oder Mega-Volume: für voluminöse, natürlich wirkende Wimpern, die bis zu 4 Wochen halten.</p>
     </div>
     <div class="svc-panel">
       <div class="svc-panel-inner"><div class="sp-num">II</div><div class="sp-price">ab 89 €</div><div class="sp-label">90 bis 120 Minuten</div></div>
@@ -188,7 +223,7 @@ footer a:hover{color:#C8AA78}
       <div class="svc-panel-inner"><div class="sp-num">III</div><div class="sp-price">ab 249 €</div><div class="sp-label">120 Minuten</div></div>
     </div>
     <div class="svc-content">
-      <div class="sc-label">Permanent Make-up</div>
+      <div class="sc-label">Permanent-Make-up</div>
       <h2 class="sc-title">Micro&shy;blading &amp; <em>PMU</em></h2>
       <p class="sc-desc">Microblading, Powder Brow und Lidstrich: dauerhaft schöne, definierte Konturen, die jeden Morgen Zeit sparen.</p>
     </div>
@@ -196,7 +231,7 @@ footer a:hover{color:#C8AA78}
   <div class="svc-row">
     <div class="svc-content" style="border-right:1px solid rgba(200,170,120,.1)">
       <div class="sc-label">Regeneration & Lifting</div>
-      <h2 class="sc-title">Anti-Aging <em>Kur</em></h2>
+      <h2 class="sc-title">Anti-Aging-<em>Kur</em></h2>
       <p class="sc-desc">Hyaluron, Radiofrequenz und Lymphdrainage: für sichtbar straffere, jüngere Haut nach der ersten Sitzung.</p>
     </div>
     <div class="svc-panel">
@@ -217,7 +252,7 @@ footer a:hover{color:#C8AA78}
         <div class="pts-title">Gesicht & Pflege</div>
         <div class="pts-items">
           <div class="pt-item"><span>Gesichtsbehandlung (60 Min)</span><strong>ab 65 €</strong></div>
-          <div class="pt-item"><span>Anti-Aging Kur (75 Min)</span><strong>ab 110 €</strong></div>
+          <div class="pt-item"><span>Anti-Aging-Kur (75 Min)</span><strong>ab 110 €</strong></div>
           <div class="pt-item"><span>Microdermabrasion (45 Min)</span><strong>ab 79 €</strong></div>
         </div>
       </div>
@@ -226,12 +261,12 @@ footer a:hover{color:#C8AA78}
         <div class="pts-items">
           <div class="pt-item"><span>Klassisch 1:1</span><strong>89 €</strong></div>
           <div class="pt-item"><span>Volumen 2D bis 4D</span><strong>119 €</strong></div>
-          <div class="pt-item"><span>Mega Volume</span><strong>149 €</strong></div>
+          <div class="pt-item"><span>Mega-Volume</span><strong>149 €</strong></div>
           <div class="pt-item"><span>Auffüllen (alle 3 Wo.)</span><strong>59 €</strong></div>
         </div>
       </div>
       <div class="pt-section">
-        <div class="pts-title">Permanent Make-up</div>
+        <div class="pts-title">Permanent-Make-up</div>
         <div class="pts-items">
           <div class="pt-item"><span>Microblading</span><strong>249 €</strong></div>
           <div class="pt-item"><span>Powder Brow</span><strong>279 €</strong></div>
@@ -252,7 +287,7 @@ footer a:hover{color:#C8AA78}
       <div class="bkl-info">
         <div class="bkli"><span>Montag bis Freitag</span><span>9:00 bis 19:00 Uhr</span></div>
         <div class="bkli"><span>Samstag</span><span>9:00 bis 16:00 Uhr</span></div>
-        <div class="bkli"><span>Telefon</span><span>089 / 123 456 789</span></div>
+        <div class="bkli"><span>Telefon</span><span>089 99998-123</span></div>
         <div class="bkli"><span>Adresse</span><span>Musterstraße 12, München</span></div>
       </div>
     </div>
@@ -262,7 +297,7 @@ footer a:hover{color:#C8AA78}
         <div class="fg"><label>Telefon</label><input type="tel" placeholder="089 / ..."/></div>
       </div>
       <div class="fg"><label>Behandlung</label>
-        <select><option>Gesichtsbehandlung</option><option>Wimpernverlängerung</option><option>Permanent Make-up</option><option>Anti-Aging Kur</option><option>Maniküre</option><option>Microdermabrasion</option></select>
+        <select><option>Gesichtsbehandlung</option><option>Wimpernverlängerung</option><option>Permanent-Make-up</option><option>Anti-Aging-Kur</option><option>Maniküre</option><option>Microdermabrasion</option></select>
       </div>
       <div class="frow">
         <div class="fg"><label>Datum</label><input type="date"/></div>
@@ -270,13 +305,23 @@ footer a:hover{color:#C8AA78}
       </div>
       <div class="fg"><label>Anmerkungen</label><textarea placeholder="Besondere Wünsche..."></textarea></div>
       <button type="submit" class="fsub">Termin anfragen</button>
+      <output class="muster-antwort"></output>
     </form>
   </div>
 </section>
 
 <footer>
   <span>© 2025 Bella Beauté Kosmetikstudio München</span>
-  <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · Website von <a href="https://brandwerkx.de">BrandWerkX</a></span>
+  <span><a href="/de/impressum" target="_top">Impressum</a> · <a href="/de/datenschutz" target="_top">Datenschutz</a> · Website von <a href="https://brandwerkx.de" target="_top">BrandWerkX</a></span>
 </footer>
+<script>
+// Muster: Das Formular sendet nichts und sagt das auch
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var antwort = this.querySelector('.muster-antwort');
+  antwort.textContent = 'Das ist ein Muster, es wurde nichts gesendet.';
+  antwort.scrollIntoView({ block: 'nearest' });
+});
+</script>
 </body>
 </html>

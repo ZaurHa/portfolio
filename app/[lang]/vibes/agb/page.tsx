@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "../../../../components/Link";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -11,59 +11,37 @@ export default async function VibesAGB({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
 
   return (
-    <main style={{ background: '#07070d', minHeight: '100vh', color: '#e5e7eb', padding: '60px 20px 100px' }}>
-      <div style={{ maxWidth: 740, margin: '0 auto' }}>
+    <div className="v3">
+      <div className="v3-wrap v3-legal">
+        {lang === "en" && <p lang="en">This page is only available in German.</p>}
 
-        <Link href={`/${lang}/vibes`} style={{
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          color: '#A855F7', textDecoration: 'none', fontSize: '0.9rem',
-          marginBottom: 40,
-        }}>
-          ← Zurück zu Vibes
-        </Link>
+        <p><Link href={`/${lang}/vibes`}>← Zurück zu Vibes</Link></p>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 32 }}>
-          <div style={{
-            width: 48, height: 48,
-            background: 'linear-gradient(135deg, #7C3AED, #A855F7)',
-            borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 24,
-          }}>🎵</div>
-          <div>
-            <div style={{ color: '#fff', fontWeight: 700, fontSize: '1.1rem' }}>Vibes</div>
-            <div style={{ color: '#6b7280', fontSize: '0.85rem' }}>Social Video App</div>
-          </div>
-        </div>
+        <p className="v3-mono">Vibes · Social Video App</p>
 
-        <h1 style={{ color: '#fff', fontSize: '2rem', fontWeight: 800, marginBottom: 8 }}>
+        <h1>
           Nutzungsbedingungen
         </h1>
-        <p style={{ color: '#6b7280', marginBottom: 48, fontSize: '0.9rem' }}>
+        <p className="stand">
           Stand: März 2026
         </p>
 
         {sections.map((s) => (
-          <div key={s.title}>
-            <h2 style={{
-              color: '#e5e7eb', fontSize: '1.05rem', fontWeight: 600,
-              margin: '36px 0 12px', paddingBottom: 10,
-              borderBottom: '1px solid rgba(255,255,255,0.07)',
-            }}>{s.title}</h2>
+          <section key={s.title}>
+            <h2>{s.title}</h2>
+            <div>
             {s.content.map((line, i) => (
-              <p key={i} style={{ color: '#9ca3af', fontSize: '0.93rem', lineHeight: 1.75, marginBottom: 10 }}>
+              <p key={i}>
                 {line}
               </p>
             ))}
-          </div>
+            </div>
+          </section>
         ))}
 
-        <div style={{ marginTop: 60, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-          <Link href={`/${lang}/vibes`} style={{ color: '#A855F7', textDecoration: 'none', fontSize: '0.9rem' }}>
-            ← Zurück zur Vibes-Seite
-          </Link>
-        </div>
+        <p><Link href={`/${lang}/vibes`}>← Zurück zur Vibes-Seite</Link></p>
       </div>
-    </main>
+    </div>
   );
 }
 

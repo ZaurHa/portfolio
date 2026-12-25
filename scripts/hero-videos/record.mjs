@@ -3,8 +3,8 @@
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 
-// playwright-core aus einem beliebigen lokalen Projekt (Standard: MH-Logistik-Website)
-const require = createRequire(process.env.PLAYWRIGHT_FROM || "/Users/zaurhatuev/Projekte/MH Logistik Seite/website/package.json");
+// playwright-core ist hier nicht installiert, PLAYWRIGHT_FROM zeigt auf ein Projekt, das es hat
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url) /* PLAYWRIGHT_FROM: package.json eines Projekts mit playwright-core */;
 const { chromium } = require("playwright-core");
 
 const [, , name, url, seconds = "12", w = "1280", h = "800"] = process.argv;

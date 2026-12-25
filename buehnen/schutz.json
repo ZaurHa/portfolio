@@ -1,0 +1,235 @@
+{
+ "de": {
+  "titel": "Webdesign Geretsried & München | Google & ChatGPT | BrandWerkX",
+  "beschreibung": "Webdesign-Studio aus Geretsried bei München: individuelle Websites für Bau, Logistik, Umzug und lokale Betriebe. 1.500 € pauschal, DE & RU.",
+  "canonical": "https://brandwerkx.de/de",
+  "hreflang": {
+   "de": "https://brandwerkx.de/de",
+   "en": "https://brandwerkx.de/en",
+   "ru": "https://brandwerkx.de/ru",
+   "x-default": "https://brandwerkx.de/de"
+  },
+  "h1": "BrandWerkX ist das Webdesign-Studio, das Betriebe anrufen, wenn ihre Website endlich bei Google und ChatGPT Anfragen liefern soll",
+  "fragen": [
+   [
+    "Was kostet eine professionelle Website bei BrandWerkX?",
+    "Eine vollständige Unternehmens-Website mit 5 bis 10 Seiten, gebaut ohne Baukasten, kostet 1.500 € pauschal (Endpreis ohne Umsatzsteuer nach § 19 UStG). Für größere oder mehrsprachige Websites bekommst du nach einem kurzen Gespräch einen Festpreis. Ein Monat Änderungen an Texten und Bildern und die Anpassung deiner Texte nach 30 Tagen sind inklusive."
+   ],
+   [
+    "Warum baust du mehrere Unterseiten statt einer einzigen langen Seite (One-Pager)?",
+    "Wer bei Google oder ChatGPT eine bestimmte Leistung sucht, landet eher auf einer Seite, die genau davon handelt. Deshalb bekommt jede wichtige Leistung eine eigene Seite."
+   ],
+   [
+    "Baust du Websites auch zweisprachig auf Deutsch und Russisch?",
+    "Ja. Ich spreche Deutsch, Russisch und Englisch und baue Websites auch für russischsprachige Unternehmer. Jede Sprache bekommt eine eigene Adresse, damit deutsche und russischsprachige Kunden dich finden."
+   ],
+   [
+    "Gehören Domain, Hosting und Code danach wirklich mir?",
+    "Ja, alles. Domain und Hosting laufen auf deinen Namen, ohne Baukasten-Abo. Die Betreuung für 69 € im Monat buchst du nur, wenn du sie willst."
+   ]
+  ],
+  "arten": [
+   "AdministrativeArea",
+   "Answer",
+   "City",
+   "Country",
+   "FAQPage",
+   "Offer",
+   "OfferCatalog",
+   "Person",
+   "PostalAddress",
+   "PriceSpecification",
+   "ProfessionalService",
+   "Question",
+   "UnitPriceSpecification",
+   "WebSite"
+  ],
+  "kennungen": [
+   "https://brandwerkx.de/#business",
+   "https://brandwerkx.de/#website",
+   "https://brandwerkx.de/#zaur"
+  ],
+  "links": [
+   "/de",
+   "/de/datenschutz",
+   "/de/impressum",
+   "/de/kontakt",
+   "/de/leistungen",
+   "/de/loesungen",
+   "/de/projekte",
+   "/de/projekte/zaira-beauty",
+   "/de/ueber-mich",
+   "/de/webdesign",
+   "/de/webdesign/geretsried",
+   "/de/webdesign/handwerker",
+   "/de/webdesign/kosmetikstudio",
+   "/de/webdesign/logistik-und-transport",
+   "/de/webdesign/muenchen",
+   "/de/webdesign/oberland",
+   "/de/webdesign/seo-optimierung",
+   "/de/webdesign/umzugsunternehmen",
+   "/de/webdesign/website-erstellen-lassen",
+   "/de/webdesign/website-kosten",
+   "/en",
+   "/muster",
+   "/ru"
+  ]
+ },
+ "en": {
+  "titel": "Web Design Geretsried & Munich | Websites Built for Google and ChatGPT",
+  "beschreibung": "BrandWerkX web design studio in Geretsried near Munich: bespoke websites for construction, logistics, moving and local businesses. Fixed price: €1,500.",
+  "canonical": "https://brandwerkx.de/en",
+  "hreflang": {
+   "de": "https://brandwerkx.de/de",
+   "en": "https://brandwerkx.de/en",
+   "ru": "https://brandwerkx.de/ru",
+   "x-default": "https://brandwerkx.de/de"
+  },
+  "h1": "BrandWerkX is the web design studio businesses call when their website needs to win real inquiries on Google and ChatGPT",
+  "fragen": [
+   [
+    "How much does a company website cost at BrandWerkX?",
+    "A custom business website, built without a website builder, costs €1,500 fixed for 5 to 10 pages (final price, no VAT under German § 19 UStG). For a larger or multilingual website you get a fixed price after a short call. One month of changes and an adjustment of your text after 30 days are included."
+   ],
+   [
+    "Why build a multi-page structure instead of a single long page (one-pager)?",
+    "People who look for a specific service on Google or ChatGPT are more likely to land on a page about exactly that service. That is why every important service gets its own page."
+   ],
+   [
+    "Can you build German, Russian and English websites together?",
+    "Yes. I speak all three. Each language gets its own web address, and the legal notice and privacy policy that German law requires are built in. You supply the wording for both, from a lawyer or a legal text generator."
+   ],
+   [
+    "Do I own my domain, hosting and website code?",
+    "Yes, 100%. Domain and hosting stay in your own account. There is no subscription you have to keep. Ongoing care is €69 a month, and only if you want it."
+   ]
+  ],
+  "arten": [
+   "AdministrativeArea",
+   "City",
+   "Country",
+   "Offer",
+   "OfferCatalog",
+   "Person",
+   "PostalAddress",
+   "PriceSpecification",
+   "ProfessionalService",
+   "UnitPriceSpecification",
+   "WebSite"
+  ],
+  "kennungen": [
+   "https://brandwerkx.de/#business",
+   "https://brandwerkx.de/#website",
+   "https://brandwerkx.de/#zaur"
+  ],
+  "links": [
+   "/de",
+   "/de/leistungen",
+   "/de/loesungen",
+   "/de/projekte",
+   "/de/webdesign/geretsried",
+   "/de/webdesign/handwerker",
+   "/de/webdesign/logistik-und-transport",
+   "/de/webdesign/muenchen",
+   "/de/webdesign/oberland",
+   "/de/webdesign/umzugsunternehmen",
+   "/en",
+   "/en/datenschutz",
+   "/en/impressum",
+   "/en/kontakt",
+   "/en/leistungen",
+   "/en/projekte",
+   "/en/projekte/zaira-beauty",
+   "/en/solutions",
+   "/en/ueber-mich",
+   "/muster",
+   "/ru",
+   "/ru/sajt-dlya-stroitelnoj-firmy"
+  ]
+ },
+ "ru": {
+  "titel": "Разработка сайтов в Германии на русском и немецком | BrandWerkX",
+  "beschreibung": "Русскоязычный веб-дизайнер в Германии: создание сайтов под ключ для Gewerbe, UG и GmbH за 1.500 €. Impressum, DSGVO, SEO, ИИ-ассистенты и Telegram-боты.",
+  "canonical": "https://brandwerkx.de/ru",
+  "hreflang": {
+   "de": "https://brandwerkx.de/de",
+   "en": "https://brandwerkx.de/en",
+   "ru": "https://brandwerkx.de/ru",
+   "x-default": "https://brandwerkx.de/de"
+  },
+  "h1": "Разработка сайтов в Германии на русском и немецком для компаний, которым нужны заявки из Google и ChatGPT",
+  "fragen": [
+   [
+    "Сколько стоит сайт для бизнеса в Германии?",
+    "Индивидуальный сайт компании под ключ (от 5 до 10 страниц) без конструкторов стоит 1.500 €, цена фиксированная. Для мультиязычных сайтов (DE + RU) и крупных B2B-проектов (от 20 до 60+ страниц) вы получаете фиксированную цену после короткой консультации, до начала работ. По § 19 UStG я не начисляю НДС, указанные суммы окончательные. Домен и хостинг оформляются напрямую на ваш аккаунт. В цену входит 1 месяц правок и SEO-проверка, а дальнейшее сопровождение по желанию, 69 € в месяц."
+   ],
+   [
+    "Можно ли сделать сайт на немецком и русском?",
+    "Да, а при желании также на английском и других языках. Я свободно говорю на немецком, русском и английском и лично проверяю тексты на этих трёх языках; тексты на других языках (например, украинском или венгерском) проверяет носитель языка или вы сами. У каждой языковой версии свои адреса страниц и корректная разметка hreflang, поэтому Google легче понять, какую версию показать."
+   ],
+   [
+    "Нужны ли на сайте Impressum и Datenschutz?",
+    "Да, для коммерческого сайта в Германии обе страницы обязательны: Impressum (данные владельца компании) и Datenschutzerklärung (политика конфиденциальности по DSGVO). Я технически встраиваю их и подключаю шрифты локально без лишних трекеров, а сами юридические тексты вы получаете из генератора или от юриста. Юридических консультаций я не даю."
+   ],
+   [
+    "Как работает ИИ-ассистент и соответствует ли он требованиям DSGVO?",
+    "Ассистент отвечает клиентам на сайте или по телефону на основе проверенной вами информации о фирме, а заявки передаёт на e-mail или в Telegram. Для соблюдения DSGVO используются серверы в ЕС и заключается договор AVV, а сам бот сразу предупреждает, что отвечает ИИ, как того требует EU AI Act. Конкретный случай рекомендую дополнительно проверить с юристом."
+   ],
+   [
+    "Сколько стоит Telegram-бот для бизнеса?",
+    "Цена зависит от задачи: приём заявок с сайта, уведомления команде или напоминания о сроках. После короткой бесплатной консультации вы получаете точную фиксированную стоимость до начала работ."
+   ],
+   [
+    "Есть ли субсидии на сайт или приложение?",
+    "На обычный сайт субсидии Digitalbonus Bayern не распространяются. На веб-приложение, встроенное в рабочие процессы компании, фирмы в Баварии при соблюдении условий (Gewerbe в Баварии, менее 50 сотрудников, годовой оборот или сумма баланса не больше 10 млн €, проект от 4.000 €) могут подать заявку на субсидию до 50 % (в стандартном варианте до 7.500 €). Заявка подаётся фирмой через ELSTER строго до заказа работ; информация носит справочный характер (без гарантии актуальности), точные условия программы проверяйте перед подачей."
+   ],
+   [
+    "Как заказать сайт в Германии, если я не в Баварии?",
+    "Полностью онлайн: созваниваемся по телефону или видеосвязи, переписываемся в WhatsApp или Telegram, а материалы вы присылаете по почте или в мессенджер. Так я работаю с фирмами из Борнхайма, Гамбурга, Херфорда, Билефельда и района Гютерсло, а также принимаю заказы по всей Германии, в странах ЕС и Израиле. Начать проще всего с сообщения в WhatsApp на номер +49 172 8471641."
+   ],
+   [
+    "Работаете ли вы с компаниями в России?",
+    "Нет. Из-за санкций ЕС я не оказываю IT-услуги и услуги в сфере ИИ компаниям, зарегистрированным в России, а также лицам и компаниям из санкционных списков ЕС, в том числе в Беларуси. Я принимаю заказы от фирм из Германии, других стран ЕС и Израиля."
+   ]
+  ],
+  "arten": [
+   "Answer",
+   "City",
+   "Country",
+   "FAQPage",
+   "Offer",
+   "OfferCatalog",
+   "Person",
+   "Place",
+   "PostalAddress",
+   "PriceSpecification",
+   "ProfessionalService",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ],
+  "kennungen": [
+   "https://brandwerkx.de/#business",
+   "https://brandwerkx.de/#website",
+   "https://brandwerkx.de/#zaur",
+   "https://brandwerkx.de/ru#page"
+  ],
+  "links": [
+   "/de",
+   "/de/impressum",
+   "/de/loesungen",
+   "/de/webdesign/geretsried",
+   "/de/webdesign/muenchen",
+   "/en",
+   "/ru",
+   "/ru/ceny-i-pravila-v-germanii",
+   "/ru/datenschutz",
+   "/ru/kontakt",
+   "/ru/proekty",
+   "/ru/sajt-dlya-logistiki-i-perevozok",
+   "/ru/sajt-dlya-salona-krasoty",
+   "/ru/sajt-dlya-stroitelnoj-firmy"
+  ]
+ }
+}

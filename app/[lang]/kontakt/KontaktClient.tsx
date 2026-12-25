@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { FadeInSection } from "../../../components/HomeAnimations";
+import Image from "next/image";
+import Link from "../../../components/Link";
+import PageHero from "../../../components/v3/PageHero";
+import OhneSkriptMeldung, { ANGABEN_FEHLEN } from "../../../components/OhneSkriptMeldung";
+import { useFelderBehalten } from "../../../lib/felder-behalten";
 import type { Dictionary, Locale } from "../../../lib/i18n";
 
 type PackageKey = "standard" | "multi" | "betreuung" | "unklar";
@@ -43,17 +46,36 @@ export default function KontaktClient({ lang, dict }: { lang: Locale; dict: Dict
   const t = dict.contact;
   const de = lang === "de";
   const [formData, setFormData] = useState<FormState>(EMPTY_FORM);
-  const [startedAt, setStartedAt] = useState<number>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [kontaktFehlt, setKontaktFehlt] = useState(false);
+  const telefon = useRef<HTMLInputElement>(null);
+  const formular = useRef<HTMLFormElement>(null);
+  const knopf = useRef<HTMLButtonElement>(null);
   const submittingRef = useRef(false);
+  const openedAt = useRef(0); // seit wann die Seite offen ist, gemessen ohne die Uhr des Besuchers
 
   const sourceOptions = de
     ? ["Google-Suche", "ChatGPT / KI-Suche", "Google Maps", "Empfehlung", "Telegram / Instagram", "Weiß nicht mehr"]
     : ["Google Search", "ChatGPT / AI Search", "Google Maps", "Recommendation", "Telegram / Social", "Not sure"];
 
+  useFelderBehalten(formular);
+
+  // Was jemand tippt, bevor das Programm der Seite geladen ist, bleibt stehen
   useEffect(() => {
-    setStartedAt(Date.now());
+    if (!formular.current) return;
+    const schon = new FormData(formular.current);
+    setFormData((alt) => {
+      const neu: Record<string, string> = { ...alt };
+      for (const k of Object.keys(neu)) {
+        const w = schon.get(k);
+        if (!neu[k] && typeof w === "string") neu[k] = w;
+      }
+      return neu as unknown as FormState;
+    });
+  }, []);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const pkg = normalizePackage(params.get("package"));
     if (pkg) setFormData((prev) => ({ ...prev, package: pkg }));
@@ -68,31 +90,34 @@ export default function KontaktClient({ lang, dict }: { lang: Locale; dict: Dict
       setFormData((prev) => (prev.message ? prev : { ...prev, message: note }));
     }
     if (params.get("sent") === "1") setStatus({ kind: "success", text: t.successMsg });
-    else if (params.get("error") === "1") setStatus({ kind: "error", text: t.errorMsg });
+    else if (params.get("error") === "angaben") setStatus({ kind: "error", text: ANGABEN_FEHLEN[lang === "en" ? "en" : "de"] });
+    else if (params.get("error")) setStatus({ kind: "error", text: t.errorMsg });
   }, [t.successMsg, t.errorMsg, lang]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.phone.trim() && !formData.email.trim()) {
-      setStatus({
-        kind: "error",
-        text: de
-          ? "Bitte gib eine Telefonnummer oder E-Mail-Adresse an, damit ich mich melden kann."
-          : "Please provide a phone number or email address so I can reply.",
-      });
+      setStatus({ kind: "idle" });
+      setKontaktFehlt(true);
+      telefon.current?.focus();
       return;
     }
     if (submittingRef.current) return;
     submittingRef.current = true;
     setIsSubmitting(true);
     setStatus({ kind: "idle" });
+    // Hängt das Netz, gibt es nach 20 Sekunden eine Antwort und den Knopf zurück
+    const abbruch = new AbortController();
+    const frist = setTimeout(() => abbruch.abort(), 20000);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        keepalive: true,
+        signal: abbruch.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          startedAt,
+          dauer: Math.round(performance.now() - openedAt.current),
           lang,
         }),
       });
@@ -100,113 +125,84 @@ export default function KontaktClient({ lang, dict }: { lang: Locale; dict: Dict
       if (response.ok && result.success) {
         setStatus({ kind: "success", text: result.message || t.successMsg });
         setFormData(EMPTY_FORM);
-        setStartedAt(Date.now());
+        openedAt.current = performance.now();
       } else {
         setStatus({ kind: "error", text: result.error || t.errorMsg });
       }
     } catch {
       setStatus({ kind: "error", text: t.errorMsg });
     } finally {
+      clearTimeout(frist);
       submittingRef.current = false;
       setIsSubmitting(false);
+      // Der gesperrte Knopf hat den Fokus verloren: Tastatur und Vorleser bekommen ihn zurück
+      setTimeout(() => { if (document.activeElement === document.body) knopf.current?.focus({ preventScroll: true }); }, 60);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (e.target.name === "phone" || e.target.name === "email") setKontaktFehlt(false);
+    if (status.kind === "success") setStatus({ kind: "idle" }); // wer weiterschreibt, liest nicht mehr „angekommen“
   };
 
   return (
-    <div className="kontakt-page">
-      <section className="v3-hero v3-page-hero v3-kontakt-hero" data-glow>
-        <div className="v3-page-hero-bg" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bx-layers-3d.jpg" alt="" />
-        </div>
-        <div className="v3-wrap">
-          <div className="v3-hero-top">
-            <span className="v3-mono"><span className="v3-dot" />{t.eyebrow} · Geretsried</span>
-            <span className="v3-mono v3-hide-sm"><b>{de ? "Antwort meist innerhalb 24 h" : "Reply usually within 24 h"}</b></span>
-          </div>
-          <h1 className="v3-h1 v3-h1-page">
-            <span className="l">{de ? "Projekt" : "Request a"}</span>{" "}
-            <span className="l"><span className="c">{de ? "anfragen" : "website"}</span></span>
-          </h1>
-          <div className="v3-page-hero-grid">
-            <p className="v3-lead">{t.heroDesc}</p>
-            <div className="v3-cta-row v3-cta-end">
-              <a href="tel:+491728471641" className="v3-btn v3-btn-accent">0172 8471641</a>
-              <a href="https://wa.me/491728471641" target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-ghost">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="v3">
+      <PageHero
+        meta={`${t.eyebrow} · Geretsried`}
+        metaRight={de ? "Antwort meist innerhalb von 24\u00a0Stunden" : "I usually reply within 24 hours"}
+        title={<><span className="l">{de ? "Projekt" : "Request a"}</span>{" "}<span className="l">{de ? "anfragen" : "website"}</span></>}
+        lead={t.heroDesc}
+        actions={
+          <>
+            <a href="https://wa.me/491728471641" target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-accent">{de ? "WhatsApp schreiben" : "Message me on WhatsApp"}</a>
+            <a href="tel:+491728471641" className="v3-btn v3-btn-ghost">{de ? "0172 8471641" : "+49 172 8471641"}</a>
+          </>
+        }
+      />
 
-      <div className="kontakt-grid section-wrap">
-        <FadeInSection>
-          <div className="kontakt-form-wrap">
-            <h2 className="kontakt-form-title">{t.formTitle}</h2>
+      <section className="v3-sec" aria-labelledby="h-formular">
+        <div className="v3-wrap kontakt-grid">
+          <div>
+            <h2 id="h-formular">{t.formTitle}</h2>
 
-            <div role="status" aria-live="polite">
-              {status.kind === "success" && (
-                <div className="form-status form-success">{status.text}</div>
-              )}
-            </div>
-            <div role="alert">
-              {status.kind === "error" && (
-                <div className="form-status form-error">{status.text}</div>
-              )}
-            </div>
-
-            <form method="post" action="/api/contact" onSubmit={handleSubmit} className="contact-form">
+            {status.kind === "idle" && <OhneSkriptMeldung lang={lang === "en" ? "en" : "de"} ok={t.successMsg} fehler={t.errorMsg} okClass="meldung gut" fehlerClass="meldung fehler" />}
+            <form ref={formular} method="post" action="/api/contact" onSubmit={handleSubmit} className="rf-form">
               <input type="hidden" name="lang" value={lang} />
-              <input type="hidden" name="startedAt" value={startedAt ? String(startedAt) : ""} />
 
-              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+              <div aria-hidden="true" className="leer">
                 <label htmlFor="contact-website">{t.honeypotLabel}</label>
                 <input type="text" id="contact-website" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
               </div>
 
-              <div className="form-row">
-                <div className="form-field">
-                  <label htmlFor="contact-name" className="form-label">{t.labelName}</label>
-                  <input type="text" id="contact-name" name="name" value={formData.name} onChange={handleChange} required minLength={2} maxLength={100} autoComplete="name" className="form-input" placeholder={t.placeholderName} />
+              <div className="rf-field full">
+                  <label htmlFor="contact-name">{t.labelName}</label>
+                  <input type="text" id="contact-name" name="name" value={formData.name} onChange={handleChange} required minLength={2} maxLength={100} autoComplete="name" placeholder={t.placeholderName} />
                 </div>
-                <div className="form-field">
-                  <label htmlFor="contact-phone" className="form-label">
-                    {de ? "Telefon / WhatsApp" : "Phone / WhatsApp"}
+              <div className="rf-field">
+                  <label htmlFor="contact-phone">
+                    {de ? "Telefon oder WhatsApp" : "Phone or WhatsApp"}
                   </label>
-                  <input type="tel" id="contact-phone" name="phone" value={formData.phone} onChange={handleChange} maxLength={40} autoComplete="tel" className="form-input" placeholder={t.placeholderPhone} />
+                  <input ref={telefon} type="tel" id="contact-phone" name="phone" value={formData.phone} onChange={handleChange} maxLength={40} autoComplete="tel" placeholder={t.placeholderPhone} aria-invalid={kontaktFehlt || undefined} aria-describedby="contact-weg" />
+                  {kontaktFehlt && <p className="fehlt" role="alert">{de ? "Bitte gib eine Telefonnummer oder eine E-Mail-Adresse an, damit ich antworten kann." : "Please add a phone number or an email address so I can reply."}</p>}
                 </div>
-              </div>
 
-              <div className="form-row">
-                <div className="form-field">
-                  <label htmlFor="contact-email" className="form-label">
+              <div className="rf-field">
+                  <label htmlFor="contact-email">
                     {de ? "E-Mail" : "Email"}
                   </label>
-                  <input type="email" id="contact-email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" className="form-input" placeholder={t.placeholderEmail} />
+                  <input type="email" id="contact-email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" placeholder={t.placeholderEmail} aria-invalid={kontaktFehlt || undefined} aria-describedby="contact-weg" />
                 </div>
-                <div className="form-field">
-                  <label htmlFor="contact-source" className="form-label">
-                    {de ? "Wie hast du mich gefunden?" : "How did you find me?"}
-                  </label>
-                  <select id="contact-source" name="source" value={formData.source} onChange={handleChange} className="form-input">
-                    <option value="">{de ? "Bitte auswählen (optional)" : "Please select (optional)"}</option>
-                    {sourceOptions.map((opt) => (
-                      <option key={opt} value={opt}>{opt}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <p style={{ fontSize: "0.82rem", opacity: 0.7, margin: "-8px 0 0" }}>
-                {de ? "Bitte Telefonnummer oder E-Mail angeben, damit ich antworten kann." : "Please provide your phone number or email so I can reply."}
-              </p>
+              <p className="hinweis" id="contact-weg">{de ? "Telefon oder E-Mail, eins von beiden reicht." : "Phone or email, either one is fine."}</p>
 
-              <div className="form-row">
-                <div className="form-field">
-                  <label htmlFor="contact-package" className="form-label">{t.labelPackage}</label>
-                  <select id="contact-package" name="package" value={formData.package} onChange={handleChange} className="form-input">
+              <div className="rf-field full">
+                <label htmlFor="contact-message">{t.labelMessage}</label>
+                <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required minLength={10} maxLength={5000} rows={6} placeholder={t.placeholderMessage} />
+              </div>
+
+              <div className="rf-field">
+                  <label htmlFor="contact-package">{t.labelPackage}{de ? " (freiwillig)" : " (optional)"}</label>
+                  <select id="contact-package" name="package" value={formData.package} onChange={handleChange}>
                     <option value="">{t.selectPackage}</option>
                     <option value="standard">{t.packageMuster}</option>
                     <option value="multi">{t.packageCustom}</option>
@@ -214,91 +210,72 @@ export default function KontaktClient({ lang, dict }: { lang: Locale; dict: Dict
                     <option value="unklar">{t.packageUnklar}</option>
                   </select>
                 </div>
-                <div className="form-field">
-                  <label htmlFor="contact-currentSite" className="form-label">
-                    {de ? "Jetzige Website (optional)" : "Current website (optional)"}
+              <div className="rf-field">
+                  <label htmlFor="contact-currentSite">
+                    {de ? "Jetzige Website (freiwillig)" : "Current website (optional)"}
                   </label>
-                  <input type="text" id="contact-currentSite" name="currentSite" value={formData.currentSite} onChange={handleChange} maxLength={200} className="form-input" placeholder="https://..." />
+                  <input type="text" id="contact-currentSite" name="currentSite" value={formData.currentSite} onChange={handleChange} maxLength={200} placeholder="https://..." />
                 </div>
-              </div>
+              <p className="hinweis">{de ? "Alle Preise sind Endpreise, nach §\u00a019\u00a0UStG ohne Umsatzsteuer." : "All prices are final. No German VAT is added (§\u00a019\u00a0UStG)."}</p>
+              <div className="rf-field full">
+                  <label htmlFor="contact-source">
+                    {de ? "Wie hast du mich gefunden? (freiwillig)" : "How did you find me? (optional)"}
+                  </label>
+                  <select id="contact-source" name="source" value={formData.source} onChange={handleChange}>
+                    <option value="">{de ? "Bitte auswählen" : "Please select"}</option>
+                    {sourceOptions.map((opt) => (
+                      <option key={opt} value={opt}>{opt}</option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="form-field">
-                <label htmlFor="contact-message" className="form-label">{t.labelMessage}</label>
-                <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required minLength={10} maxLength={5000} className="form-input form-textarea" placeholder={t.placeholderMessage} />
-              </div>
-
-              <p style={{ fontSize: "0.85rem", opacity: 0.75, margin: 0 }}>
+              <p className="hinweis">
                 {t.privacyBefore}
-                <Link href={`/${lang}/datenschutz`} style={{ color: "#B4AEFF", textDecoration: "underline" }}>{t.privacyLink}</Link>
+                {/* Normaler Link: So stehen die Angaben nach „Zurück“ noch im Formular */}
+                <a href={`/${lang}/datenschutz`}>{t.privacyLink}</a>
                 {t.privacyAfter}
               </p>
 
-              <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="cta-btn-primary w-full justify-center" data-magnet>
-                {isSubmitting ? t.submitting : t.submit}
-              </button>
+              <div className="full" role="status" aria-live="polite">
+                {status.kind === "success" && <p className="meldung gut">{status.text}</p>}
+              </div>
+              <div className="full" role="alert">
+                {status.kind === "error" && <p className="meldung fehler">{status.text}</p>}
+              </div>
+
+              <div className="full">
+                <button ref={knopf} type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="v3-btn v3-btn-accent">{isSubmitting ? t.submitting : t.submit}</button>
+              </div>
             </form>
           </div>
-        </FadeInSection>
 
-        <FadeInSection delay={150}>
-          <div className="kontakt-sidebar">
-            <div className="kontakt-info-card" data-tilt="glanz">
-              <h3 className="kontakt-info-title">{t.directContact}</h3>
-              <div className="kontakt-info-links">
-                <a href="https://wa.me/491728471641" target="_blank" rel="noopener noreferrer" className="kontakt-info-link">
-                  <div>
-                    <div className="kontakt-info-link-label">WhatsApp</div>
-                    <div className="kontakt-info-link-value">{de ? "Direkt schreiben →" : "Message directly →"}</div>
-                  </div>
-                </a>
-                <a href="tel:+491728471641" className="kontakt-info-link">
-                  <div>
-                    <div className="kontakt-info-link-label">{de ? "Telefon" : "Phone"}</div>
-                    <div className="kontakt-info-link-value">0172 8471641</div>
-                  </div>
-                </a>
-                <a href="mailto:zaur@brandwerkx.de" className="kontakt-info-link">
-                  <div>
-                    <div className="kontakt-info-link-label">E-Mail</div>
-                    <div className="kontakt-info-link-value">zaur@brandwerkx.de</div>
-                  </div>
-                </a>
-                <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer" className="kontakt-info-link">
-                  <div>
-                    <div className="kontakt-info-link-label">Telegram</div>
-                    <div className="kontakt-info-link-value">@brandwerkxy</div>
-                  </div>
-                </a>
-                <a href="https://www.linkedin.com/in/zaur-hatuev-8559b91a1/" target="_blank" rel="noopener noreferrer" className="kontakt-info-link">
-                  <div>
-                    <div className="kontakt-info-link-label">LinkedIn</div>
-                    <div className="kontakt-info-link-value">Zaur Hatuev</div>
-                  </div>
-                </a>
-              </div>
+          <div className="kontakt-seite">
+            <div>
+              <Image className="kontakt-bild" src="/images/zaur-portrait-2026.webp" alt={de ? "Zaur Hatuev, Webdesigner aus Geretsried" : "Zaur Hatuev, web designer from Geretsried"} width={768} height={960} />
+              <h3>{t.directContact}</h3>
+              <ul className="wege">
+                <li><a href="https://wa.me/491728471641" target="_blank" rel="noopener noreferrer">{de ? "WhatsApp schreiben" : "Message me on WhatsApp"}</a></li>
+                <li><a href="tel:+491728471641">{de ? "0172 8471641" : "+49 172 8471641"}</a></li>
+                <li><a href="mailto:zaur@brandwerkx.de">zaur@brandwerkx.de</a></li>
+              </ul>
+              <p className="wege-kanal">
+                <a href="https://www.linkedin.com/in/zaur-hatuev-8559b91a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                {/* Öffentlicher Kanal, kein Weg für Nachrichten */}
+                <a href="https://t.me/brandwerkxy" target="_blank" rel="noopener noreferrer">{de ? "Telegram-Kanal" : "Telegram channel"}</a>
+              </p>
             </div>
-
-            <div className="kontakt-info-card" data-tilt="glanz">
-              <h3 className="kontakt-info-title">{t.responseTime}</h3>
-              <p className="kontakt-info-text">{t.responseDesc}</p>
-              <div className="kontakt-hours">
-                <div className="kontakt-hour"><span className="kontakt-dot" />{t.hours1}</div>
-                <div className="kontakt-hour"><span className="kontakt-dot" />{t.hours2}</div>
-              </div>
+            <div>
+              <h3>{t.responseTime}</h3>
+              <p>{t.responseDesc}</p>
+              <p>{t.hours1}<br />{t.hours2}</p>
             </div>
-
-            <div className="kontakt-info-card" data-tilt="glanz">
-              <h3 className="kontakt-info-title">{t.nextSteps}</h3>
-              <ol className="kontakt-steps">
-                <li><span className="kontakt-step-num">1</span>{t.step1}</li>
-                <li><span className="kontakt-step-num">2</span>{t.step2}</li>
-                <li><span className="kontakt-step-num">3</span>{t.step3}</li>
-                <li><span className="kontakt-step-num">4</span>{t.step4}</li>
-              </ol>
+            <div>
+              <h3>{t.nextSteps}</h3>
+              <ol>{[t.step1, t.step2, t.step3, t.step4].map((x) => <li key={x}>{x}</li>)}</ol>
             </div>
           </div>
-        </FadeInSection>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

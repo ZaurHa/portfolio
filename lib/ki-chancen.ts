@@ -53,6 +53,6 @@ export const ausgabeZuSlug = (slug: string): Ausgabe | undefined => ausgaben.fin
 export const PRUEFUNG: [string, string][] = [
   ["Signale sammeln", "KI-Blogs, neue Modelle mit Preis, gefragte Werkzeuge und Kanäle zu Geld mit KI. Über 15 Quellen, jeden Tag."],
   ["Wie ein Unternehmer rechnen", "Wer zahlt wofür? Was kostet es? Geht es ohne Programmieren? Wann kommt der erste Euro?"],
-  ["Zwei Kritiker", "Zwei unabhängige Prüfungen suchen Hype, Rechtsrisiken und Wunschdenken. Beide müssen zustimmen."],
+  ["Zwei KI-Prüfer", "Zwei getrennte KI-Prüfungen suchen Hype, Rechtsrisiken und Wunschdenken. Beide müssen zustimmen."],
   ["Meine Freigabe", "Ich lese jede Chance selbst, bevor sie erscheint. Was ich nicht vertreten kann, fliegt raus."],
 ];

@@ -1,61 +1,54 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Anleitung für die Arbeit an diesem Repo. Es ist **öffentlich**: keine Suchzahlen, Zahlungen, privaten Notizen und keine Namen von Kunden ohne deren Erlaubnis in versionierte Dateien.
 
-## Project Overview
+## Worum es geht
 
-BrandWerkX — multilingual (German/English) Next.js website for the freelance web design business of Zaur Hatuev (Geretsried, service area Munich & Oberland). Design system "V3": near-black (#0a0b0a), cyan accent (#00ffe7), Inter Tight headlines, JetBrains Mono labels.
+brandwerkx.de, die Website von Zaur Hatuev (BrandWerkX, Webstudio aus einer Person in Geretsried bei München). Besucher sind Besitzer kleiner Betriebe. Sprachen: Deutsch (`/de`), Englisch (`/en`), Russisch (`/ru`).
 
-**Tech Stack**: Next.js 14.1 (App Router, **static export**), React 18, TypeScript 5.5, TailwindCSS 3.4. Hosted on **Cloudflare Pages**; the contact form runs as a Cloudflare Pages Function that sends mail via the Resend REST API.
+Next.js 14.1 (App Router, **statischer Export**), React 18, TypeScript, TailwindCSS 3. Hosting: Cloudflare Pages. Das Formular läuft als Pages Function und verschickt über Resend.
 
-Current state, open tasks and known pitfalls: `HANDOFF.md` (German). The GitHub repo is **public** — keep customer names, payments and private plans out of tracked files.
-
-## Development Commands
+## Befehle
 
 ```bash
-npm run dev      # Dev server on http://localhost:3000 (no /api/contact, no _redirects)
-npm run build    # Static export to ./out (+ scripts/postbuild.mjs → out/404.html); runs ESLint
-npm run preview  # Serve ./out with Wrangler like Cloudflare Pages (incl. functions, _redirects, _headers)
-npm run lint     # ESLint
+npm run build      # next build + scripts/postbuild.mjs (404, Startseiten, E-Mail-Schutz), Ergebnis in out/
+npm run buehnen    # nur die Startseiten neu zusammensetzen (2 Sekunden, braucht out/)
+npm run vorschau   # out/ unter http://localhost:4802/de, mit Attrappe für /api/contact
+npm run preview    # wie bei Cloudflare, mit Function, _redirects und _headers
+npm run lint
 ```
 
-**No test framework is configured.** Verify changes with `npm run build` and `npm run preview`.
+Tests gibt es nicht. `next dev` liefert für `[lang]`-Seiten einen Fehler 500, also immer bauen und die Vorschau ansehen.
 
-## Architecture
+## Aufbau
 
-### Static export (important)
-- `next.config.js` sets `output: 'export'` and `images.unoptimized: true`. No Node server at runtime:
-  no middleware, no route handlers, no `headers()`/`cookies()`, no runtime image optimisation.
-- Every dynamic segment needs `generateStaticParams` (+ `dynamicParams = false`).
-- Images in `public/images` are pre-optimised WebP — keep new images small (≤ 1600 px wide, WebP).
-- Redirects (`/` → `/de`, legacy paths) live in `public/_redirects`; security/cache headers in `public/_headers`.
-- 404: `app/[lang]/seite-nicht-gefunden` is copied to `out/404.html` by `scripts/postbuild.mjs`.
+**Startseiten:** Drei Fassungen, „Bühnen“ genannt: `licht` (Licht an), `weg` (Der Weg deines Kunden), `mass` (Nach Maß). Welche läuft, steht in `buehnen/buehne.json`. Alles dazu in `buehnen/LIESMICH.md`. `app/[lang]/page.tsx` und `app/ru/page.tsx` liefern nur die Hülle mit Titel, Beschreibung, hreflang und JSON-LD.
 
-### Root layouts & locales
-- Two root layouts: `app/[lang]/layout.tsx` (sets `<html lang>` per locale) and `app/muster/layout.tsx`.
-  Shared fonts, base metadata and JSON-LD live in `lib/root.tsx`.
-- Locales: `de`, `en`. Landing pages under `/de/webdesign/*` and `/de/ki-chancen` are German-only.
+**Unterseiten:** Next-Seiten in `app/[lang]` und `app/ru`. Inhalte: `lib/landing.ts`, `lib/ru-hub.ts`, `lib/loesungen-*.ts`, `lib/home.ts` (Preistafel und Ablauf), `app/[lang]/projekte/page.tsx`. Bausteine in `components/v3` und `components/refokus`, Aussehen in `app/design-v3.css` und `app/refokus.css`. Kopf, Menü und Fuß (`components/refokus/RefokusShell.tsx`) sehen aus wie auf der Startseite. Die Bilder aus der 3D-Straße im Seitenkopf verteilt `lib/strasse.ts`, die Schriften holt `lib/buehne.ts` aus `public/buehne/schriften`.
 
-### Content sources
-- Home page content: `lib/home.ts` (DE/EN); landing pages: `lib/landing.ts`; per-page metadata via `pageMetadata()` in `lib/seo.ts`.
-- Project list: `app/[lang]/projekte/page.tsx`. Hero-video loops live in `public/videos/` (re-record via `scripts/hero-videos/README.md`).
-- KI-Chancen (`/de/ki-chancen` + archive `/de/ki-chancen/<year>-kw<nr>`): weekly issues in `content/ki-chancen.json`
-  (newest first), rendered by `components/v3/KiAusgabe.tsx`. New issues arrive as automated PRs from Zaur's KI-Kanal
-  that only touch this file (see HANDOFF.md); keep its shape in sync with the types in `lib/ki-chancen.ts`.
-- `lib/i18n/{de,en}.ts` only holds the remaining shared UI strings (nav, contact, impressum, footer).
-- Only use verifiable facts (prices, delivery times, Search Console numbers with source). No invented rankings or percentages.
+**Muster:** `/muster` ist die Übersicht (im Index), die Demos darunter tragen erfundene Firmen und stehen auf noindex.
 
-### Contact form
-1. `app/[lang]/kontakt/KontaktClient.tsx` posts JSON (or a plain form POST without JS) to `/api/contact`
-2. `functions/api/contact.ts` (Cloudflare Pages Function): honeypot + min fill time, validation, HTML escaping, best-effort rate limit
-3. Sends admin mail + confirmation via Resend REST API; secret `RESEND_API_KEY` is set in the Cloudflare dashboard
+**Statischer Export:** keine Middleware, keine Route Handler, kein `headers()`. Dynamische Seiten brauchen `generateStaticParams`. Weiterleitungen in `public/_redirects`, Header und noindex in `public/_headers`. Bilder als kleines WebP nach `public/images`.
 
-### Styling
-- `app/design-v3.css` — the design system (tokens under `.site-shell`, `v3-*` components)
-- `app/globals.css` — remaining base styles still used by contact/legal pages
-- Reusable V3 components: `components/v3/*` (PageHero, PriceBoard, Steps, Faq, ClosingCta, NotFoundView, ReelToggle, TileVideo, TileVideoToggle, KiAusgabe)
+**Suchmaschinen:** Metadaten nur über `pageMetadata()` in `lib/seo.ts`. Firmendaten stehen genau einmal in `lib/root.tsx` (`#business`, `#zaur`, `#website`), andere Seiten verweisen nur auf die Kennung. Vorschaubild: `public/images/teilen.jpg`, 1200 × 630. Nach inhaltlichen Änderungen `SITEMAP_LAST_MODIFIED` und `public/llms.txt` nachziehen.
 
-## Deployment
+**Formular:** `KontaktClient.tsx` (DE, EN) und `QuickInquiryForm.tsx` (RU) schicken JSON an `/api/contact`, ohne JavaScript ein normales Formular. Danach geht es zurück auf `/<sprache>/kontakt?sent=1#gesendet` oder `?error=1#fehler`. Der Anker zeigt die Meldung auch ohne JavaScript.
 
-Cloudflare Pages, connected to the GitHub repo: build command `npm run build`, output directory `out`,
-Node 20. `functions/` is picked up automatically. Set `RESEND_API_KEY` as an encrypted variable.
+## Marke
+
+Nacht `#10182f`, Creme `#fff8ea`, Gelb `#f7b500`. Schriften: Sofia Sans und Sofia Sans Extra Condensed, vom eigenen Server. Keine Verlaufs-Heros, kein Neon, kein Lila, keine Emoji, keine leuchtenden Schatten.
+
+## Texte
+
+- Kurze Sätze, einfache Wörter. Deutsch „du“, Russisch „вы“ klein, Stadt „Герецрид“, Englisch amerikanisch.
+- Keine Gedankenstriche im sichtbaren Text, Überschriften ohne Schlusspunkt.
+- Nur belegte Tatsachen. Keine Versprechen zu Plätzen bei Google oder ChatGPT, keine Messwerte. Dauer nur als „meist 1 bis 2 Wochen“.
+- Preise überall gleich: 1.500 € pauschal für 5 bis 10 Seiten, mehr Seiten oder Sprachen „Festpreis nach dem Gespräch“, Betreuung 69 € im Monat, jederzeit kündbar. Keine Umsatzsteuer (§ 19 UStG).
+- Telegram ist ein Kanal zum Mitlesen, kein Kontaktweg.
+
+## Nicht ändern ohne Auftrag
+
+- Adressen, Titel, Beschreibungen, H1, vorhandene Fragen samt Antworten, interne Links und hreflang. Google kennt sie.
+- `/de|en/vibes/agb`, `/de|en/vibes/datenschutz`, `/de|en/datenschutz/siraj` und `public/vibes/`: Diese Adressen sind im App Store hinterlegt.
+- `content/ki-chancen.json` füllt ein eigener Ablauf per Pull Request.
+- Ein Merge nach `main` geht sofort live. Nur nach Zaurs Ja.
